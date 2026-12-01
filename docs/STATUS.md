@@ -17,6 +17,22 @@ Ce document distingue strictement ce qui est **implémenté et vérifié par des
 
 Les tests d'intégration et E2E s'exécutent contre une pile Supabase locale réelle (PostgreSQL, Auth, Storage, Mailpit) et le vrai serveur Next.js (en CI : build de production). La **CI GitHub Actions est verte** sur `main` : audit des dépendances, typage, lint, tests unitaires, migrations appliquées sur une base vierge, lint SQL, cohérence des types générés, tests d'intégration, build de production et tests E2E. Les tests E2E n'interrogent pas les registres d'entreprises (services tiers), pour rester déterministes.
 
+## Audit technique du 01/12/2026
+
+Rapport complet : [GO_NO_GO.md](GO_NO_GO.md).
+
+Tests réellement exécutés le 01/12 :
+- unitaires 182/182 ; intégration 70/70 ;
+- E2E 58 réussis, 0 échec, 15 exécutés à part ;
+- Stripe réel (mode test) 6/6 ; AdSense sur 5 emplacements et sur téléphone ;
+- sauvegarde et restauration réelles de la base et des fichiers.
+
+Défauts corrigés :
+- les liens des modèles d'e-mail par défaut de Supabase (réinitialisation impossible, confirmation en erreur) ;
+- les arrêts silencieux de `run-cron.sh`.
+
+Bloquants restants, de ton côté : secret CAPTCHA de Supabase (préproduction), e-mails (Resend et SMTP), domaine, VPS Iglao, projet Supabase de production, pays ouverts et textes juridiques, Stripe live pour Tamurt Services LLC (avant le 31/12).
+
 ## Implémenté et vérifié
 
 **Candidats** — inscription avec confirmation d'e-mail, profil sans photo, expériences et formations, CV PDF/DOCX versionnés en stockage privé avec contrôle du contenu, accord de transmission versionné, candidature en un clic sans redirection, suivi des statuts (« consultée » uniquement après ouverture réelle), retrait, offres sauvegardées, alertes e-mail, export JSON (incluant le journal des téléchargements de CV), suppression de compte.

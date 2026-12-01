@@ -35,6 +35,10 @@ test("e-mail links: opening one never uses it (one click on the page does), a br
   await page.goto("/auth/confirm?token_hash=abcdefghijklmnop&type=email&locale=fr");
   await expect(page).toHaveURL(/\/fr\/confirm\?token_hash=abcdefghijklmnop&type=email/);
   await expect(page.getByRole("button", { name: "Activer mon compte" })).toBeVisible();
+  // Supabase's default templates come back with ?code=… (PKCE): same one-click page, nothing used.
+  await page.goto("/auth/confirm?type=recovery&locale=fr&code=0b6f3c1e-2d4a-4f5b-9c8d-7e6f5a4b3c2d");
+  await expect(page).toHaveURL(/\/fr\/confirm\?code=0b6f3c1e-2d4a-4f5b-9c8d-7e6f5a4b3c2d&type=recovery/);
+  await expect(page.getByRole("button", { name: "Choisir un nouveau mot de passe" })).toBeVisible();
   await page.goto("/auth/confirm?token_hash=abc&type=recovery&locale=fr");
   await expect(page).toHaveURL(/\/fr\/login\?error=link_invalid/);
   await expect(page.getByText("Ce lien est invalide ou a expiré.")).toBeVisible();
