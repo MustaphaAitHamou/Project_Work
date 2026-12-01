@@ -143,6 +143,7 @@
   "samePassword": "Le nouveau mot de passe doit être différent de l'ancien.",
   "requestNewLink": "Demander un nouveau lien",
   "linkExpired": "Ce lien est invalide ou a expiré.",
+  "linkUsed": "Ce lien a déjà servi ou a été ouvert dans un autre navigateur que celui de l'inscription. Si vous confirmiez votre adresse, elle est validée : connectez-vous. Sinon, demandez un nouveau lien.",
   "continue": "Continuer",
   "checkEmailTitle": "Vérifiez votre boîte de réception",
   "checkEmailText": "Si l'adresse est valide, nous venons d'envoyer un lien de confirmation. Cliquez dessus pour activer votre compte (pensez à vérifier les indésirables).",

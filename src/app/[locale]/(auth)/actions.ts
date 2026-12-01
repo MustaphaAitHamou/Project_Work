@@ -88,7 +88,7 @@ export async function signUpAction(_prev: ActionState, formData: FormData): Prom
     email: input.email,
     password: input.password,
     options: {
-      emailRedirectTo: siteUrl("/auth/confirm"),
+      emailRedirectTo: siteUrl(`/auth/confirm?type=email&locale=${locale}`),
       captchaToken,
       data: {
         account_type: input.accountType,
@@ -171,7 +171,7 @@ export async function forgotPasswordAction(_prev: ActionState, formData: FormDat
   if (!(await rateLimit(`reset:${await ipKey()}`, 5, 3600))) return failure(t("rateLimited"));
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(email.data, {
-    redirectTo: siteUrl(`/auth/confirm`),
+    redirectTo: siteUrl(`/auth/confirm?type=recovery&locale=${locale}`),
     captchaToken,
   });
   // The anti-robot check happens before any account lookup: saying it failed reveals nothing,
@@ -217,7 +217,7 @@ export async function resendConfirmationAction(_prev: ActionState, formData: For
   const { error } = await supabase.auth.resend({
     type: "signup",
     email: email.data,
-    options: { emailRedirectTo: siteUrl("/auth/confirm"), captchaToken },
+    options: { emailRedirectTo: siteUrl(`/auth/confirm?type=email&locale=${locale}`), captchaToken },
   });
   if (isCaptchaError(error)) {
     const refusal = captchaRefusal(error, "resendConfirmation");

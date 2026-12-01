@@ -61,10 +61,13 @@ test("switched on: labelled slots on public pages only, never on applications or
   const job = await createDraftJob(company, { title: "Poste avec publicité" });
   await activateJob(job.id);
 
+  const [{ slug: companySlug }] = await sql<{ slug: string }>(`select slug from public.companies where id = $1`, [company.companyId]);
+  // The five placements: home, search, job page, company list, company page.
   const pages = [
     ["/fr", "home"],
     ["/fr/jobs", "jobs"],
     ["/fr/companies", "companies"],
+    [`/fr/companies/${companySlug}`, "company"],
     [`/fr/jobs/${job.slug}-${job.public_id}`, "job"],
   ] as const;
   for (const [path, placement] of pages) {
@@ -122,6 +125,35 @@ test("switched on: labelled slots on public pages only, never on applications or
     await employer.goto(path);
     await expect(employer.locator("aside[data-ad-placement]")).toHaveCount(0);
   }
+  await context.close();
+});
+
+test("on a phone: the labelled slots fit the screen, nothing scrolls sideways, the job's apply button stays reachable", async ({ browser }) => {
+  test.skip(MODE === "test" && !HAS_CLIENT, "ADS_MODE=test needs NEXT_PUBLIC_ADSENSE_CLIENT.");
+  await setAds(true);
+  const company = await createCompany({ verified: true });
+  const job = await createDraftJob(company, { title: "Poste avec publicité (mobile)" });
+  await activateJob(job.id);
+  const context = await browser.newContext({ locale: "fr-FR", viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+  const phone = await context.newPage();
+  const [{ slug: companySlug }] = await sql<{ slug: string }>(`select slug from public.companies where id = $1`, [company.companyId]);
+  for (const [path, placement] of [
+    ["/fr", "home"],
+    ["/fr/jobs", "jobs"],
+    ["/fr/companies", "companies"],
+    [`/fr/companies/${companySlug}`, "company"],
+    [`/fr/jobs/${job.slug}-${job.public_id}`, "job"],
+  ] as const) {
+    await phone.goto(path);
+    const slot = phone.locator(`aside[data-ad-placement="${placement}"]`);
+    await slot.scrollIntoViewIfNeeded();
+    await expect(slot.getByText("Publicité", { exact: true }), path).toBeVisible();
+    const box = await slot.boundingBox();
+    expect(box!.x, path).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width, path).toBeLessThanOrEqual(360);
+    expect(await phone.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(360);
+  }
+  await expect(phone.getByRole("link", { name: "Postuler en 1 clic" }).first()).toBeVisible();
   await context.close();
 });
 

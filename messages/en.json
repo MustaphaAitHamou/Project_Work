@@ -143,6 +143,7 @@
   "samePassword": "The new password must be different from the old one.",
   "requestNewLink": "Request a new link",
   "linkExpired": "This link is invalid or has expired.",
+  "linkUsed": "This link was already used, or opened in another browser than the one used to sign up. If you were confirming your address, it is confirmed: sign in. Otherwise, ask for a new link.",
   "continue": "Continue",
   "checkEmailTitle": "Check your inbox",
   "checkEmailText": "If the address is valid, we have just sent a confirmation link. Click it to activate your account (remember to check your spam folder).",

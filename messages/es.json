@@ -143,6 +143,7 @@
   "samePassword": "La nueva contraseña debe ser distinta de la anterior.",
   "requestNewLink": "Solicitar un nuevo enlace",
   "linkExpired": "Este enlace no es válido o ha caducado.",
+  "linkUsed": "Este enlace ya se ha utilizado o se ha abierto en un navegador distinto del de la inscripción. Si estaba confirmando su dirección, ya está validada: inicie sesión. Si no, solicite un nuevo enlace.",
   "continue": "Continuar",
   "checkEmailTitle": "Revise su bandeja de entrada",
   "checkEmailText": "Si la dirección es válida, acabamos de enviarle un enlace de confirmación. Haga clic en él para activar su cuenta (revise también la carpeta de correo no deseado).",

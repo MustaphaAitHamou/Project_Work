@@ -44,6 +44,11 @@ export default async function LoginPage({ params, searchParams }: { params: Prom
           <AlertDescription>{t("linkExpired")}</AlertDescription>
         </Alert>
       )}
+      {sp.error === "link_used" && (
+        <Alert variant="info">
+          <AlertDescription>{t("linkUsed")}</AlertDescription>
+        </Alert>
+      )}
       <LoginForm next={next} />
     </AuthCard>
   );
