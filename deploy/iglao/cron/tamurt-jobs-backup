@@ -1,0 +1,9 @@
+# Tamurt Jobs — backups of the PRODUCTION data (/etc/cron.d/tamurt-jobs-backup), run as root.
+# Times in UTC. Settings: /etc/tamurt-jobs/backup.env (see deploy/iglao/README.md, § 10).
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Database (Supabase): encrypted dump every night, 14 days kept on the server.
+17 2 * * * root /srv/tamurt-jobs/bin/backup-db.sh
+# Files of Supabase Storage (CVs, verification documents, logos): encrypted archive every Sunday, 4 weeks kept.
+47 2 * * 0 root /srv/tamurt-jobs/bin/backup-files.sh

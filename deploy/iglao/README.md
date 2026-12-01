@@ -15,19 +15,41 @@ La production de Tamurt Jobs tourne sur un **VPS Linux chez Iglao**. Vercel ne s
 
 Le déploiement passe par GitHub Actions (`.github/workflows/deploy-iglao.yml`) : tests complets, construction, envoi, bascule. **Il ne se lance qu'à la main, après ton approbation.**
 
-## 1. L'offre Iglao à choisir
+## 1. L'offre Iglao à choisir (à commander par toi, rien n'est commandé)
 
-- **VPS Linux (KVM)** : 2 vCPU, **4 Go de RAM** et 40 Go de disque au minimum, avec **Ubuntu 24.04 LTS** (ou Debian 12).
-- Les hébergements mutualisés cPanel et Plesk ne conviennent pas. Iglao n'y annonce pas Node.js, et Tamurt Jobs a besoin :
-  - d'un processus Node.js permanent (version 22.12 ou plus) ;
-  - de tâches planifiées toutes les 10 minutes ;
-  - de webhooks Stripe.
-- Adresse IPv4 dédiée : le domaine (enregistrement A) pointe dessus.
+| Caractéristique | Minimum | Recommandé | Pourquoi |
+| --- | --- | --- | --- |
+| Type | VPS Linux **KVM** | idem | les hébergements mutualisés cPanel ou Plesk ne conviennent pas : processus Node.js permanent, tâches toutes les 10 minutes, webhooks Stripe |
+| Processeur | 2 vCPU | 4 vCPU | la compilation se fait dans GitHub Actions ; le VPS ne fait qu'exécuter Node.js et Nginx |
+| Mémoire | 4 Go | 4 à 8 Go | environ 830 Mo mesurés sous charge (25/11), plus Nginx, le système et une marge |
+| Disque | 40 Go SSD | 80 Go NVMe | système, 5 versions de l'application (30 Mo chacune), 14 sauvegardes de la base et 4 archives de fichiers |
+| Système | **Ubuntu 24.04 LTS** 64 bits | idem | procédure testée sur cette version (Debian 12 possible) |
+| Réseau | 1 IPv4 dédiée | IPv4 + IPv6, trafic ≥ 1 To par mois | le domaine pointe sur l'IPv4 |
+| Emplacement | le plus proche de Supabase | même pays que le projet Supabase de production (Paris si région `eu-west-3`) | chaque page interroge la base plusieurs fois : la latence s'additionne |
+| Options | console d'urgence dans le panneau Iglao | instantanés du VPS | console : pour reprendre la main si SSH est fermé par erreur |
 
-**À confirmer auprès d'Iglao** (non trouvé dans leurs offres publiques) :
-- la sauvegarde ou les instantanés du VPS ;
+**Accès nécessaires à l'installation (à préparer par toi) :**
+1. l'**adresse IP** du VPS et un accès **root** :
+   - de préférence par **clé SSH**, ta clé publique saisie à la commande ;
+   - sinon par le mot de passe root initial, que tu taperas toi-même, jamais dans une conversation ;
+2. l'accès au **panneau Iglao** (console, redémarrage, pare-feu du fournisseur s'il existe, avec les ports 22, 80 et 443 ouverts) ;
+3. l'accès à la **zone DNS** de `tamurtjobs.com` : enregistrements A et AAAA, CAA, Resend ;
+4. GitHub → environnement `production` (§ 6) : la clé de déploiement générée par toi ;
+5. les valeurs de `/etc/tamurt-jobs/env` :
+   - Supabase production ;
+   - Resend ;
+   - Turnstile production ;
+   - `CRON_SECRET`, généré sur le serveur ;
+   - Stripe, plus tard.
+
+   Tu les saisis toi-même sur le serveur.
+
+**À demander à Iglao** (réponses introuvables dans leurs offres publiques) :
+- l'emplacement du centre de données ;
+- les sauvegardes ou instantanés du VPS ;
 - l'IPv6 ;
-- le comportement de la protection anti-DDoS envers les webhooks de Stripe.
+- le comportement de la protection anti-DDoS envers les webhooks de Stripe ;
+- leurs coordonnées complètes (raison sociale, adresse, téléphone), obligatoires dans les mentions légales en tant qu'hébergeur.
 
 ## 2. Ce qui tourne où
 
@@ -241,15 +263,88 @@ journalctl -t tamurt-jobs-cron --since today
 - **Nginx :** `/var/log/nginx/`. Ces journaux contiennent des adresses IP : régler leur conservation à 14 jours (`/etc/logrotate.d/nginx` : `daily` et `rotate 14`).
 - **Erreurs :** Sentry, si `NEXT_PUBLIC_SENTRY_DSN` est défini.
 - **Disponibilité :** sonde externe sur `https://<domaine>/api/health`. En production, la réponse publique se limite à `{"status","database"}`.
+- **Tâches planifiées qui ne tournent plus :** facultatif, avec un service de « signal de vie » (par exemple Healthchecks.io, offre gratuite). Créer trois contrôles nommés `maintenance` (toutes les heures), `emails` (toutes les 10 minutes) et `alerts` (tous les jours), puis ajouter dans `/etc/tamurt-jobs/env` :
+
+  ```
+  CRON_HEARTBEAT_URL=https://hc-ping.com/<clé du projet>
+  ```
+
+  `run-cron.sh` appelle `<CRON_HEARTBEAT_URL>/<tâche>` après chaque exécution réussie. Le service alerte par e-mail si un signal manque (vérifié le 01/12 avec un faux service).
 
 ## 10. Sauvegardes
 
-- **Base de données :** Supabase Pro (sauvegarde quotidienne, 7 jours), plus un export manuel avant le lancement et avant chaque migration risquée (`docs/RUNBOOK.md`).
-- **Fichiers** (CV, justificatifs, logos) : Supabase Storage, absents des sauvegardes de la base. **Point ouvert.**
-- **Serveur :**
-  - garder une copie de `/etc/tamurt-jobs/env` dans un gestionnaire de mots de passe ;
-  - instantané du VPS si Iglao le propose ;
-  - tout le reste se reconstruit avec ce dossier et un déploiement.
+| Donnée | Sauvegarde | Fréquence, conservation |
+| --- | --- | --- |
+| Base (comptes, offres, candidatures) | Supabase Pro (automatique) | quotidienne, 7 jours |
+| Base, copie indépendante | `bin/backup-db.sh` : export `pg_dump` chiffré | chaque nuit, 14 jours sur le serveur (+ copie externe facultative) |
+| Fichiers (CV, justificatifs, logos), absents des sauvegardes de la base | `bin/backup-files.sh` : archive chiffrée de Supabase Storage | chaque dimanche, 4 semaines |
+| Serveur | `/etc/tamurt-jobs/env` et `backup.env` dans un gestionnaire de mots de passe ; instantané du VPS si Iglao le propose | à chaque changement |
+
+Les sauvegardes sont **chiffrées à la source** avec `age`. Le serveur ne détient que la clé
+**publique** : il peut chiffrer mais jamais relire une sauvegarde. Les fichiers (données
+personnelles) ne sont jamais écrits en clair sur le disque : l'archive est chiffrée au fil de l'eau.
+
+**Mise en place (une fois) :**
+
+1. Sur **ton ordinateur**, créer la paire de clés et ranger la clé privée hors ligne (gestionnaire de mots de passe) ; elle seule permet de restaurer :
+
+   ```bash
+   age-keygen -o tamurt-backup.key
+   ```
+
+   La ligne `# public key: age1…` affichée est la clé publique.
+2. Sur le serveur : `age` et le client PostgreSQL **17** (Supabase utilise PostgreSQL 17 ; Ubuntu 24.04 ne fournit que la version 16, refusée par `pg_dump`) :
+
+   ```bash
+   apt-get install -y age postgresql-common && /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y && apt-get install -y postgresql-client-17
+   ```
+
+3. Réglages, lisibles par root seulement :
+
+   ```bash
+   install -m 600 -o root -g root /dev/null /etc/tamurt-jobs/backup.env && nano /etc/tamurt-jobs/backup.env
+   ```
+
+   ```
+   PGHOST=<hôte du « Session pooler » : Supabase → Connect>
+   PGPORT=5432
+   PGUSER=postgres.<ref du projet>
+   PGPASSWORD=<mot de passe de la base>
+   PGDATABASE=postgres
+   PGSSLMODE=require
+   PG_DUMP=/usr/lib/postgresql/17/bin/pg_dump
+   BACKUP_AGE_RECIPIENT=age1…
+   # facultatif : copie externe (rclone configuré par root) et signaux de vie
+   # BACKUP_RCLONE_REMOTE=<remote>:tamurt-jobs-backups
+   # BACKUP_HEARTBEAT_URL=https://hc-ping.com/<clé>/backup-db
+   # BACKUP_FILES_HEARTBEAT_URL=https://hc-ping.com/<clé>/backup-files
+   ```
+
+4. Planification et premier essai :
+
+   ```bash
+   install -m 644 /root/iglao/cron/tamurt-jobs-backup /etc/cron.d/tamurt-jobs-backup && /srv/tamurt-jobs/bin/backup-db.sh && /srv/tamurt-jobs/bin/backup-files.sh && ls -la /var/backups/tamurt-jobs/*/
+   ```
+
+**Restaurer (et tester la restauration une fois par mois)**, sur un poste de confiance, jamais
+sur la base de production :
+
+- base : déchiffrer, puis restaurer dans une base PostgreSQL 17 vide (un projet Supabase de test, ou un conteneur local), en tant que super-utilisateur :
+
+  ```bash
+  age -d -i tamurt-backup.key tamurt-jobs-db-<date>.dump.age > base.dump && pg_restore --no-owner --no-privileges --clean --if-exists -d "<base de test>" base.dump
+  ```
+
+- fichiers : `age -d -i tamurt-backup.key tamurt-jobs-files-<date>.tar.age | tar -xf - -C <dossier>` (un dossier par compartiment).
+
+Test réalisé le 01/12/2026 sur la pile locale (base de test) :
+- sauvegarde de la base (3,3 Mo chiffrés), puis restauration dans un PostgreSQL 17 vide : 0 erreur ;
+- comptes identiques pour chaque table, de `auth.users` à `storage.objects`, et 54 politiques RLS rétablies ;
+- sauvegarde des fichiers : 222 sur 222 archivés, et un échantillon identique octet pour octet au stockage.
+
+Les fichiers d'une personne qui a demandé l'effacement de son compte disparaissent des archives
+au bout de 4 semaines (durée de conservation des archives) : à mentionner dans la politique de
+confidentialité ([docs/DATA_RETENTION.md](../docs/DATA_RETENTION.md)).
 
 ## 11. Mettre à jour le serveur
 

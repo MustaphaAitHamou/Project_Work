@@ -14,7 +14,9 @@ APP_URL="${APP_URL:-http://127.0.0.1:3000}"
 STATE_DIR="${STATE_DIR:-/srv/tamurt-jobs/shared/cron}"
 log() { if command -v logger > /dev/null; then logger -t tamurt-jobs-cron "$*"; else echo "tamurt-jobs-cron: $*"; fi; }
 
-secret="$(grep -E '^CRON_SECRET=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//')"
+# `|| true`: a missing secret must reach the message below (under pipefail, grep finding nothing
+# would otherwise end the script silently).
+secret="$({ grep -E '^CRON_SECRET=' "$ENV_FILE" || true; } | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//')"
 if [ -z "$secret" ]; then log "$job: CRON_SECRET missing in $ENV_FILE"; exit 1; fi
 
 mkdir -p "$STATE_DIR"
@@ -27,4 +29,8 @@ out="$STATE_DIR/cron-$job.out"
 code="$(printf 'header = "Authorization: Bearer %s"\n' "$secret" |
   curl --config - -sS -o "$out" -w '%{http_code}' --max-time 300 "$APP_URL/api/cron/$job" || echo 000)"
 log "$job: HTTP $code $(head -c 300 "$out" 2> /dev/null | tr -d '\n')"
-[ "$code" = "200" ]
+[ "$code" = "200" ] || exit 1
+# Optional heartbeat (e.g. Healthchecks.io: one check per job, named maintenance, emails, alerts):
+# the monitoring service raises an alert when a job stops reporting.
+heartbeat="$({ grep -E '^CRON_HEARTBEAT_URL=' "$ENV_FILE" || true; } | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//')"
+if [ -n "$heartbeat" ]; then curl -fsS -m 10 "${heartbeat%/}/$job" > /dev/null || log "$job: heartbeat not reached"; fi

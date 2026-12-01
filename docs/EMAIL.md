@@ -60,6 +60,23 @@ Pour que je puisse tester l'envoi réel depuis cette session, la même clé est 
 - **Liens** : `{{ .SiteURL }}/auth/confirm?token_hash=…&type=…&locale=…`. La page ouverte demande **un clic** avant d'utiliser le jeton à usage unique : les filtres de messagerie (Microsoft Defender Safe Links, antivirus) qui ouvrent les liens avant la personne ne le consomment plus. Redirections : inscription → espace candidat ou création d'entreprise (recruteur) ; mot de passe → page « nouveau mot de passe » ; lien expiré ou déjà utilisé → connexion avec un message clair.
 - **Vérifié** (`tests/integration/auth/auth-email-templates.test.ts`, vrai serveur Auth local + boîte de test) : chaque modèle déclenché pour de vrai, langue (dont l'arabe de droite à gauche et le français par défaut), objet, identité, lien et type, aucune variable non remplie.
 
+### 3.1 bis Constat du 01/12/2026 : modèles par défaut encore actifs en préproduction
+
+- La préproduction utilise toujours les **modèles par défaut de Supabase** :
+  - en anglais ;
+  - avec le lien `{{ .ConfirmationURL }}`, qui passe par Supabase avant de revenir sur le site avec `?code=…` ;
+  - alertes de sécurité désactivées.
+- **Défaut trouvé et corrigé** : l'application n'acceptait que les liens `token_hash` des modèles Tamurt.
+  - Avec les modèles par défaut, la confirmation d'inscription finissait sur « lien invalide », alors que le compte était bien confirmé.
+  - La réinitialisation du mot de passe était impossible.
+  - Le défaut a été reproduit en réel sur la pile locale le 01/12.
+- Désormais, `/auth/confirm` accepte aussi ce format, en deux temps :
+  - l'ouverture du lien n'utilise rien ;
+  - le clic sur la page échange le code et mène au nouveau mot de passe ou à l'espace.
+  - Ouvert dans un autre navigateur, le lien de confirmation indique que l'adresse est confirmée et invite à se connecter.
+  - Tests : `tests/unit/auth-confirm-route.test.ts` (10) et `tests/e2e/default-email-links.spec.ts` (3), qui rejoue de vrais liens Supabase.
+- Les modèles Tamurt (§ 3.2) restent à appliquer, pour la langue, l'identité et le lien qui ne passe pas par Supabase.
+
 ### 3.2 Appliquer les modèles en préproduction puis en production
 
 **Option A (recommandée) : jeton temporaire, 2 minutes.**
@@ -86,6 +103,28 @@ Pour que je puisse tester l'envoi réel depuis cette session, la même clé est 
 | Emails → **SMTP Settings** | **non configuré** : Supabase n'envoie qu'aux membres de l'équipe, 2 e-mails par heure. L'inscription d'une adresse extérieure échoue | configurer Resend (3.4) **avant l'ouverture** |
 | Rate Limits → e-mails envoyés par heure | 2 | 100 après le SMTP Resend (ajuster au trafic) |
 | Confirm email, mot de passe 10 caractères (minuscules, majuscules, chiffres), TOTP | conformes | — |
+
+### 3.3 bis E-mails de l'application (file d'envoi) : réglages Vercel et serveur
+
+En préproduction, `EMAIL_PROVIDER=none` (constaté le 01/12) : les e-mails de l'application
+restent en file, sans être envoyés. La file est vide aujourd'hui. Ils partiront dès qu'un
+fournisseur sera configuré. Pour les activer, dans Vercel → Settings → Environment Variables
+(cible *Production*), puis redéployer :
+
+| Variable | Valeur | Type |
+| --- | --- | --- |
+| `EMAIL_PROVIDER` | `resend` | plain |
+| `RESEND_API_KEY` | clé API Resend, *Sending access* limité au domaine | **Sensitive** |
+| `EMAIL_FROM` | `Tamurt Jobs <no-reply@notifications.tamurtjobs.com>` (domaine vérifié dans Resend) | plain |
+| `EMAIL_REPLY_TO` | adresse de support qui reçoit vraiment les réponses | plain |
+
+En production (Iglao), les mêmes lignes vont dans `/etc/tamurt-jobs/env`.
+
+Garde-fous déjà en place :
+- les adresses réservées aux tests (`example.com`, `.test`…) ne partent jamais par Resend ;
+- jusqu'à 8 tentatives par message ;
+- les envois bloqués sont repris après 10 minutes ;
+- les e-mails transactionnels passent avant les envois groupés.
 
 ### 3.4 SMTP Resend dans Supabase
 
