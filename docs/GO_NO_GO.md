@@ -15,8 +15,8 @@ Catégories :
 
 | Service | Cat. | État actuel | Tests réellement effectués le 01/12 | Bugs corrigés le 01/12 | Blocages restants | Tes actions | Bloque la bêta gratuite ? | Bloque la facturation réelle ? |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Application (code) | **A** | Fonctionnalités de lancement complètes | Unitaires 182/182 ; intégration 70/70 ; E2E 58 réussis, 0 échec (15 exécutés à part) ; Stripe réel 6/6 ; préproduction réelle __PREPROD__ | Liens d'e-mail Supabase par défaut (réinitialisation impossible, confirmation en erreur) ; arrêts silencieux de `run-cron.sh` | — | — | Non | Non |
-| GitHub Actions | **A** | CI puis déploiement automatique sur `claude/jobs-lancement` | Runs du 28/11 entièrement verts (tests, puis déploiement vérifié) ; run du 01/12 : __RUN__ | — | — | — | Non | Non |
+| Application (code) | **A** | Fonctionnalités de lancement complètes | Unitaires 182/182 ; intégration 70/70 ; E2E 58 réussis, 0 échec (15 exécutés à part) ; Stripe réel 6/6 ; préproduction réelle 9/9 sur le déploiement du 01/12 (les 4 essais avec le vrai widget restent manuels) | Liens d'e-mail Supabase par défaut (réinitialisation impossible, confirmation en erreur) ; arrêts silencieux de `run-cron.sh` | — | — | Non | Non |
+| GitHub Actions | **A** | CI puis déploiement automatique sur `claude/jobs-lancement` | Runs du 28/11 entièrement verts (tests, puis déploiement vérifié) ; run du 01/12 (`36f9d0a`) entièrement vert : CI avec 58 E2E sur le runner GitHub, puis déploiement automatique vérifié | — | — | — | Non | Non |
 | Vercel (préproduction) | **A**/B | Déployée, Vercel Authentication sur **tous** les déploiements, `noindex`, 3 tâches planifiées quotidiennes, région Paris | Pages, redirections, 404, refus 401 des tâches planifiées sans secret, refus 400 du webhook non signé, en-têtes de sécurité, santé | — | Variables e-mail absentes (`EMAIL_PROVIDER=none`) ; pas de Sentry ; `TURNSTILE_SECRET_KEY` en *plain* ; secret de contournement exposé lors de l'audit | § 2, actions 2 à 4 | Non (la production est sur Iglao) | Non |
 | Supabase (préproduction) | **B** | 26/26 migrations, 3 compartiments de stockage conformes, réglages d'authentification conformes | Comparaison des migrations par nom ; stockage ; réglages d'authentification | — | **CAPTCHA : secret d'un autre widget**, donc toute connexion échoue ; modèles d'e-mail par défaut ; pas de SMTP | § 2, actions 1 et 5 | Non (préproduction), mais empêche ta recette | Non |
 | Supabase (production) | **C** | Projet non créé | — | — | Projet, migrations, authentification, modèles, SMTP, premier administrateur | § 3 | **Oui** | Oui |
@@ -146,4 +146,9 @@ Détail des commandes : [deploy/iglao/README.md](../deploy/iglao/README.md).
 
 ## 7. Dernier commit et déploiement
 
-__DEPLOY__
+- Code déployé : commit `36f9d0a`.
+  - Run GitHub Actions 46643112745 : CI verte (types, lint, unitaires, base, intégration, 58 E2E), puis déploiement automatique.
+  - Vercel `dpl_9uDHjJ2gvsZChWbosFUp7BcvLZKW` : READY, servi par https://tamurt-jobs-preprod.vercel.app.
+  - Protection vérifiée sur l'alias et l'adresse unique, santé OK.
+  - Contrôles de la préproduction réelle : 9 sur 9.
+- Les commits suivants ne modifient que la documentation ; GitHub Actions les teste et les déploie de la même façon.
