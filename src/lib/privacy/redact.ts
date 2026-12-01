@@ -8,13 +8,19 @@
  * simpler mask (app.mask_personal_text) to whatever is saved.
  */
 
+import { NOT_NAME_WORDS, PARTICLES, fold } from "./cv-vocabulary";
+import { NAME_LABEL } from "./identity-detect";
+
 export const REDACTION_CATEGORIES = ["name", "email", "phone", "link", "address", "birth", "age", "personal"] as const;
 export type RedactionCategory = (typeof REDACTION_CATEGORIES)[number];
 
 export type RedactionLabels = Record<RedactionCategory, string>;
 
 export interface RedactionOptions {
-  /** First and last names of the person (each part of a compound name is also hidden). */
+  /**
+   * Names to hide: those of the account and those found in the CV itself (identity-detect.ts).
+   * Each part of a compound name is also hidden, except particles (« de », « van », « ben »).
+   */
   names?: readonly string[];
   /** Other exact values to hide (e-mail address, phone number…). */
   knownValues?: readonly string[];
@@ -57,13 +63,23 @@ function namePattern(name: string): string {
     .join("[\\s'’-]+");
 }
 
-/** Full names, then each part of 3 letters or more; longest first. */
+/**
+ * Full names, the first two joined (first and last name of the account), each word (« AÏT-MEZROUF »),
+ * the end of a name of three words or more (« Ben Haddoumi »), then each part of 3 letters or
+ * more; longest first. Particles alone (« de », « des », « van », « Aït ») are never hidden.
+ */
 export function nameVariants(names: readonly string[]): string[] {
   const out = new Set<string>();
   const clean = names.map((n) => n.trim()).filter((n) => n.length >= 2);
+  const keep = (part: string) => part.length >= 3 && !PARTICLES.has(fold(part));
   for (const n of clean) out.add(n);
-  if (clean.length >= 2) out.add(clean.join(" "));
-  for (const n of clean) for (const part of n.split(/[\s'’-]+/u)) if (part.length >= 3) out.add(part);
+  if (clean.length >= 2) out.add(clean.slice(0, 2).join(" "));
+  for (const n of clean) {
+    const words = n.split(/\s+/u);
+    for (const w of words) if (keep(w)) out.add(w);
+    if (words.length >= 3) out.add(words.slice(1).join(" "));
+    for (const part of n.split(/[\s'’-]+/u)) if (keep(part)) out.add(part);
+  }
   return [...out].sort((a, b) => b.length - a.length || a.localeCompare(b));
 }
 
@@ -87,6 +103,8 @@ const LINE_START = "^(\\s*[-•*]?\\s*)";
 const SEP = "(\\s*[:：-]\\s*|\\s+)";
 const COLON = "(\\s*[:：-]\\s*)";
 const LABELLED: Array<[RegExp, RedactionCategory]> = [
+  // « Nom : … », « Prénom : … », « Name: … » : the value is a name, whatever it looks like.
+  [NAME_LABEL, "name"],
   [
     re(
       `${LINE_START}(date\\s+(?:et\\s+lieu\\s+)?de\\s+naissance|lieu\\s+de\\s+naissance|date\\s+of\\s+birth|place\\s+of\\s+birth|birth\\s*date|d\\.?o\\.?b\\.?|fecha\\s+de\\s+nacimiento|lugar\\s+de\\s+nacimiento|تاريخ\\s+الميلاد|مكان\\s+الميلاد)${SEP}(.+)$`,
@@ -144,9 +162,15 @@ const INLINE: Array<[RegExp, RedactionCategory]> = [
   [re(`${B}\\d{5}\\s+\\p{Lu}[\\p{L}'’-]+(?:[ -]\\p{Lu}[\\p{L}'’-]+){0,3}${E}`, "gu"), "address"],
   [re(`${B}[A-Z]\\d[A-Z]\\s?\\d[A-Z]\\d${E}`, "gu"), "address"], // Canadian postal code
   [re(`${B}[A-Z]{1,2}\\d[A-Z\\d]?\\s\\d[A-Z]{2}${E}`, "gu"), "address"], // UK postcode
-  // Civility titles reveal the gender.
-  [re(`${B}(?:M\\.|Mr\\.?|Mrs\\.?|Ms\\.?|Mme\\.?|Mlle\\.?|Monsieur|Madame|Mademoiselle|Sr\\.|Sra\\.|Srta\\.)(?=\\s+\\p{Lu})`, "gu"), "personal"],
 ];
+
+// Civility titles reveal the gender, and the words after them are a person's name
+// (« Mme Durand », « M. Jean Martin », « Sr. García López »): both are hidden.
+const CIVILITY_NAME = re(
+  `${B}(M\\.|Mr\\.?|Mrs\\.?|Ms\\.?|Mme\\.?|Mlle\\.?|Monsieur|Madame|Mademoiselle|Sr\\.|Sra\\.|Srta\\.)([ \\t]+)(\\p{Lu}[\\p{L}\\p{M}'’-]*(?:(?:[ \\t]+(?:de|du|des|del|da|di|van|von|le|la|el|al|ben|bin|ait|aït))*[ \\t]+\\p{Lu}[\\p{L}\\p{M}'’-]*){0,2})`,
+  "gu",
+);
+const NOT_A_NAME_AFTER_TITLE = /^(?:le|la|les|l|de|du)$/iu;
 
 // Details that only mean something at the top of the CV (where the personal block is).
 const SEGMENT_START = "(?<=^|[,;|•·]\\s*)";
@@ -234,6 +258,13 @@ export function redactPersonalData(input: string, options: RedactionOptions): Re
 
   // 4. Inline details anywhere, then those that only make sense in the header.
   for (const [pattern, category] of INLINE) text = apply(text, pattern, category);
+  text = text.replace(CIVILITY_NAME, (match: string, titleText: string, space: string, name: string) => {
+    const isName = !NOT_A_NAME_AFTER_TITLE.test(name) && looksLikeName(name);
+    // « Sr. » before a job title is « Senior » (« Sr. Data Engineer »), not « Señor ».
+    if (!isName && titleText === "Sr.") return match;
+    const title = mark("personal");
+    return isName ? `${title}${space}${mark("name")}` : `${title}${space}${name}`;
+  });
   const lines = text.split("\n");
   let header = lines.slice(0, HEADER_LINES).join("\n");
   for (const [pattern, category] of HEADER_ONLY) header = apply(header, pattern, category);
@@ -244,18 +275,56 @@ export function redactPersonalData(input: string, options: RedactionOptions): Re
     text = apply(text, re(`${B}${namePattern(name)}${E}`), "name");
   }
 
-  // 6. Labels, then tidy up (no runs of blank lines or spaces).
+  // 6. Labels (a name masked in several pieces shows as one: « [nom masqué] »), then tidy up
+  //    (no runs of blank lines or spaces).
+  const nameLabel = escapeRegExp(options.labels.name);
   text = text
     .replace(SENTINEL, (_, code: string) => {
       const index = Number([...code].map((c) => c.charCodeAt(0) - 0xe100).join(""));
       return options.labels[hidden[index]];
     })
+    .replace(new RegExp(`${nameLabel}(?:[ \\t'’-]+${nameLabel})+`, "gu"), options.labels.name)
     .replace(/\n{3,}/g, "\n\n")
     .split("\n")
     .map((line) => line.replace(/[ \t]{2,}/g, " ").trimEnd())
     .join("\n")
     .trim();
   return { text, counts };
+}
+
+/** The words after a civility are a name unless they are a job or a common CV word (« Mme Directrice »). */
+function looksLikeName(words: string): boolean {
+  return words.split(/\s+/u).every((w) => {
+    const f = fold(w);
+    return PARTICLES.has(f) || !NOT_NAME_WORDS.has(f);
+  });
+}
+
+/** Direct identifiers that must never reach a recruiter. */
+export type DirectIdentifier = "email" | "phone" | "link" | "name_field" | "personal_field";
+
+/**
+ * Direct identifiers still visible in a text meant for recruiters: contact details, links, and
+ * « Nom : … » or « Date de naissance : … » lines whose value is not masked. Last check before
+ * display (independent of the language of the masking labels: a bracketed value counts as
+ * masked). Returns categories only, never the values.
+ */
+export function findDirectIdentifiers(input: string): DirectIdentifier[] {
+  const found = new Set<DirectIdentifier>();
+  const text = input.replace(/\r\n?/g, "\n");
+  if (text.search(EMAIL) >= 0) found.add("email");
+  if (text.search(URL_RE) >= 0 || text.search(SOCIAL) >= 0 || text.search(HANDLE) >= 0) found.add("link");
+  if (text.search(PHONE) >= 0) found.add("phone");
+  for (const line of text.split("\n")) {
+    for (const [pattern, category] of LABELLED) {
+      const m = pattern.exec(line);
+      if (!m) continue;
+      const value = m[4].trim();
+      if (value && !/^(?:\[[^\]]*\]\s*)+$/u.test(value)) found.add(category === "name" ? "name_field" : "personal_field");
+      break;
+    }
+  }
+  return [...found];
 }
 
 /** Total number of hidden items. */

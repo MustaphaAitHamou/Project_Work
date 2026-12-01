@@ -15,6 +15,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ApplicationControls } from "@/components/employer/application-controls";
 import { IdentityRequestButton } from "@/components/employer/identity-request-button";
 import { getRegionNames } from "@/lib/jobs/queries";
+import { findDirectIdentifiers } from "@/lib/privacy/redact";
+import { neutralJobTitle } from "@/lib/privacy/neutral-title";
+import { AnonymizedCvView } from "@/components/privacy/anonymized-cv-view";
 
 /** Professional profile transmitted with the application (no identity, see recruiter_get_application). */
 interface Profile {
@@ -88,6 +91,12 @@ export default async function ApplicationPage({ params }: { params: Promise<{ lo
   const name = identity ? `${identity.first_name ?? ""} ${identity.last_name ?? ""}`.trim() : "";
   const date = (v: string | null) => (v ? formatDate(v, locale) : "");
   const region = s.region_code ? regionNames.get(`${s.country_code}.${s.region_code}`) : null;
+  // Last check before display: a direct identifier still visible (contact details, « Nom : … »)
+  // keeps the text away from the recruiter, whatever the database says. Categories only are logged.
+  const direct = app.resume.anonymized_text ? findDirectIdentifiers(app.resume.anonymized_text) : [];
+  const cvWithheld = direct.length > 0;
+  if (cvWithheld) console.warn("anonymized cv withheld from recruiter", app.id, direct.join(","));
+  const cvText = cvWithheld ? null : app.resume.anonymized_text;
   return (
     <div className="space-y-6">
       <PageHeader
@@ -110,7 +119,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ lo
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>{s.headline || t("profile")}</CardTitle>
+              <CardTitle>{(identity ? s.headline : neutralJobTitle(s.headline)) || t("profile")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
               {s.summary && <p className="whitespace-pre-line">{s.summary}</p>}
@@ -181,7 +190,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ lo
                 <ul className="space-y-4 text-sm">
                   {s.experiences.map((e, i) => (
                     <li key={i}>
-                      <p className="font-medium">{e.title}</p>
+                      <p className="font-medium">{identity ? e.title : neutralJobTitle(e.title)}</p>
                       <p className="text-muted-foreground">
                         {[e.company_name, e.location].filter(Boolean).join(" · ")} — {formatDate(e.start_date, locale, { month: "short", year: "numeric" })} –{" "}
                         {e.is_current ? t("present") : formatDate(e.end_date, locale, { month: "short", year: "numeric" })}
@@ -218,7 +227,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ lo
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
-              {app.resume.anonymized_text ? (
+              {cvText ? (
                 <>
                   <p className="text-xs text-muted-foreground">{ta("recruiter.cvApproved")}</p>
                   {/* Long CVs scroll inside the card; focusable so that keyboard users can scroll it. */}
@@ -226,13 +235,14 @@ export default async function ApplicationPage({ params }: { params: Promise<{ lo
                     tabIndex={0}
                     role="region"
                     aria-label={ta("recruiter.cvTitle")}
-                    className="max-h-[32rem] overflow-y-auto rounded-md border bg-muted/30 p-4 leading-relaxed whitespace-pre-line focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    className="max-h-[40rem] overflow-y-auto rounded-lg border bg-card p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:p-5"
+                    dir="auto"
                   >
-                    {app.resume.anonymized_text}
+                    <AnonymizedCvView text={cvText} />
                   </div>
                 </>
               ) : (
-                <p className="text-muted-foreground">{ta("recruiter.cvNotApproved")}</p>
+                <p className="text-muted-foreground">{cvWithheld || app.resume.anonymized_status === "rechecking" ? ta("recruiter.cvRechecking") : ta("recruiter.cvNotApproved")}</p>
               )}
             </CardContent>
           </Card>

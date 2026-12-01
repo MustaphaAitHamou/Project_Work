@@ -28,6 +28,7 @@ export const EMAIL_TEMPLATES = [
   "identity_reveal_requested",
   "identity_reveal_answered",
   "report_decision",
+  "anonymized_cv_recheck",
 ] as const;
 export type EmailTemplate = (typeof EMAIL_TEMPLATES)[number];
 
@@ -165,6 +166,12 @@ const DEFINITIONS: Record<EmailTemplate, (c: Ctx) => Omit<EmailContent, "locale"
       cta: { label: t("identity_reveal_answered.cta"), url: url(`/employer/applications/${s(p.application_id)}`) },
     };
   },
+  // To the candidate: an anonymised CV approved before the current checks goes back to review.
+  anonymized_cv_recheck: ({ t, p, url }) => ({
+    subject: t("anonymized_cv_recheck.subject"),
+    paragraphs: [t("anonymized_cv_recheck.body")],
+    cta: { label: t("anonymized_cv_recheck.cta"), url: url(/^[0-9a-f-]{36}$/.test(s(p.version_id)) ? `/candidate/resumes/${s(p.version_id)}/anonymized` : "/candidate/resumes") },
+  }),
   report_decision: ({ t, p }) => ({
     subject: t("report_decision.subject"),
     paragraphs: [

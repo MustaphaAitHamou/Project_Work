@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
+import { neutralJobTitle } from "@/lib/privacy/neutral-title";
 
 const STATUSES = ["submitted", "viewed", "shortlisted", "rejected", "hired", "job_closed"] as const;
 const SORTS = ["recent", "oldest", "rating", "skills"] as const;
@@ -119,7 +120,8 @@ export default async function JobApplicationsPage({
                   <p className="text-xs text-muted-foreground">
                     {[
                       a.identity_revealed && a.display_name ? ta("alias", { alias: a.alias }) : null,
-                      a.headline,
+                      // Anonymous phase: no gender inferred from the job title (« Développement web »).
+                      a.identity_revealed ? a.headline : neutralJobTitle(a.headline),
                       a.region_code ? regionNames.get(`${a.country_code}.${a.region_code}`) : null,
                       countryName(a.country_code),
                     ]

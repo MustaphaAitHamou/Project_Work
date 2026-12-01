@@ -89,7 +89,9 @@ test.describe("Employer journey", () => {
     await expect(page.getByText("Amel Durand")).toHaveCount(0);
     await page.getByRole("link", { name: `Candidat #${alias}` }).click();
     await expect(page.getByRole("heading", { name: `Candidat #${alias}` })).toBeVisible();
-    await expect(page.getByText("Développeuse React").first()).toBeVisible();
+    // Anonymous phase: the profile title does not tell the gender (« Développeuse React » → neutral form).
+    await expect(page.getByText("Développement React", { exact: true })).toBeVisible();
+    await expect(page.getByText("Développeuse React", { exact: true })).toHaveCount(0);
     await expect(page.getByText(candidate.email)).toHaveCount(0);
     expect(await page.content()).not.toContain(candidate.email); // not even in the page payload
     const [viewed] = await sql(`select status, first_viewed_at from public.applications where job_id = $1`, [jobId]);
@@ -107,6 +109,8 @@ test.describe("Employer journey", () => {
     await page.reload();
     await expect(page.getByRole("heading", { name: "Amel Durand" })).toBeVisible();
     await expect(page.getByText(candidate.email)).toBeVisible();
+    // Identity shared with the candidate's consent: the title as written by the candidate.
+    await expect(page.getByText("Développeuse React", { exact: true })).toBeVisible();
 
     // CV download goes through authorisation + short-lived signed URL
     const download = await page.request.get(`/api/applications/${appId}/resume`, { maxRedirects: 0 });

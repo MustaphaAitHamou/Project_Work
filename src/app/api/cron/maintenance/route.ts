@@ -4,10 +4,11 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { cancelSubscriptionsAtPeriodEnd } from "@/lib/billing/subscriptions";
 import { purgeResumeFiles, VERIFICATION_BUCKET } from "@/lib/files/resume-storage";
 import { processEmailOutbox } from "@/lib/email/outbox";
+import { recheckApprovedAnonymizedCvs } from "@/lib/privacy/anonymized-cv-checks";
 
 export const maxDuration = 60;
 
-/** Hourly: payment grace periods, deadlines, renewal reconciliation, retention purges, expired identity requests. */
+/** Hourly: payment grace periods, deadlines, renewal reconciliation, retention purges, expired identity requests, anonymised CV re-checks. */
 export async function GET(request: Request) {
   if (!isAuthorizedCron(request)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const admin = createAdminClient();
@@ -26,10 +27,13 @@ export async function GET(request: Request) {
   }
   // Requests to lift an application's anonymity that the candidate did not answer in time.
   const { data: expiredIdentityRequests } = await admin.rpc("expire_identity_requests");
+  // Anonymised CVs approved before the current checks: checked again (hidden from recruiters meanwhile).
+  const anonymizedCvs = await recheckApprovedAnonymizedCvs(admin, 20).catch((e: unknown) => ({ error: e instanceof Error ? e.message : "error" }));
   const emails = await processEmailOutbox(50);
   return NextResponse.json({
     ...report,
     identity_requests_expired: expiredIdentityRequests ?? 0,
+    anonymized_cvs_rechecked: anonymizedCvs,
     renewals_stopped: renewals.done.length,
     renewals_failed: renewals.failed.length,
     emails,

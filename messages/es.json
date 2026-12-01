@@ -1131,6 +1131,11 @@
    "body_resolved": "Gracias por su denuncia (referencia {reference}) sobre la oferta «{job}». Tras examinarla, le hemos dado curso: se han tomado medidas.",
    "body_dismissed": "Gracias por su denuncia (referencia {reference}) sobre la oferta «{job}». Tras examinarla, no hemos constatado ningún incumplimiento de nuestras normas ni de la ley: la oferta no se modifica.",
    "contest": "Si no está de acuerdo con esta decisión, escríbanos a la dirección de contacto indicada en nuestro aviso legal, citando la referencia de la denuncia."
+  },
+  "anonymized_cv_recheck": {
+   "subject": "Vuelve a validar tu CV anónimo",
+   "body": "Hemos reforzado las comprobaciones que protegen tu anonimato. La versión anónima de uno de tus CV contiene un elemento por revisar: ya no se muestra a las empresas hasta que la revises y la valides de nuevo. Tus candidaturas siguen activas; mientras tanto, las empresas ven tu perfil profesional.",
+   "cta": "Revisar mi CV anónimo"
   }
  },
  "countries": {
@@ -2380,13 +2385,14 @@
    "rejectedNoAccess": "Candidatura rechazada: la identidad no está accesible.",
    "contactNotice": "Datos de contacto compartidos solo para esta candidatura. Contacta directamente con la persona candidata; Tamurt Jobs no incluye mensajería.",
    "cvTitle": "CV anonimizado",
-   "cvApproved": "Versión revisada por la persona candidata. Se retiraron los datos personales detectados; aun así, el anonimato no puede garantizarse al 100 %.",
+   "cvApproved": "Versión validada por la persona candidata y revisada por Tamurt Jobs antes de mostrarse. Se retiraron los datos personales detectados; aun así, el anonimato no puede garantizarse al 100 %.",
    "cvNotApproved": "La persona candidata aún no ha validado la versión anónima de su CV. Evalúa el perfil anterior; el CV completo estará disponible cuando se levante el anonimato.",
    "cvLocked": "El CV original solo está disponible con el acuerdo de la persona candidata.",
    "downloadCv": "Descargar el CV original",
    "zone": "Zona deseada",
    "city": "Ciudad",
-   "relocate": "Dispuesto/a a mudarse"
+   "relocate": "Dispuesto/a a mudarse",
+   "cvRechecking": "La versión anónima de este CV se está revisando de nuevo: se mostrará en cuanto la persona candidata la valide otra vez. Mientras tanto, evalúa el perfil de arriba."
   },
   "candidate": {
    "aliasNotice": "La empresa ve esta candidatura con el alias #{alias}, sin tu nombre ni tus datos de contacto.",
@@ -2411,13 +2417,14 @@
     "pending": "Versión anónima por generar",
     "to_review": "Versión anónima por revisar",
     "approved": "Versión anónima validada",
-    "unavailable": "Versión anónima por redactar"
+    "unavailable": "Versión anónima por redactar",
+    "rechecking": "Versión anónima por validar de nuevo"
    },
    "review": "Revisar la versión anónima",
    "open": "Ver la versión anónima",
    "title": "Versión anónima de tu CV",
-   "intro": "Durante la preselección, las empresas nunca ven tu archivo. Leen este texto, sin foto, sin nombre de archivo ni metadatos. Léelo, elimina todo lo que pueda identificarte y valídalo.",
-   "warning": "El enmascarado automático elimina los nombres, datos de contacto, enlaces, dirección, fecha de nacimiento, edad, sexo, nacionalidad y situación familiar que detecta. Puede pasar algo por alto: tú eres quien mejor puede comprobarlo.",
+   "intro": "Durante la preselección, las empresas nunca ven tu archivo. Leen este texto, presentado como en la vista previa, sin foto, sin nombre de archivo ni metadatos. Revísalo, elimina todo lo que pueda identificarte y valídalo.",
+   "warning": "El enmascarado automático elimina los nombres (los de tu cuenta y los escritos en el CV), datos de contacto, enlaces, dirección, fecha de nacimiento, edad, sexo, nacionalidad y situación familiar que detecta; después, el servidor revisa el texto antes de mostrarlo a las empresas. Puede pasar algo por alto: tú eres quien mejor puede comprobarlo.",
    "summary": "{count, plural, =0 {No se ha detectado automáticamente ningún dato personal.} one {# dato personal ocultado automáticamente.} other {# datos personales ocultados automáticamente.}}",
    "textLabel": "Texto que verán las empresas",
    "textHint": "30 000 caracteres como máximo. Las menciones entre corchetes indican lo que se ha ocultado.",
@@ -2430,7 +2437,43 @@
    "notShared": "Mientras no la valides, esta versión no se muestra a las empresas: solo ven tu perfil profesional.",
    "uploadedReview": "CV importado. Revisa ahora su versión anónima.",
    "back": "Volver a mis CV",
-   "failed": "No se ha podido crear la versión anónima. Vuelve a intentarlo en un momento."
+   "failed": "No se ha podido crear la versión anónima. Vuelve a intentarlo en un momento.",
+   "shared": "Esta versión es visible para las empresas durante la preselección.",
+   "recheckNotice": "Hemos reforzado nuestras comprobaciones: esta versión, validada antes, ya no se muestra a las empresas hasta que la valides de nuevo. Revísala y valídala.",
+   "directTitle": "No se puede validar: siguen visibles datos de contacto o datos personales",
+   "directText": "Elimínalos o sustitúyelos por una mención entre corchetes:",
+   "direct": {
+    "email": "una dirección de correo electrónico",
+    "phone": "un número de teléfono o un número de identificación largo",
+    "link": "un enlace o un usuario de red social",
+    "name_field": "una línea «Nombre: …» o «Apellidos: …» sin ocultar",
+    "personal_field": "una línea de datos personales sin ocultar (fecha de nacimiento, dirección, nacionalidad…)"
+   },
+   "suspectsTitle": "{count, plural, one {Un elemento todavía parece un nombre de persona} other {# elementos todavía parecen nombres de personas}}",
+   "suspectsText": "Si es tu nombre o el de otra persona, sustitúyelo en el texto por [nombre oculto]. Si no es un nombre (puesto, empresa, herramienta…), marca la casilla de confirmación debajo del texto.",
+   "suspectLine": "Línea {line}:",
+   "suspectKind": {
+    "header_name": "en la parte superior del CV, donde suele ir el nombre",
+    "person_name": "con forma de «Nombre Apellido»"
+   },
+   "confirmLabel": "{count, plural, one {He comprobado el elemento señalado: no es un nombre de persona y no permite identificarme.} other {He comprobado los # elementos señalados: no son nombres de personas y no permiten identificarme.}}",
+   "checking": "Comprobando…",
+   "previewTitle": "Vista previa: lo que verán las empresas",
+   "previewHint": "Los apartados de tu CV se agrupan para facilitar la lectura; no se añade ni se reformula nada.",
+   "previewEmpty": "Nada que mostrar: las empresas solo verán tu perfil profesional.",
+   "blocked": "No se puede validar: siguen visibles datos de contacto o datos personales. Corrige el texto y valídalo de nuevo.",
+   "confirmNeeded": "{count, plural, one {Texto guardado, aún sin validar: un elemento parece un nombre de persona. Corrígelo o confirma que no es un nombre y vuelve a validar.} other {Texto guardado, aún sin validar: # elementos parecen nombres de personas. Corrígelos o confirma que no son nombres y vuelve a validar.}}",
+   "checkFailed": "No se pudo completar la comprobación (no se pudo volver a leer tu archivo). Inténtalo de nuevo en un momento: la versión no queda validada hasta que la comprobación termine."
+  },
+  "cvView": {
+   "sections": {
+    "profile": "Perfil profesional",
+    "skills": "Competencias",
+    "experience": "Experiencia",
+    "education": "Formación",
+    "certifications": "Títulos y certificaciones",
+    "other": "Otra información profesional"
+   }
   }
  },
  "adminSecurity": {

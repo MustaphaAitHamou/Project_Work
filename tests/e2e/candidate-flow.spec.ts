@@ -60,7 +60,8 @@ test.describe("Candidate journey", () => {
     // Next step: check the anonymous version that recruiters will read, then approve it
     await expect(page).toHaveURL(/\/fr\/candidate\/resumes\/[0-9a-f-]+\/anonymized/);
     await expect(page.getByRole("heading", { name: "Version anonyme de votre CV" })).toBeVisible();
-    await expect(page.getByLabel("Texte montré aux recruteurs")).toHaveValue("Curriculum vitae - Test Candidate");
+    // The first line has the shape of a name ("Test Candidate"): masked in the first version.
+    await expect(page.getByLabel("Texte montré aux recruteurs")).toHaveValue("Curriculum vitae - [nom masqué]");
     await page.getByLabel("Texte montré aux recruteurs").fill("Curriculum vitae\nYasmine Haddad — assistante administrative, yasmine@example.com");
     await page.getByRole("button", { name: "Valider cette version" }).click();
     await expect(page.getByText("Des données personnelles ont encore été détectées et masquées.")).toBeVisible();

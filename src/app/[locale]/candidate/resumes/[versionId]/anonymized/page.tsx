@@ -5,7 +5,9 @@ import { z } from "zod";
 import { Link } from "@/i18n/navigation";
 import { requireCandidate } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
-import { redactionTotal, type RedactionCategory } from "@/lib/privacy/redact";
+import { findDirectIdentifiers, redactionTotal, type RedactionCategory } from "@/lib/privacy/redact";
+import { findIdentitySuspects, suspectsFingerprint } from "@/lib/privacy/identity-detect";
+import { ANONYMIZATION_ENGINE_VERSION } from "@/lib/privacy/anonymized-cv";
 import { PageHeader } from "@/components/layout/dashboard-shell";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -28,7 +30,7 @@ export default async function AnonymizedCvPage({ params }: { params: Promise<{ l
   const [{ data: version }, t] = await Promise.all([
     supabase
       .from("candidate_resume_versions")
-      .select("id, resume_id, anonymized_text, anonymized_status, anonymized_summary, file_deleted_at")
+      .select("id, resume_id, anonymized_text, anonymized_status, anonymized_summary, anonymized_check_version, file_deleted_at")
       .eq("id", versionId)
       .eq("user_id", user.id)
       .maybeSingle(),
@@ -37,9 +39,15 @@ export default async function AnonymizedCvPage({ params }: { params: Promise<{ l
   if (!version || version.file_deleted_at) notFound();
   // Two foreign keys link resumes and versions: the label is read separately.
   const { data: resume } = await supabase.from("candidate_resumes").select("label").eq("id", version.resume_id).maybeSingle();
-  const status = version.anonymized_status as AnonymizedStatus;
+  const stored = version.anonymized_status as AnonymizedStatus;
+  // Validated before the current server checks: hidden from recruiters until validated again.
+  const outdated = stored === "approved" && (version.anonymized_check_version ?? 0) < ANONYMIZATION_ENGINE_VERSION;
+  const status: AnonymizedStatus = outdated ? "rechecking" : stored;
   const masked = redactionTotal((version.anonymized_summary ?? {}) as Partial<Record<RedactionCategory, number>>);
   const label = resume?.label;
+  const text = version.anonymized_text ?? "";
+  const suspects = status === "approved" ? [] : findIdentitySuspects(text, t("labels.name"));
+  const direct = findDirectIdentifiers(text);
   return (
     <div className="space-y-6">
       <Link href="/candidate/resumes" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
@@ -64,8 +72,19 @@ export default async function AnonymizedCvPage({ params }: { params: Promise<{ l
           {status !== "pending" && <p className="mt-1 font-medium">{t("cv.summary", { count: masked })}</p>}
         </AlertDescription>
       </Alert>
-      {status !== "approved" && <p className="text-sm text-muted-foreground">{t("cv.notShared")}</p>}
-      <AnonymizedCvForm versionId={version.id} initialText={version.anonymized_text ?? ""} status={status} />
+      {status === "approved" ? (
+        <p className="text-sm text-success">{t("cv.shared")}</p>
+      ) : (
+        <p className="text-sm text-muted-foreground">{outdated ? t("cv.recheckNotice") : t("cv.notShared")}</p>
+      )}
+      <AnonymizedCvForm
+        versionId={version.id}
+        initialText={text}
+        status={status}
+        initialSuspects={suspects}
+        initialFingerprint={suspectsFingerprint(suspects)}
+        initialDirect={direct}
+      />
     </div>
   );
 }

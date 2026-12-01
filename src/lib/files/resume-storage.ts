@@ -1,9 +1,9 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-export const RESUME_BUCKET = "resumes";
-export const VERIFICATION_BUCKET = "verification-documents";
-export const LOGO_BUCKET = "company-logos";
+import { RESUME_BUCKET } from "./buckets";
+
+export { LOGO_BUCKET, RESUME_BUCKET, VERIFICATION_BUCKET } from "./buckets";
 
 /** Deletes CV files that are no longer referenced, then records the purge. */
 export async function purgeResumeFiles(entries: { version_id: string; storage_path: string }[]) {

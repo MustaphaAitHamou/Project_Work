@@ -156,7 +156,7 @@ describe("anonymous applications", () => {
     expect(JSON.stringify(outbox)).not.toMatch(/Amel|Durand|gmail|12 34/);
   });
 
-  it("shows the anonymised CV only once the candidate approved it, and never lets personal data be approved", async () => {
+  it("shows the anonymised CV only once approved after the server checks, and never lets personal data be approved", async () => {
     const draft = await serviceClient.rpc("resume_store_anonymized_draft", {
       p_user_id: cand.id,
       p_version_id: cand.versionId,
@@ -168,24 +168,66 @@ describe("anonymous applications", () => {
     expect(v.resume.anonymized_text).toBeNull(); // not approved yet
     const [stored] = await sql(`select anonymized_text from public.candidate_resume_versions where id = $1`, [cand.versionId]);
     expect(stored.anonymized_text).toBe("[…]\nDéveloppeuse React depuis 2019 — […]"); // database mask as a safety net
-    // Typing the name back in: saved masked, not approved.
-    const retyped = await cand.client.rpc("resume_save_anonymized_text", {
-      p_version_id: cand.versionId,
-      p_text: "Développeuse React (Amel) depuis 2019",
-      p_approve: true,
-    });
-    expect(retyped.data).toEqual({ status: "to_review", changed: true });
-    const approved = await cand.client.rpc("resume_save_anonymized_text", {
-      p_version_id: cand.versionId,
-      p_text: "Développeuse React depuis 2019. Accessibilité, design systems.",
-      p_approve: true,
-    });
-    expect(approved.data).toEqual({ status: "approved", changed: false });
+    const clean = "01/2019-06/2021 — Développeuse React. Accessibilité, design systems.";
+    // The candidate can no longer approve directly through the API: saved for review only.
+    const direct = await cand.client.rpc("resume_save_anonymized_text", { p_version_id: cand.versionId, p_text: clean, p_approve: true });
+    expect(direct.data).toEqual({ status: "to_review", changed: false });
+    const review = (text: string, approve: boolean, engine: number, userId = cand.id) =>
+      serviceClient.rpc("resume_review_anonymized_text", {
+        p_user_id: userId,
+        p_version_id: cand.versionId,
+        p_text: text,
+        p_approve: approve,
+        p_engine_version: engine,
+        p_confirmed_flags: 0,
+      });
+    // ...nor call the function reserved to the server after its checks.
+    expect((await cand.client.rpc("resume_review_anonymized_text", { p_user_id: cand.id, p_version_id: cand.versionId, p_text: clean, p_approve: true, p_engine_version: 2 })).error?.code).toBe("42501");
+    // Typing the account's name back in: saved masked, not approved.
+    expect((await review("Développeuse React (Amel) depuis 2019", true, 2)).data).toEqual({ status: "to_review", changed: true });
+    // An approval computed with outdated checks is refused.
+    expect((await review(clean, true, 1)).data).toEqual({ status: "to_review", changed: false });
+    // Approved: the period is not taken for a phone number any more.
+    expect((await review(clean, true, 2)).data).toEqual({ status: "approved", changed: false });
     v = await view();
-    expect(v.resume.anonymized_text).toBe("Développeuse React depuis 2019. Accessibilité, design systems.");
-    // Only the owner can edit it.
-    const foreign = await company.owner.client.rpc("resume_save_anonymized_text", { p_version_id: cand.versionId, p_text: "x", p_approve: true });
-    expect(foreign.error?.code).toBe("42501");
+    expect(v.resume).toMatchObject({ anonymized_status: "approved", anonymized_text: clean });
+    // Only the owner's version can be saved.
+    expect((await review("x", true, 2, company.owner.id)).error?.code).toBe("42501");
+  });
+
+  it("hides approvals made before the current checks until they are checked again, and tells the candidate", async () => {
+    const clean = "01/2019-06/2021 — Développeuse React. Accessibilité, design systems.";
+    const seen = async () => (await sql(`select anonymized_updated_at::text as at from public.candidate_resume_versions where id = $1`, [cand.versionId]))[0].at as string;
+    const recheck = async (text: string, stillValid: boolean, at?: string) =>
+      serviceClient.rpc("resume_recheck_anonymized", {
+        p_version_id: cand.versionId,
+        p_seen_updated_at: at ?? (await seen()),
+        p_text: text,
+        p_engine_version: 2,
+        p_still_valid: stillValid,
+      });
+    // Approved with the former checks (names of the account only): hidden from recruiters.
+    await sql(`update public.candidate_resume_versions set anonymized_status = 'approved', anonymized_text = $2, anonymized_check_version = 1 where id = $1`, [cand.versionId, clean]);
+    let v = await view();
+    expect(v.resume).toMatchObject({ anonymized_status: "rechecking", anonymized_text: null });
+    // Clean with the current checks: visible again.
+    expect((await recheck(clean, true)).data).toBe("checked");
+    v = await view();
+    expect(v.resume).toMatchObject({ anonymized_status: "approved", anonymized_text: clean });
+    // Changed by the candidate in between: nothing is done.
+    await sql(`update public.candidate_resume_versions set anonymized_check_version = null where id = $1`, [cand.versionId]);
+    expect((await recheck(clean, false, "2000-01-01 00:00:00+00")).data).toBe("skipped");
+    // Something to fix: back to the candidate (not shown meanwhile), notified without any personal data.
+    expect((await recheck("[nom masqué]\nDéveloppeuse React", false)).data).toBe("to_review");
+    v = await view();
+    expect(v.resume).toMatchObject({ anonymized_status: "to_review", anonymized_text: null });
+    const notes = await sql(`select data from public.notifications where user_id = $1 and type = 'anonymized_cv_recheck'`, [cand.id]);
+    expect(notes).toEqual([{ data: { version_id: cand.versionId } }]);
+    const mails = await sql(`select payload from public.email_outbox where user_id = $1 and template = 'anonymized_cv_recheck'`, [cand.id]);
+    expect(mails).toEqual([{ payload: { version_id: cand.versionId } }]);
+    // Reserved to the server; outdated checks refused.
+    expect((await cand.client.rpc("resume_recheck_anonymized", { p_version_id: cand.versionId, p_seen_updated_at: await seen(), p_text: clean, p_engine_version: 2, p_still_valid: true })).error?.code).toBe("42501");
+    expect((await serviceClient.rpc("resume_recheck_anonymized", { p_version_id: cand.versionId, p_seen_updated_at: await seen(), p_text: clean, p_engine_version: 1, p_still_valid: true })).error?.message).toBe("outdated_checks");
   });
 
   it("lets the recruiter ask once, notifies the candidate, and logs the request", async () => {

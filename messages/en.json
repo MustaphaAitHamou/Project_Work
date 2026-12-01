@@ -1131,6 +1131,11 @@
    "body_resolved": "Thank you for your report (reference {reference}) about the job ad \"{job}\". After review, we have acted on it: measures have been taken.",
    "body_dismissed": "Thank you for your report (reference {reference}) about the job ad \"{job}\". After review, we found no breach of our rules or of the law: the job ad is not changed.",
    "contest": "If you disagree with this decision, write to us at the contact address given in our legal notice, quoting the report reference."
+  },
+  "anonymized_cv_recheck": {
+   "subject": "Please approve your anonymised CV again",
+   "body": "We have strengthened the checks that protect your anonymity. The anonymous version of one of your CVs contains an item to check: it is no longer shown to recruiters until you have read it through and approved it again. Your applications remain active; meanwhile, recruiters see your professional profile.",
+   "cta": "Review my anonymised CV"
   }
  },
  "countries": {
@@ -2380,13 +2385,14 @@
    "rejectedNoAccess": "Application declined: the identity is not accessible.",
    "contactNotice": "Contact details shared for this application only. Contact the candidate directly; Tamurt Jobs has no messaging.",
    "cvTitle": "Anonymised CV",
-   "cvApproved": "Version checked by the candidate. The personal data detected was removed; anonymity cannot, however, be 100% guaranteed.",
+   "cvApproved": "Version validated by the candidate and checked by Tamurt Jobs before display. The personal data detected was removed; anonymity cannot, however, be 100% guaranteed.",
    "cvNotApproved": "The candidate has not yet approved the anonymous version of their CV. Assess the profile above; the full CV becomes available once anonymity is lifted.",
    "cvLocked": "The original CV is only available with the candidate's agreement.",
    "downloadCv": "Download the original CV",
    "zone": "Preferred area",
    "city": "City",
-   "relocate": "Open to relocation"
+   "relocate": "Open to relocation",
+   "cvRechecking": "The anonymised version of this CV is being checked again: it will be shown as soon as the candidate has validated it again. In the meantime, assess the profile above."
   },
   "candidate": {
    "aliasNotice": "The recruiter sees this application under the alias #{alias}, without your name or contact details.",
@@ -2411,13 +2417,14 @@
     "pending": "Anonymous version to generate",
     "to_review": "Anonymous version to check",
     "approved": "Anonymous version approved",
-    "unavailable": "Anonymous version to write"
+    "unavailable": "Anonymous version to write",
+    "rechecking": "Anonymous version to validate again"
    },
    "review": "Check the anonymous version",
    "open": "See the anonymous version",
    "title": "Anonymous version of your CV",
-   "intro": "During preselection, recruiters never see your file. They read this text, without photo, file name or metadata. Read it, remove anything that could identify you, then approve it.",
-   "warning": "Automatic masking removes the names, contact details, links, address, date of birth, age, gender, nationality and family status it detects. It may miss some: you are the best person to check.",
+   "intro": "During preselection, recruiters never see your file. They read this text, laid out as in the preview, without photo, file name or metadata. Read it through, remove anything that could identify you, then approve it.",
+   "warning": "Automatic masking removes the names (those of your account and those written in the CV), contact details, links, address, date of birth, age, gender, nationality and family status it detects; the server then checks the text before showing it to recruiters. It may miss some: you are the best person to check.",
    "summary": "{count, plural, =0 {No personal data detected automatically.} one {# personal detail hidden automatically.} other {# personal details hidden automatically.}}",
    "textLabel": "Text shown to recruiters",
    "textHint": "30,000 characters maximum. Mentions in square brackets show what was hidden.",
@@ -2430,7 +2437,43 @@
    "notShared": "Until you approve it, this version is not shown to recruiters: they only see your professional profile.",
    "uploadedReview": "CV uploaded. Now check its anonymous version.",
    "back": "Back to my CVs",
-   "failed": "The anonymous version could not be created. Please try again in a moment."
+   "failed": "The anonymous version could not be created. Please try again in a moment.",
+   "shared": "This version is visible to recruiters during preselection.",
+   "recheckNotice": "Our checks have been strengthened: this version, approved earlier, is no longer shown to recruiters until you approve it again. Read it through, then approve it.",
+   "directTitle": "Cannot approve: contact details or personal data are still visible",
+   "directText": "Remove them or replace them with a note in square brackets:",
+   "direct": {
+    "email": "an e-mail address",
+    "phone": "a phone number or a long identification number",
+    "link": "a link or a social media handle",
+    "name_field": "a “Name: …” or “First name: …” line that is not masked",
+    "personal_field": "a line of personal data that is not masked (date of birth, address, nationality…)"
+   },
+   "suspectsTitle": "{count, plural, one {One item still looks like a person's name} other {# items still look like people's names}}",
+   "suspectsText": "If it is your name or someone else's, replace it in the text with [name hidden]. If it is not a name (job title, company, tool…), tick the confirmation box below the text.",
+   "suspectLine": "Line {line}:",
+   "suspectKind": {
+    "header_name": "at the top of the CV, where the name usually is",
+    "person_name": "shaped like “First name Last name”"
+   },
+   "confirmLabel": "{count, plural, one {I have checked the flagged item: it is not a person's name and it cannot identify me.} other {I have checked the # flagged items: they are not people's names and they cannot identify me.}}",
+   "checking": "Checking…",
+   "previewTitle": "Preview: what recruiters will see",
+   "previewHint": "The sections of your CV are grouped for reading; nothing is added or reworded.",
+   "previewEmpty": "Nothing to show: recruiters will only see your professional profile.",
+   "blocked": "Cannot approve: contact details or personal data are still visible. Correct the text, then approve it again.",
+   "confirmNeeded": "{count, plural, one {Text saved, not approved yet: one item looks like a person's name. Correct it or confirm it is not a name, then approve again.} other {Text saved, not approved yet: # items look like people's names. Correct them or confirm they are not names, then approve again.}}",
+   "checkFailed": "The check could not be completed (your file could not be read again). Please try again in a moment: the version is not approved until the check succeeds."
+  },
+  "cvView": {
+   "sections": {
+    "profile": "Professional profile",
+    "skills": "Skills",
+    "experience": "Experience",
+    "education": "Education",
+    "certifications": "Degrees and certifications",
+    "other": "Other professional information"
+   }
   }
  },
  "adminSecurity": {

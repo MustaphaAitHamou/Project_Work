@@ -135,15 +135,21 @@ Ingeniera de software en Telefónica (2016-2023)`,
     expect(text).toBe("[nom] — [lien masqué]");
   });
 
-  it("builds name variants longest first", () => {
-    expect(nameVariants(["Jean-Pierre", "Aït Hamou"])).toEqual([
-      "Jean-Pierre Aït Hamou",
-      "Jean-Pierre",
-      "Aït Hamou",
-      "Pierre",
-      "Hamou",
-      "Jean",
-      "Aït",
-    ]);
+  it("builds name variants longest first, never a particle alone", () => {
+    expect(nameVariants(["Jean-Pierre", "Aït Hamou"])).toEqual(["Jean-Pierre Aït Hamou", "Jean-Pierre", "Aït Hamou", "Pierre", "Hamou", "Jean"]);
+    expect(nameVariants(["Karim Ben Haddoumi"])).toEqual(["Karim Ben Haddoumi", "Ben Haddoumi", "Haddoumi", "Karim"]);
+  });
+
+  it("does not hide the particles of a compound name in the rest of the text", () => {
+    const { text } = redactPersonalData("Gestion des stocks et suivi de la qualité chez Van Houtte.\nMarie Des Rosiers", {
+      names: ["Marie", "Des Rosiers"],
+      labels,
+    });
+    expect(text).toBe("Gestion des stocks et suivi de la qualité chez Van Houtte.\n[nom]");
+  });
+
+  it("hides a name written after a civility, but keeps « Sr. » before a job title", () => {
+    const { text } = redactPersonalData("Références : M. Lefébrault et Mme Tahrouchène\nSr. Data Engineer", { labels });
+    expect(text).toBe("Références : [perso] [nom] et [perso] [nom]\nSr. Data Engineer");
   });
 });

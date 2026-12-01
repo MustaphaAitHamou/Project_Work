@@ -4,7 +4,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { RESUME_BUCKET } from "@/lib/files/resume-storage";
 import { detectType } from "@/lib/files/validate";
 import { routing } from "@/i18n/routing";
-import { buildAnonymizedCv } from "./anonymized-cv";
+import { ANONYMIZATION_ENGINE_VERSION, buildAnonymizedCv, reviewAnonymizedText, reviewDecision, type AnonymizedReview } from "./anonymized-cv";
+import { labelsForLocale, loadCandidateForChecks, loadOriginalCvText } from "./anonymized-cv-checks";
 import { redactionLabels } from "./labels";
 
 export interface CvOwnerAccount {
@@ -64,4 +65,50 @@ export async function regenerateAnonymizedDraft(owner: CvOwnerAccount, versionId
   const type = detectType(buf);
   if (type !== "pdf" && type !== "docx") throw new Error("unexpected file type");
   return storeAnonymizedDraft(owner, versionId, buf, type);
+}
+
+export type ValidationOutcome =
+  | { status: "approved" | "unavailable"; review: AnonymizedReview }
+  /** Saved for review: something was masked again, a direct identifier remains, or names to confirm. */
+  | { status: "masked" | "blocked" | "confirm"; review: AnonymizedReview };
+
+/**
+ * Validation of the anonymised text by the candidate, checked on the server: names of the
+ * account and names written in the CV file are masked again, direct identifiers block the
+ * validation, and what still looks like a name must be corrected or confirmed (the confirmation
+ * covers only the list shown, through its fingerprint). The text is always saved (masked), and
+ * approved only when every check passes; the database masks it once more.
+ * Throws if the original file cannot be read (no validation without the checks).
+ */
+export async function validateAnonymizedText(
+  userId: string,
+  versionId: string,
+  text: string,
+  locale: string,
+  confirmedFingerprint: string | null,
+): Promise<ValidationOutcome> {
+  const admin = createAdminClient();
+  const [owner, { data: version }] = await Promise.all([
+    loadCandidateForChecks(admin, userId),
+    admin.from("candidate_resume_versions").select("storage_path, file_deleted_at").eq("id", versionId).eq("user_id", userId).maybeSingle(),
+  ]);
+  if (!owner || !version || version.file_deleted_at) throw new Error("version not found");
+  const original = await loadOriginalCvText(admin, version.storage_path);
+  const labels = labelsForLocale(locale);
+  const review = reviewAnonymizedText(text, owner, original, labels);
+  const decision = reviewDecision(review, confirmedFingerprint);
+  const { data, error } = await admin.rpc("resume_review_anonymized_text", {
+    p_user_id: userId,
+    p_version_id: versionId,
+    p_text: review.result.text,
+    p_approve: decision === "approve",
+    p_engine_version: ANONYMIZATION_ENGINE_VERSION,
+    p_confirmed_flags: decision === "approve" ? review.suspects.length : 0,
+  });
+  if (error) throw new Error(`review anonymized text: ${error.message}`);
+  const stored = (data as { status: string }).status;
+  if (stored === "approved") return { status: "approved", review };
+  if (stored === "unavailable") return { status: "unavailable", review };
+  // The database refused the approval (its own mask changed the text): treat as masked again.
+  return { status: decision === "approve" ? "masked" : decision, review };
 }

@@ -28,8 +28,9 @@ export interface ResumeItem {
   sentVersions: number;
 }
 
-export type AnonymizedStatus = "pending" | "to_review" | "approved" | "unavailable";
-const ANONYMIZED_VARIANT = { pending: "warning", to_review: "warning", approved: "success", unavailable: "warning" } as const;
+/** "rechecking": approved before the current server checks, hidden from recruiters until validated again. */
+export type AnonymizedStatus = "pending" | "to_review" | "approved" | "unavailable" | "rechecking";
+const ANONYMIZED_VARIANT = { pending: "warning", to_review: "warning", approved: "success", unavailable: "warning", rechecking: "warning" } as const;
 
 function UploadControl({ resumeId, label, maxBytes, onUploaded, variant = "default" }: { resumeId?: string; label: string; maxBytes: number; onUploaded: () => void; variant?: "default" | "outline" }) {
   const t = useTranslations("candidate.resumes");

@@ -599,6 +599,9 @@ export type Database = {
       candidate_resume_versions: {
         Row: {
           anonymized_approved_at: string | null;
+          anonymized_check_version: number | null;
+          anonymized_checked_at: string | null;
+          anonymized_confirmed_flags: number;
           anonymized_status: string;
           anonymized_summary: NonNullable<Json>;
           anonymized_text: string | null;
@@ -619,6 +622,9 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           anonymized_approved_at?: string | null;
+          anonymized_check_version?: number | null;
+          anonymized_checked_at?: string | null;
+          anonymized_confirmed_flags?: number;
           anonymized_status?: string;
           anonymized_summary?: NonNullable<Json>;
           anonymized_text?: string | null;
@@ -638,6 +644,9 @@ export type Database = {
         };
         Update: {
           anonymized_approved_at?: string | null;
+          anonymized_check_version?: number | null;
+          anonymized_checked_at?: string | null;
+          anonymized_confirmed_flags?: number;
           anonymized_status?: string;
           anonymized_summary?: NonNullable<Json>;
           anonymized_text?: string | null;
@@ -3247,6 +3256,16 @@ export type Database = {
         Args: { p_version_ids: string[] };
         Returns: undefined;
       };
+      resume_recheck_anonymized: {
+        Args: {
+          p_engine_version: number;
+          p_seen_updated_at: string;
+          p_still_valid: boolean;
+          p_text: string;
+          p_version_id: string;
+        };
+        Returns: string;
+      };
       resume_register_version: {
         Args: {
           p_filename: string;
@@ -3257,6 +3276,17 @@ export type Database = {
           p_sha256: string;
           p_size_bytes: number;
           p_storage_path: string;
+          p_user_id: string;
+          p_version_id: string;
+        };
+        Returns: Json;
+      };
+      resume_review_anonymized_text: {
+        Args: {
+          p_approve: boolean;
+          p_confirmed_flags?: number;
+          p_engine_version: number;
+          p_text: string;
           p_user_id: string;
           p_version_id: string;
         };
