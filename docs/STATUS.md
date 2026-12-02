@@ -23,6 +23,8 @@ Ce document distingue strictement ce qui est **implémenté et vérifié par des
 | Bout en bout | 73 réussis, 0 échec, 14 ignorés (Stripe réel et Turnstile avec clés de test, exécutés à part). Un test a d'abord échoué : il attendait l'ancienne formulation de l'autorisation de prélèvement (montant hors taxes). Son attente a été corrigée, et le test rejoué (2/2). |
 | Stripe réel, mode test (`STRIPE_REAL=1`) | 6/6. La session Checkout de l'application totalise 7,14 € (5,95 € + TVA 20 %) pour une entreprise française avec le profil de test ; à la fin de l'offre de lancement, le premier prélèvement est de 7,14 €. Le test de conversion a d'abord échoué : il simulait l'abonnement sans les taux de taxe de la session (5,95 € prélevés). Il recopie désormais la session de l'application et passe. |
 | Qualité | `tsc` strict, ESLint (0 erreur), `next build`, lint SQL, types générés à jour |
+| Préproduction réelle, après le déploiement du 02/12 (READY) | `captcha-enforced` 5/5, `smoke` 4/4, `launch` 3/3 (nouveau : textes juridiques, adresse d'Albuquerque, logo BETA, barre du pied de page, menu des langues, `ads.txt` sans requête à Google) ; 4 ignorés (vrai widget Turnstile, étape T-10 manuelle) |
+| Migrations de préproduction | `20261202100000_retention_periods`, `20261202110000_markets_and_locales` et `20261202120000_account_deletion_journals` appliquées avant le déploiement ; Allemagne, Italie et Portugal fermés (vérifié par l'API) |
 
 ## Résultats des tests
 
