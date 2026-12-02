@@ -14,6 +14,10 @@ import { extractCvText } from "@/lib/files/extract-text";
 import fr from "../../../messages/fr.json";
 import en from "../../../messages/en.json";
 import es from "../../../messages/es.json";
+import de from "../../../messages/de.json";
+import it from "../../../messages/it.json";
+import pt from "../../../messages/pt.json";
+import nl from "../../../messages/nl.json";
 import ar from "../../../messages/ar.json";
 import kab from "../../../messages/kab.json";
 import kabTfng from "../../../messages/kab-tfng.json";
@@ -23,7 +27,7 @@ import type { RedactionLabels } from "./redact";
 
 type Admin = SupabaseClient<Database>;
 
-const MESSAGES = { fr, en, es, ar, kab, "kab-tfng": kabTfng } as const;
+const MESSAGES = { fr, en, es, de, it, pt, nl, ar, kab, "kab-tfng": kabTfng } as const;
 
 /** Libellés de masquage dans la langue du candidat (« [nom masqué] »). */
 export function labelsForLocale(locale: string): RedactionLabels {

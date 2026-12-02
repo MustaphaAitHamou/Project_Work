@@ -67,6 +67,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Public launch only with complete legal texts (content/legal/publisher.json, docs/JURIDIQUE.md).
+      - name: Legal texts complete
+        run: npm run legal:check
       - name: Build the standalone server (no secret)
         run: scripts/package-standalone.sh release.tar.gz
       - name: Deploy key

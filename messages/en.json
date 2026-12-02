@@ -36,7 +36,6 @@
   "page": "Page {page} of {total}",
   "pagination": "Pagination",
   "noResults": "No results",
-  "draftNotice": "Draft document to be validated by a legal professional — not contractually binding as it stands.",
   "actions": "Actions",
   "status": "Status",
   "date": "Date",
@@ -160,7 +159,7 @@
   "captchaExpired": "The anti-robot check expired or was already used. It has just been restarted: try again in a moment.",
   "captchaUnavailable": "The anti-robot service is not responding. Try again in a moment.",
   "suspendedTitle": "Account suspended",
-  "suspendedText": "Your account has been suspended. If you think this is a mistake, contact support by replying to the notification e-mail.",
+  "suspendedText": "Your account has been suspended. If you think this is a mistake, you can challenge the decision using the contact details given in the legal notice.",
   "validation": {
    "fixErrors": "Please correct the highlighted fields.",
    "firstName": "Enter your first name.",
@@ -256,7 +255,8 @@
   "no_pending_request": "No request is pending for this application.",
   "request_expired": "This request has expired.",
   "application_closed": "This application is no longer in progress.",
-  "nothing_to_revoke": "Your identity is not shared for this application."
+  "nothing_to_revoke": "Your identity is not shared for this application.",
+  "tax_unavailable": "The tax treatment of your situation is not established yet: paid subscription is not available for now."
  },
  "enums": {
   "contractType": {
@@ -1010,8 +1010,8 @@
    "notice": "Legal notice",
    "applications": "Anonymous applications, CVs and reports"
   },
-  "draftBanner": "Draft document to be validated by a legal professional before going live. It does not constitute a guarantee of compliance.",
-  "fallbackNotice": "This document is not yet available in your language. Displayed in: {language}."
+  "fallbackNotice": "This document is not yet available in your language. Displayed in: {language}.",
+  "tableLabel": "Table"
  },
  "emails": {
   "greeting": "Hello {name},",
@@ -1098,15 +1098,15 @@
   },
   "account_suspended": {
    "subject": "Your Tamurt Jobs account is suspended",
-   "body": "Your account has been suspended by our team. If you think this is a mistake, reply to this e-mail.",
+   "body": "Your account has been suspended by our team. If you think this is a mistake, you can challenge the decision using the contact details given in our legal notice.",
    "reason": "Reason: {reason}"
   },
   "company_suspension": {
    "subjectSuspended": "Company suspended: {company}",
    "subjectReinstated": "Suspension lifted: {company}",
-   "suspended": "Your company has been suspended by our team. Its job ads are no longer visible and their renewal will stop at the end of the paid period. If you think this is a mistake, reply to this e-mail.",
+   "suspended": "Your company has been suspended by our team. Its job ads are no longer visible and their renewal will stop at the end of the paid period. If you think this is a mistake, you can challenge the decision using the contact details given in our legal notice.",
    "reason": "Reason: {reason}",
-   "reinstated": "The suspension of your company has been lifted: you can publish job ads again. Suspended job ads are not put back online automatically; reply to this e-mail to request their reinstatement.",
+   "reinstated": "The suspension of your company has been lifted: you can publish job ads again. Suspended job ads are not put back online automatically; you can request their reinstatement using the contact details given in our legal notice.",
    "cta": "Go to my recruiter space"
   },
   "privacy_request_update": {
@@ -1550,7 +1550,10 @@
     "lu_rcs": "RCS number",
     "es_nif": "NIF / CIF",
     "uk_crn": "Companies House number",
-    "be_kbo": "Enterprise number (BCE/KBO)"
+    "be_kbo": "Enterprise number (BCE/KBO)",
+    "de_vat": "German VAT number (USt-IdNr.)",
+    "it_piva": "Italian VAT number (partita IVA)",
+    "pt_nipc": "Portuguese tax number (NIPC)"
    },
    "idHints": {
     "fr_siren": "9 digits, shown on your Kbis extract or SIRENE notice.",
@@ -1563,7 +1566,10 @@
     "lu_rcs": "Example: B123456.",
     "es_nif": "Company NIF (CIF), or NIF/NIE for a self-employed person.",
     "uk_crn": "8 characters, shown on the certificate of incorporation.",
-    "be_kbo": "10 digits, for example 0403.170.701."
+    "be_kbo": "10 digits, for example 0403.170.701.",
+    "de_vat": "DE followed by 9 digits, for example DE123456789.",
+    "it_piva": "11 digits, for example 01234567897.",
+    "pt_nipc": "9 digits, for example 501234560."
    },
    "secondary": {
     "fr_siret": "Head office SIRET (optional)",
@@ -1905,7 +1911,26 @@
   "reactivateDescription": "The launch offer has ended: the subscription puts the job ad back online as soon as Stripe confirms the payment.",
   "reactivateButton": "Pay and reactivate",
   "trialActiveTitle": "Subscription registered",
-  "trialActiveText": "Your job ad stays online. Nothing is charged before {date}; you can cancel until then from billing."
+  "trialActiveText": "Your job ad stays online. Nothing is charged before {date}; you can cancel until then from billing.",
+  "summaryNet": "Price excluding taxes",
+  "summaryTaxVat": "VAT ({rate})",
+  "summaryTaxReverseEu": "VAT: reverse charge by your company",
+  "summaryTaxReverseUk": "UK VAT: reverse charge by your company",
+  "summaryTaxCh": "Swiss VAT: acquisition tax, declared by your company",
+  "summaryTaxCa": "GST/HST and QST: not charged",
+  "summaryTotal": "Total to pay",
+  "summaryFirstCharge": "First charge",
+  "summaryFirstChargeNow": "when the payment is confirmed",
+  "billingCurrencyNote": "Amounts in {currency}, charged as shown, without conversion.",
+  "taxUnavailableTitle": "Paid subscription unavailable for your company",
+  "taxUnavailable": {
+   "tax_profile_pending": "The VAT treatment for companies established in France is being determined: subscription will be offered as soon as it is settled.",
+   "vat_number_required": "A valid EU VAT number is required to subscribe: add it to your company profile.",
+   "vat_number_invalid": "Your company's VAT number is not recognised by the European Commission's VIES service: check it in your company profile.",
+   "vat_check_unavailable": "The VIES VAT number check is not responding: please try again in a few minutes.",
+   "market_not_supported": "Paid subscription is not yet offered to companies established in your country."
+  },
+  "taxUnavailableNoCharge": "Nothing is charged. Reference price: {price} excluding taxes per month."
  },
  "launchOffer": {
   "badge": "Launch offer",

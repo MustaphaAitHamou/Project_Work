@@ -1,5 +1,6 @@
 import "server-only";
 import * as Sentry from "@sentry/nextjs";
+import type Stripe from "stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { env, isProductionDeployment, siteUrl } from "@/lib/env";
 import { errorKey, type ErrorKey } from "@/lib/errors";
@@ -7,8 +8,10 @@ import { getTranslations } from "next-intl/server";
 import { formatMoneyMinor } from "@/lib/format";
 import { getStripe, stripeMode } from "./stripe";
 import { conversionTrialEnd, offerFirstPaidDay } from "./offer";
+import { companyTax } from "./company-tax";
+import { taxAmountMinor, type TaxDecision } from "./tax";
 
-const STRIPE_LOCALES: Record<string, "fr" | "en" | "es" | "auto"> = { fr: "fr", en: "en", es: "es", ar: "auto" };
+const STRIPE_LOCALES: Record<string, "fr" | "en" | "es" | "de" | "pt" | "it" | "nl" | "auto"> = { fr: "fr", en: "en", es: "es", de: "de", pt: "pt", it: "it", nl: "nl", ar: "auto" };
 
 interface Prepared {
   job: { id: string; title: string; public_id: string; country_code: string };
@@ -47,6 +50,11 @@ export async function createJobCheckout(
   const trialEnd = prep.trial_until ? conversionTrialEnd(prep.trial_until, opts.now ?? new Date()) : null;
   if (trialEnd && !opts.chargeConsented) return { ok: false, error: "consent_required" };
 
+  // Tax treatment decided before anything is created at Stripe: an undetermined case is not billed.
+  const tax = await companyTax(prep.company.id);
+  if (!tax || tax.decision.kind === "unavailable") return { ok: false, error: "tax_unavailable" };
+  const decision = tax.decision;
+
   for (const sessionId of prep.sessions_to_expire ?? []) {
     try {
       await stripe.checkout.sessions.expire(sessionId);
@@ -65,6 +73,8 @@ export async function createJobCheckout(
       customerId = customer.id;
       await admin.rpc("billing_upsert_customer", { p_company_id: prep.company.id, p_customer_id: customerId });
     }
+    await applyCustomerTax(stripe, customerId, decision, tax.vatNumber);
+    const taxRates = decision.kind === "charge" ? [await frenchVatRateId(stripe)] : [];
 
     const metadata = { job_id: prep.job.id, company_id: prep.company.id, plan_id: prep.plan.id };
     const lineItem = prep.plan.stripe_price_id
@@ -79,7 +89,7 @@ export async function createJobCheckout(
             product_data: { name: env().STRIPE_PRODUCT_NAME, metadata: { plan_id: prep.plan.id } },
           },
         };
-    const firstChargeNotice = trialEnd ? await firstChargeMessage(locale, trialEnd, prep.plan) : null;
+    const firstChargeNotice = trialEnd ? await firstChargeMessage(locale, trialEnd, prep.plan, decision) : null;
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
       customer: customerId,
@@ -89,16 +99,20 @@ export async function createJobCheckout(
       subscription_data: {
         metadata,
         description: `${prep.job.title} (${prep.job.public_id})`,
+        ...(taxRates.length ? { default_tax_rates: taxRates } : {}),
         // Launch offer: free until the end of the free period, then the monthly price.
         ...(trialEnd ? { trial_end: Math.floor(trialEnd.getTime() / 1000), trial_settings: { end_behavior: { missing_payment_method: "cancel" as const } } } : {}),
       },
       ...(trialEnd ? { payment_method_collection: "always" as const } : {}),
       ...(firstChargeNotice ? { custom_text: { submit: { message: firstChargeNotice } } } : {}),
-      automatic_tax: { enabled: env().STRIPE_AUTOMATIC_TAX },
+      // Taxes come from Tamurt Jobs' own decision (src/lib/billing/tax.ts), shown in the summary
+      // before payment: Stripe Tax is not used, so the amount charged is the amount shown.
+      automatic_tax: { enabled: false },
       // The price shown on Tamurt Jobs (and in the terms) is the price charged: no currency
       // conversion by Stripe (Adaptive Pricing would add conversion fees and another currency).
       adaptive_pricing: { enabled: false },
-      tax_id_collection: { enabled: true },
+      // The VAT number checked with VIES is attached to the customer beforehand (applyCustomerTax).
+      tax_id_collection: { enabled: false },
       billing_address_collection: "required",
       customer_update: { address: "auto", name: "auto" },
       locale: STRIPE_LOCALES[locale] ?? "auto",
@@ -115,12 +129,44 @@ export async function createJobCheckout(
   }
 }
 
-/** Shown by Stripe above the subscribe button: when the first charge happens, and how much. */
-async function firstChargeMessage(locale: string, trialEnd: Date, plan: Prepared["plan"]) {
+/** Shown by Stripe above the subscribe button: when the first charge happens, and how much (taxes included). */
+async function firstChargeMessage(locale: string, trialEnd: Date, plan: Prepared["plan"], decision: TaxDecision) {
   const t = await getTranslations({ locale, namespace: "billing" });
   const firstCharge = offerFirstPaidDay(trialEnd, locale);
-  const price = t(plan.tax_behavior === "inclusive" ? "priceInclTax" : "priceExclTax", { price: formatMoneyMinor(plan.unit_amount, plan.currency, locale) });
+  const total = plan.unit_amount + taxAmountMinor(decision, plan.unit_amount);
+  const price = formatMoneyMinor(total, plan.currency, locale);
   return `${t("convertFirstCharge", { firstCharge })} ${t("convertConsent", { price, firstCharge })}`.slice(0, 1200);
+}
+
+/**
+ * Customer tax status at Stripe, so that invoices match the summary: "reverse" prints the reverse
+ * charge statement on invoices, and the VAT number checked with VIES is attached to the customer.
+ */
+async function applyCustomerTax(stripe: Stripe, customerId: string, decision: TaxDecision, vatNumber: string | null) {
+  await stripe.customers.update(customerId, { tax_exempt: decision.kind === "reverse_charge" ? "reverse" : "none" });
+  if (decision.kind === "reverse_charge" && decision.scheme === "eu" && vatNumber) {
+    const existing = await stripe.customers.listTaxIds(customerId, { limit: 20 });
+    if (!existing.data.some((id) => id.value.replace(/\s/g, "").toUpperCase() === vatNumber)) {
+      await stripe.customers.createTaxId(customerId, { type: "eu_vat", value: vatNumber });
+    }
+  }
+}
+
+let frVatRateId: string | null = null;
+
+/** Stripe tax rate for French VAT at 20 %, created once and reused (identified by its metadata). */
+async function frenchVatRateId(stripe: Stripe): Promise<string> {
+  if (frVatRateId) return frVatRateId;
+  const list = await stripe.taxRates.list({ active: true, limit: 100 });
+  const found = list.data.find((r) => r.metadata?.tamurt_tax === "fr_vat_2000" && !r.inclusive && r.percentage === 20);
+  const rate =
+    found ??
+    (await stripe.taxRates.create(
+      { display_name: "TVA", description: "TVA France 20 %", jurisdiction: "FR", country: "FR", percentage: 20, inclusive: false, tax_type: "vat", metadata: { tamurt_tax: "fr_vat_2000" } },
+      { idempotencyKey: "tax-rate:fr_vat_2000:v1" },
+    ));
+  frVatRateId = rate.id;
+  return rate.id;
 }
 
 /** Stripe Customer Portal: update payment method, download invoices, cancel. */

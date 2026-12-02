@@ -8,7 +8,8 @@ import { activateJob, createCompany, createDraftJob, createTestUser, sql } from 
  * Run the test runner with the same ADS_MODE and NEXT_PUBLIC_ADSENSE_CLIENT as the server.
  * Google's servers are never needed for the assertions.
  */
-const CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "";
+// Same default as src/lib/ads/config.ts (TAMURT_ADSENSE_CLIENT).
+const CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || "ca-pub-4180830143130482";
 const HAS_CLIENT = /^ca-pub-\d{10,20}$/.test(CLIENT);
 const MODE = process.env.ADS_MODE === "test" ? "test" : "placeholder";
 test.describe.configure({ mode: "serial" });
@@ -158,15 +159,22 @@ test("on a phone: the labelled slots fit the screen, nothing scrolls sideways, t
 });
 
 test("ads.txt and the content security policy for AdSense", async ({ request }) => {
-  test.skip(!HAS_CLIENT, "Build the app with NEXT_PUBLIC_ADSENSE_CLIENT to test ads.txt and the CSP.");
+  test.skip(!HAS_CLIENT, "NEXT_PUBLIC_ADSENSE_CLIENT=none disables ads.txt and the ownership tag.");
   // ads.txt authorises Google for this publisher only.
   const adsTxt = await request.get("/ads.txt");
   expect(adsTxt.status()).toBe(200);
   expect(await adsTxt.text()).toBe(`google.com, ${CLIENT.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0\n`);
 
-  // The content security policy lets AdSense and its consent platform load.
+  // The ownership meta tag is on every page, whatever the mode.
   const res = await request.get("/fr");
+  expect(await res.text()).toContain(`name="google-adsense-account" content="${CLIENT}"`);
   const csp = res.headers()["content-security-policy"] ?? "";
-  expect(csp).toContain("https://*.googlesyndication.com");
-  expect(csp).toMatch(/frame-src [^;]*https:\/\/\*\.doubleclick\.net/);
+  if (MODE === "test") {
+    // The content security policy lets AdSense and its consent platform load.
+    expect(csp).toContain("https://*.googlesyndication.com");
+    expect(csp).toMatch(/frame-src [^;]*https:\/\/\*\.doubleclick\.net/);
+  } else {
+    // Placeholders never load Google's code: the policy does not open Google's domains either.
+    expect(csp).not.toContain("googlesyndication");
+  }
 });

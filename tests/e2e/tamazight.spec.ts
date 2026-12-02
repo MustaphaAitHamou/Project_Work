@@ -29,11 +29,20 @@ test("Tamazight in Tifinagh: same interface transcribed, dates in Tifinagh, acce
   await expectAccessible(page, "/kab-tfng");
 });
 
-test("the language menu offers both scripts and keeps the page", async ({ page }) => {
+test("the language menu offers both scripts under public names and keeps the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/fr/jobs");
   await page.getByRole("button", { name: /Changer de langue/ }).click();
-  await expect(page.getByRole("menuitem", { name: "ⵜⴰⵎⴰⵣⵉⵖⵜ" })).toBeVisible();
-  await page.getByRole("menuitem", { name: "Tamaziɣt" }).click();
+  await expect(page.getByRole("menuitem", { name: "Tamazight — tifinagh" })).toBeVisible();
+  await page.getByRole("menuitem", { name: "Tamazight — latin" }).click();
   await expect(page).toHaveURL(/\/kab\/jobs/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nadi axeddim");
+  // The button shows the public name, never the technical code.
+  const button = page.getByRole("button", { name: /Tamazight — latin/ });
+  await expect(button).toBeVisible();
+  await expect(page.locator("header")).not.toContainText(/\bKAB\b/i);
+  // Small screens: the yaz, still no technical code.
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(page.locator("header")).not.toContainText(/\bKAB\b/i);
+  await expect(page.getByRole("button", { name: /ⵣ/ })).toBeVisible();
 });

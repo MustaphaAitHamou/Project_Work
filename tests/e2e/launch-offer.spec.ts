@@ -80,7 +80,13 @@ test("during the offer: banner, free publication without card, public advert, co
   await expect(page).toHaveURL(new RegExp(`/fr/employer/checkout/${jobId}`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Garder l'annonce en ligne après l'offre de lancement");
   await expect(page.getByTestId("first-charge")).toContainText("Aucun prélèvement avant le 1er janvier 2027.");
-  await expect(page.getByText("J'autorise le prélèvement de l'abonnement (5,95 € HT par mois) à partir du 1er janvier 2027.")).toBeVisible();
+  // Order summary before payment (tax profile of the test environment: established in France).
+  await expect(page.getByTestId("summary-net")).toContainText("5,95 €");
+  await expect(page.getByTestId("order-summary")).toContainText("TVA (20 %)");
+  await expect(page.getByTestId("summary-tax")).toContainText("1,19 €");
+  await expect(page.getByTestId("summary-total")).toContainText("7,14 €");
+  // The authorisation names the amount actually charged, taxes included.
+  await expect(page.getByText("J'autorise le prélèvement de l'abonnement (7,14 € par mois) à partir du 1er janvier 2027.")).toBeVisible();
   await expect(page.locator("input[name=acceptCharge], button[role=checkbox][name=acceptCharge]").first()).toBeAttached();
 });
 

@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse, TYPE, type MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 
-const LOCALES = ["fr", "en", "es", "ar", "kab", "kab-tfng"] as const;
+const LOCALES = ["fr", "en", "es", "de", "it", "pt", "nl", "ar", "kab", "kab-tfng"] as const;
 const load = (l: string) => JSON.parse(readFileSync(path.join(__dirname, `../../messages/${l}.json`), "utf8")) as Record<string, unknown>;
 
 function entries(obj: unknown, prefix = ""): [string, string][] {

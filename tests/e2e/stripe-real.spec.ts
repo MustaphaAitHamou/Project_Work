@@ -102,7 +102,11 @@ async function clockCustomer(company: TestCompany, label: string) {
   return { clock, customer };
 }
 
-/** What Checkout does once the card is accepted: a subscription on the synced price, with the advert's metadata. */
+/**
+ * What Checkout does once the card is accepted: a subscription on the synced price, with the
+ * advert's metadata. The tax rates of the session are not copied: these lifecycle tests do not
+ * depend on the amount (the launch-offer test below copies them and checks the amount charged).
+ */
 async function subscribe(customerId: string, card: string, jobId: string, company: TestCompany, behavior: "error_if_incomplete" | "default_incomplete" = "error_if_incomplete") {
   const plan = await defaultPlan();
   if (!plan.stripe_price_id) throw new Error("price not synced");
@@ -159,7 +163,8 @@ test("back-office creates the Stripe price; the app opens a Checkout Session at 
 
   const sessionId = (await subRow(jobId)).stripe_checkout_session_id!;
   const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ["line_items"] });
-  expect(session).toMatchObject({ mode: "subscription", currency: "eur", amount_total: 595, client_reference_id: jobId, status: "open" });
+  // French company, BILLING_TAX_PROFILE=fr_established (local test setting): 5,95 € + 20 % VAT = 7,14 €.
+  expect(session).toMatchObject({ mode: "subscription", currency: "eur", amount_total: 714, client_reference_id: jobId, status: "open" });
   expect(session.metadata).toMatchObject({ job_id: jobId, company_id: company.companyId, plan_id: plan.id });
   expect(session.line_items?.data[0]?.price?.id).toBe(plan.stripe_price_id);
   expect(session.customer).toBeTruthy();
@@ -339,7 +344,7 @@ test("customer portal: opened from the recruiter area, one subscription per adve
  * la fin de l'offre (réglage en base) dans 10 jours, et une horloge de test Stripe qu'on
  * avance au-delà de cette fin. Ni l'heure du serveur ni celle de Stripe ne sont modifiées.
  */
-test("launch offer: conversion with a trial until the end of the free period — nothing charged before, 5,95 € at the end; cancelled during the trial or declined at the end", async ({ page }) => {
+test("launch offer: conversion with a trial until the end of the free period — nothing charged before, 5,95 € + VAT at the end; cancelled during the trial or declined at the end", async ({ page }) => {
   const freeEnd = new Date(Math.floor(Date.now() / 1000 + 10 * 86400) * 1000);
   await setFreePublicationUntil(freeEnd);
   const clocks: string[] = [];
@@ -365,9 +370,15 @@ test("launch offer: conversion with a trial until the end of the free period —
     await subscribeButton.click();
     await page.waitForURL(/checkout\.stripe\.com/, { timeout: 60_000 });
     const sessionId = (await subRow(jobId)).stripe_checkout_session_id!;
-    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ["line_items.data.taxes"] });
     expect(session).toMatchObject({ mode: "subscription", status: "open", payment_method_collection: "always", amount_total: 0 });
     expect(session.custom_text?.submit?.message).toContain("Aucun prélèvement avant le");
+    // The session carries the French VAT rate chosen by the app (20 %, added to the price);
+    // Checkout copies it onto the subscription, so the first charge after the trial includes it.
+    const taxRates = session.line_items!.data[0].taxes!.map((t) => t.rate);
+    expect(taxRates).toHaveLength(1);
+    expect(taxRates[0]).toMatchObject({ percentage: 20, inclusive: false, metadata: { tamurt_tax: "fr_vat_2000" } });
+    const defaultTaxRates = taxRates.map((r) => r.id);
 
     // What Checkout creates once the card is saved: a subscription in trial until the end of the free period.
     const plan = await defaultPlan();
@@ -379,6 +390,7 @@ test("launch offer: conversion with a trial until the end of the free period —
         customer: customer.id,
         items: [{ price: plan.stripe_price_id! }],
         default_payment_method: pm.id,
+        default_tax_rates: defaultTaxRates,
         trial_end: Math.floor(freeEnd.getTime() / 1000),
         trial_settings: { end_behavior: { missing_payment_method: "cancel" } },
         metadata: { job_id: advert, company_id: company.companyId, plan_id: plan.id },
@@ -389,13 +401,13 @@ test("launch offer: conversion with a trial until the end of the free period —
     };
     const charged = async (subscriptionId: string) => (await payments(subscriptionId)).filter((p) => p.status === "succeeded" && p.amount > 0);
 
-    // 1. Card 4242: still online during the trial, nothing charged; charged 5,95 € once the free period is over.
+    // 1. Card 4242: still online during the trial, nothing charged; charged 7,14 € (5,95 € + VAT) once the free period is over.
     const ok = await trialSubscription("pm_card_visa", jobId, `trial ok ${jobId.slice(0, 8)}`);
     expect(await jobRow(jobId)).toMatchObject({ status: "active" });
     expect(new Date((await jobRow(jobId)).paid_through!).getTime()).toBe(freeEnd.getTime());
     expect(await charged(ok.sub.id)).toEqual([]);
     await advanceClock(ok.clock.id, Math.floor(freeEnd.getTime() / 1000) + 2 * 3600);
-    await waitFor("first charge at the end of the free period", () => charged(ok.sub.id), (p) => p.length === 1 && p[0].amount === 595);
+    await waitFor("first charge at the end of the free period", () => charged(ok.sub.id), (p) => p.length === 1 && p[0].amount === 714);
     await waitFor("subscription active", () => subRow(jobId), (s) => s.status === "active");
     expect((await jobRow(jobId)).status).toBe("active");
 

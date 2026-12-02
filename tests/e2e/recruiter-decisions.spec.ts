@@ -1,3 +1,4 @@
+import sharp from "sharp";
 import { expect, test, type Page } from "@playwright/test";
 import { activateJob, createCompany, createDraftJob, createReadyCandidate, resetRateLimits, sql, type TestUser } from "../helpers/supabase";
 
@@ -61,24 +62,40 @@ test("application lists refresh by themselves while the page is visible, without
   expect(await page.evaluate(() => (window as unknown as { __sameDocument?: boolean }).__sameDocument)).toBe(true);
 });
 
-test("footer line: blue, green and yellow, with a small red mark at the exact centre of the screen", async ({ page }) => {
-  for (const width of [360, 1440]) {
+test("footer line: blue, frank green and yellow thirds, with a 16 px red mark at the exact centre of the screen", async ({ page }) => {
+  for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/fr");
     const bar = page.locator("footer .brand-bar");
+    await bar.scrollIntoViewIfNeeded();
     const box = await bar.boundingBox();
     expect(box).not.toBeNull();
     expect(Math.round(box!.x)).toBe(0);
     expect(Math.round(box!.width)).toBe(width);
     expect(box!.height).toBeLessThanOrEqual(4);
-    const image = await bar.evaluate((el) => getComputedStyle(el).backgroundImage);
-    // Blue, green, red mark, green again, then yellow (each colour searched after the previous one).
-    let from = 0;
-    for (const colour of ["rgb(53, 87, 232)", "rgb(38, 186, 167)", "rgb(227, 38, 47)", "rgb(38, 186, 167)"]) {
-      const at = image.indexOf(colour, from);
-      expect(at, colour).toBeGreaterThanOrEqual(from);
-      from = at + colour.length;
-    }
-    expect(image).toMatch(/calc\(50% - 3px\)/);
+    // The red mark is its own element, centred on the bar (hence on the screen), whatever the thirds.
+    const mark = await bar.evaluate((el) => {
+      const cs = getComputedStyle(el, "::after");
+      return { width: cs.width, left: cs.left, transform: cs.transform, colour: cs.backgroundColor };
+    });
+    expect(mark.width).toBe("16px");
+    expect(mark.colour).toBe("rgb(227, 38, 47)");
+    const shift = Number(/matrix\(1, 0, 0, 1, (-?[\d.]+), 0\)/.exec(mark.transform)?.[1] ?? NaN);
+    expect(parseFloat(mark.left) + shift + 8).toBeCloseTo(width / 2, 0);
+    // Rendered pixels: blue on the left, frank green around the mark, red at the very centre, yellow on the right.
+    const png = await page.screenshot({ clip: { x: 0, y: box!.y, width, height: box!.height } });
+    const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+    const ratio = info.width / width;
+    const pixel = (x: number) => {
+      const i = (Math.floor(info.height / 2) * info.width + Math.floor(x * ratio)) * info.channels;
+      return `rgb(${data[i]}, ${data[i + 1]}, ${data[i + 2]})`;
+    };
+    expect(pixel(width * 0.1), "blue").toBe("rgb(53, 87, 232)");
+    expect(pixel(width / 2 - 14), "green before the mark").toBe("rgb(22, 163, 74)");
+    expect(pixel(width / 2), "red mark").toBe("rgb(227, 38, 47)");
+    expect(pixel(width / 2 - 6), "red mark, left half").toBe("rgb(227, 38, 47)");
+    expect(pixel(width / 2 + 6), "red mark, right half").toBe("rgb(227, 38, 47)");
+    expect(pixel(width / 2 + 14), "green after the mark").toBe("rgb(22, 163, 74)");
+    expect(pixel(width * 0.9), "yellow").toBe("rgb(246, 196, 69)");
   }
 });

@@ -13,8 +13,9 @@ import { SubmitButton } from "@/components/forms/submit-button";
 import { FormMessage } from "@/components/forms/form-message";
 import { FormField } from "@/components/forms/form-field";
 import { changeEmailAction, updateSettingsAction } from "@/app/[locale]/candidate/actions";
+import { LANGUAGE_LABELS } from "@/i18n/languages";
 
-const LANGS: Record<string, string> = { fr: "Français", en: "English", es: "Español", ar: "العربية", kab: "Tamaziɣt", "kab-tfng": "ⵜⴰⵎⴰⵣⵉⵖⵜ" };
+const LANGS: Record<string, string> = LANGUAGE_LABELS;
 
 export function SettingsForm({
   values,

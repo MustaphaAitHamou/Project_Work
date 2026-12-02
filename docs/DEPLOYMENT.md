@@ -35,7 +35,7 @@ L'application est en production lorsque `APP_ENV=production` (ou, sans `APP_ENV`
 |---|---|---|
 | `APP_ENV` | préprod et prod | `preprod` ou `production` (voir ci-dessus) |
 | `PREPROD_BASIC_AUTH` | préprod uniquement | `identifiant:mot de passe` (ASCII) demandés par le navigateur ; **jamais en production** |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` | prod (et préprod pour tester) | identifiant éditeur AdSense `ca-pub-…` ; à définir **avant** le build (CSP, `ads.txt`). Voir [ADSENSE.md](ADSENSE.md) |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | facultatif | remplace l'identifiant éditeur AdSense inscrit dans le code (`ca-pub-4180830143130482`) ; `none` le désactive ; lu **à la compilation** (CSP, `ads.txt`). Voir [ADSENSE.md](ADSENSE.md) |
 | `STRIPE_HTTP_CLIENT` | facultatif | `fetch` uniquement derrière un proxy HTTPS (tests locaux) ; inutile sur Vercel |
 | `CLIENT_IP_HEADER` | prod Iglao | `x-real-ip` : adresse du visiteur transmise par Nginx (limites de débit, anti-robot). Sans elle, le tableau de bord signale `client_ip_header_missing` |
 | `ADS_MODE` | facultatif | `placeholder` (défaut hors production : emplacements de test, aucune requête à Google), `test` (annonces de test AdSense), `live` (défaut en production), `off` |
@@ -141,7 +141,7 @@ Ce qui change par rapport à Vercel est déjà pris en charge dans le code et la
    `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.created`, `invoice.finalized`, `invoice.updated`, `invoice.paid`, `invoice.payment_failed`, `invoice.voided`, `invoice.marked_uncollectible`, `refund.created`, `refund.updated`.
    Copier le secret de signature dans `STRIPE_WEBHOOK_SECRET`.
 3. **Portail client** (le bouton « Gérer le paiement et les factures » de l'espace recruteur l'ouvre) : `scripts/stripe-setup-portal.mjs --site-url https://<domaine>` le crée ou le met à jour (mise à jour du moyen de paiement, historique des factures, résiliation **en fin de période**, pas de changement d'offre). Sans configuration de portail dans le mode Stripe utilisé, le bouton affiche « Une erreur est survenue ». Relances, moyens de paiement et cartes de test : voir [STRIPE_TESTING.md](STRIPE_TESTING.md).
-4. **Taxes** : configurer Stripe Tax et les immatriculations fiscales par pays (voir la checklist de conformité), puis `STRIPE_AUTOMATIC_TAX=true`. Tant que ce n'est pas fait, aucune taxe n'est calculée et le tableau de bord le signale.
+4. **Taxes** : régler `BILLING_TAX_PROFILE` (`non_eu_supplier` ou `fr_established`) selon la décision fiscale décrite dans [FISCALITE.md](FISCALITE.md). Tant qu'il vaut `undetermined`, les entreprises établies en France ne peuvent pas souscrire et `/api/health` signale `billing_tax_profile_undetermined`.
 5. **Tarifs** : le tarif de référence (5,95 € HT par annonce active et par mois) est créé par les migrations. Les tarifs par pays et devise se gèrent dans `/admin/pricing` ; le bouton « Créer le prix Stripe » crée le prix correspondant dans Stripe (sinon le montant est transmis au moment du paiement).
 6. Avant ouverture : effectuer un paiement réel de faible montant, vérifier la publication **après** réception du webhook, puis le rembourser depuis `/admin/payments`.
 

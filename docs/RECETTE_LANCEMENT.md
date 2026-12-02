@@ -57,7 +57,8 @@ recopie-le.
 | C1 | Nouvelle annonce en France → « Soumettre pour publication » | « Annonce publiée gratuitement », gratuite jusqu'au 31 décembre 2026, aucune carte demandée |
 | C2 | Modifier l'annonce en ligne → « Enregistrer les modifications » | « Modifications enregistrées. » ; si le texte contient un e-mail ou un téléphone : retour en modération |
 | C3 | Candidatures reçues (après B4 sur cette annonce) | Candidat sous alias, CV anonyme ; statut « Présélectionné » notifié au candidat |
-| C4 | « Garder en ligne après l'offre » → Checkout avec la carte **de test** `4242 4242 4242 4242`, date future, CVC quelconque | Mention « premier prélèvement le 1er janvier 2027 », annonce « Abonnement souscrit » |
+| C4 | « Garder en ligne après l'offre » (entreprise française de la recette) | Depuis le 02/12, le profil fiscal de la préproduction est « non déterminé », comme le sera la production avant la décision du comptable. Affichage attendu : « Souscription payante indisponible pour votre entreprise », motif « traitement de la TVA […] en cours de détermination », « Aucune somme ne vous est demandée », bouton désactivé. |
+| C4 bis | (facultatif) Pour tester le Checkout : variable `BILLING_TAX_PROFILE=fr_established` dans Vercel (préproduction uniquement), redéployer, puis recommencer C4 avec la carte **de test** `4242 4242 4242 4242` | Récapitulatif : prix hors taxes 5,95 €, TVA (20 %) 1,19 €, total à payer 7,14 €, premier prélèvement le 1er janvier 2027 ; puis « Abonnement souscrit ». Retirer ensuite la variable. |
 | C5 | Facturation → portail client | Carte, factures, résiliation en fin de période |
 | C6 | Clôturer puis rouvrir une annonce gratuite | Messages « rouvrir gratuitement jusqu'au 31 décembre 2026 », puis « Annonce rouverte » |
 
@@ -80,8 +81,11 @@ recopie-le.
 | B8 | Corriger ou confirmer les éléments signalés, puis « Valider cette version » | « Version anonyme validée » ; l'aperçu montre les rubriques du CV |
 | B9 | Importer un CV au nom d'une autre personne fictive | Ce nom est masqué partout, même retapé en majuscules ou sans accents |
 | B10 | Recruteur : ouvrir la candidature | Titre neutre (« Développement web »), CV par rubriques ; « Confirmer l'embauche » demande une confirmation |
-| B11 | Langue « Tamaziɣt », puis « ⵜⴰⵎⴰⵣⵉⵖⵜ » | Interface traduite ; dates en tifinagh ; textes juridiques en français avec avis |
-| B12 | Pied de page | Barre bleu, vert, jaune, petite marque rouge au centre |
+| B11 | Menu des langues : « Tamazight — latin », puis « Tamazight — tifinagh » (sur téléphone, le bouton affiche ⵣ) | Interface traduite ; dates en tifinagh ; textes juridiques en français avec avis ; plus aucun « KAB » |
+| B12 | Pied de page, sur téléphone puis sur ordinateur | Barre bleu, vert, jaune ; marque rouge de 16 px exactement au centre de l'écran |
+| B13 | Logo, en clair et en sombre | Mention « BETA » en jaune sous « Jobs », légèrement décalée à droite, dans l'en-tête et le pied de page |
+| B14 | Pages juridiques (mentions, CGU, CGV, confidentialité, cookies, candidatures) | Aucun bandeau « projet » ni mention entre crochets ; « Dernière mise à jour : 2 décembre 2026 » ; adresse d'Albuquerque dans les mentions légales ; tableaux lisibles sur téléphone |
+| B15 | Langues « Deutsch », « Italiano », « Português », « Nederlands (België) » | Interface traduite ; textes juridiques en anglais avec avis |
 
 ## E. E-mails réels : seulement quand le SMTP Resend est configuré, et avec ton accord
 

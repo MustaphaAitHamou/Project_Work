@@ -21,7 +21,8 @@
     "geo:generate": "node scripts/generate-geo-sql.mjs",
     "i18n:names": "node scripts/generate-display-names.mjs",
     "seed:dev": "node --env-file=.env.local scripts/dev-seed.mjs",
-    "admin:grant": "node --env-file=.env.local scripts/grant-admin.mjs"
+    "admin:grant": "node --env-file=.env.local scripts/grant-admin.mjs",
+    "legal:check": "tsx scripts/legal-check.ts"
   },
   "dependencies": {
     "@sentry/nextjs": "11.11.0",

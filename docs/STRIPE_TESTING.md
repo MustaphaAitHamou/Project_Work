@@ -77,7 +77,7 @@ La suite E2E standard (`npm run test:e2e`) suppose au contraire un serveur **san
 | Moyens de paiement | Stripe → Paramètres → Moyens de paiement | carte bancaire (et Link). Désactiver ceux qui ne conviennent pas à des entreprises (par exemple Satispay, Amazon Pay) |
 | Conversion de devise (Adaptive Pricing) | désactivée par l'application à chaque session | le prix affiché sur Tamurt Jobs est celui payé, en euros |
 | Factures | Stripe → Paramètres → Facturation → Factures | identité de l'entreprise, numérotation, mentions légales et TVA : **à fournir par le propriétaire et le comptable** |
-| Stripe Tax | Stripe → Paramètres → Taxes | selon la décision du comptable (`STRIPE_AUTOMATIC_TAX`) |
+| Taxes | aucun réglage Stripe Tax : taux appliqués par le code selon `BILLING_TAX_PROFILE` ([FISCALITE.md](FISCALITE.md)) | taux « TVA FR 20 % » créé automatiquement au premier besoin (`metadata.tamurt_tax`) |
 
 ## 3. Cartes de test pour la recette manuelle (préproduction uniquement)
 

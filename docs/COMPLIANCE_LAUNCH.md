@@ -43,7 +43,7 @@ Proposition : « en France » au lancement, puis élargir au fil des ouvertures.
 | Transferts de données | Région d'hébergement UE recommandée (Paris) | Encadrement des sous-traitants américains (Supabase, Vercel, Stripe, Resend, Cloudflare, Google) |
 | Représentant et délégué | — | Représentant dans l'UE (RGPD, art. 27) si l'entité n'a pas d'établissement dans l'UE ; délégué à la protection des données si nécessaire |
 | Conditions commerciales | CGV recruteurs : abonnement mensuel, sans engagement, résiliation en fin de période, échecs de paiement, suspension | Politique de remboursement (section 5) ; droit de rétractation des petites entreprises ; information préalable en cas de hausse de prix |
-| Fiscalité | Prix hors taxes, numéro de TVA du client collecté au paiement, Stripe Tax prêt à activer | Régime de TVA selon l'entité vendeuse ; autoliquidation ; mentions de facture |
+| Fiscalité | Prix hors taxes ; numéro de TVA de l'entreprise contrôlé dans VIES ; récapitulatif HT, taxe et total avant paiement ; cas non établis exclus (FISCALITE.md) | Profil fiscal `BILLING_TAX_PROFILE` selon le lieu de direction effective de la LLC ; facturation électronique si établie en France |
 | Paiement et devise | Stripe Checkout en euros, sans conversion de devise | Activation du compte live au nom de la bonne entité |
 | Cookies et commerce électronique | Seulement des cookies nécessaires ; publicité soumise au consentement (CMP certifiée de Google) | Validation de la politique cookies mise à jour ; statut d'hébergeur ou de plateforme au sens du DSA |
 

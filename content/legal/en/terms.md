@@ -1,115 +1,129 @@
 # Terms of use
 
-**Draft of 6 November 2026, updated on 2 December 2026 (anonymised CV, application tracking, reports) — to be reviewed by legal counsel in every country where the service is opened. This text has not been legally validated. Text in square brackets must be completed or validated.**
+*Last updated: 2 December 2026*
 
 ## 1. Purpose
 
-These terms of use (the "Terms") govern access to and use of the Tamurt Jobs platform (the "Platform"), published by Tamurt Services LLC (see the [legal notice](/en/legal/notice)).
+These terms of use ("Terms") govern access to and use of the Tamurt Jobs platform (the "Platform"). The Platform is published by Tamurt Services LLC (see the [legal notice](/en/legal/notice)).
 
 The Platform allows:
 
-- **candidates** to create a free profile, upload a CV and apply in one click to published job offers;
-- **verified companies** to publish job offers and receive the applications sent to them, under the [employer terms](/en/legal/employer-terms).
+- **candidates** to create a profile for free, upload a CV and apply in one click to published adverts;
+- **verified companies** to publish job adverts and receive the applications sent to them, under the [recruiter commercial terms](/en/legal/employer-terms).
 
-Tamurt Jobs is a service for publishing job offers and transmitting applications. Tamurt Jobs is not a party to recruitment processes, does not select candidates and does not enter into any employment contract. [TO VALIDATE: qualification of the activity under the employment-agency / placement regulations of each country opened.]
+Tamurt Jobs brings job offers and job seekers together without becoming a party to any resulting employment relationship: it does not select candidates, makes no hiring decision and enters into no employment contract.
 
 ## 2. Acceptance and changes
 
-Signing up implies acceptance of the Terms in their current version, whose date appears at the top of the document. In the event of a substantial change, registered users are informed before it takes effect; continued use after that date constitutes acceptance. Users who refuse the new terms may delete their account at any time.
+Signing up means accepting the Terms in force, whose date is shown at the top of the document. Registered users are informed of any significant change before it takes effect; continuing to use the Platform after that date means accepting it. A user who refuses the new terms can delete their account at any time.
 
 ## 3. Accounts
 
 ### 3.1 Sign-up
 
-Signing up requires a valid e-mail address, confirmed through a link sent to that address, and a strong password. The information provided must be accurate and kept up to date.
-
-[TO VALIDATE: minimum age to sign up, for example 16, or the legal working age of the country concerned.] The Platform does not collect dates of birth; users declare that they meet the age requirement.
+- Signing up requires a valid e-mail address, confirmed through a link sent to it, and a strong password.
+- The information provided must be accurate and kept up to date.
+- The Platform is reserved for people aged 16 or over. It does not ask for a date of birth: by signing up, users declare that they meet this condition.
 
 ### 3.2 Security
 
-Users are responsible for keeping their credentials confidential. Any suspicious use must be reported without delay. Tamurt Jobs may apply additional security measures (limited login attempts, anti-bot checks).
+Users keep their credentials confidential and report any suspicious use of their account without delay. Tamurt Jobs may apply security measures: limits on sign-in attempts, anti-bot checks.
 
-### 3.3 Employer accounts
+### 3.3 Recruiter accounts
 
-An employer account is attached to a company. The company must be verified before it can publish (check against the available official registries or manual review of documents). The representative declares that they are authorised to act on behalf of the company.
+A recruiter account belongs to a company, which must be verified before it can publish: through the official registers available or a manual review of supporting documents. The representative declares that they have authority to bind the company.
 
 ## 4. Services for candidates
 
 ### 4.1 Free of charge
 
-Signing up, the profile, CV upload and applying are **free** for candidates. No paid offer is proposed to candidates.
+Signing up, the profile, uploading CVs and applying are **free** for candidates. No payment may be requested from them, either by Tamurt Jobs or by a company through the Platform.
 
 ### 4.2 Profile and CV
 
-Candidates may upload CVs in PDF or DOCX format (4 MB maximum). Files are analysed before being stored; a file containing active content (macros, scripts) or that is encrypted is refused. CVs are stored in a private storage area and are never available at a permanent public address.
+- Candidates may upload CVs in PDF or DOCX format, of up to 4 MB.
+- Each file is analysed before it is stored: a file containing active content (macros, scripts) or encryption is refused.
+- CVs are stored in a private space and are never accessible through a permanent public address.
+- No photo is requested. Candidates are asked not to include data unrelated to the job sought (origin, opinions, health, family situation, national identification number…).
 
-No photo is requested. Candidates are invited not to include in their CV data unrelated to the job sought (for example: origin, opinions, health, family situation, national identification number).
+### 4.3 Anonymised version of the CV
 
-**Anonymised version of the CV.** For preselection, the Platform produces a text version of the CV, without photo, file name or metadata. It automatically masks the personal data it detects:
-- names, including those written in the CV when they differ from the account's;
+For shortlisting, the Platform produces a text version of the CV, without photo, file name or metadata, in which it automatically masks the personal data it detects:
+
+- names, including names written in the CV that differ from the account's;
 - contact details, links and address;
-- date of birth, age, gender, nationality and family status.
+- date of birth, age, gender, nationality and family situation.
 
-Candidates read this version through, correct it and approve it. At approval, the server checks the text again:
-- a direct identifier still visible (e-mail address, phone number, link, "Name: …" line) prevents approval;
-- an item that looks like a person's name must be corrected, or explicitly confirmed by the candidate as not being a name.
+The candidate reviews, corrects and validates this version. On validation, the server checks the text again:
 
-Only a version approved after these checks is shown to recruiters. This masking greatly reduces the risk of identification, but **it cannot be 100% guaranteed**: a rare job title or a small employer may be enough to point to someone. Candidates remain responsible for reading their version and for not putting back anything that could identify them. When the checks change, a version approved earlier may be submitted to the candidate again; it is then no longer shown to recruiters until it is approved again, and the candidate is told. See [Anonymous applications, CVs and reports](/en/legal/applications).
+- a direct identifier still visible (e-mail address, phone number, link, "Name: …" line) prevents validation;
+- anything that looks like a person's name must be corrected, or explicitly confirmed by the candidate as not being a name.
 
-### 4.3 One-click application
+Only a version validated after these checks is shown to recruiters. This masking greatly reduces the risk of identification, but **it cannot be 100% guaranteed**: a rare job title or a small employer may be enough to point to a person. Candidates review their version and do not add back details that could identify them.
 
-Before the first application, candidates are informed of the data transmitted and give their agreement. For each application, the Platform transmits **only to the company that published the offer**, under an alias specific to that application: the professional profile at the time of the application and, if the candidate approved it, the anonymised version of their CV. Their identity, contact details and original CV are disclosed to the company only if the candidate accepts its request to lift anonymity; declining does not reject the application, and the candidate may withdraw their agreement afterwards.
+When the checks change, a previously validated version may be submitted to the candidate again. It is then no longer shown to recruiters until it is validated again, and the candidate is informed.
 
-A company never has access to all the profiles or CVs on the Platform: only to the applications received for its own offers.
+### 4.4 One-click application
 
-### 4.4 Application tracking
+Before their first application, candidates are told which data is sent and give their agreement. For each application, the Platform sends **only to the company that published the advert**, under an alias specific to that application, the professional profile at the time of applying and, if validated, the anonymised CV.
 
-Candidates see the status of each of their applications. The "viewed" status only appears once a member of the company has actually opened the application. The "shortlisted", "not selected" and "hired" statuses are declared by the company. "Hired" means that the company states it has decided to hire the candidate for this position; Tamurt Jobs is not a party to the employment contract and does not verify this statement. Candidates may withdraw an application; the company then no longer has access to it.
+The candidate's identity, contact details and original CV are only shared with the company if the candidate accepts its identity-sharing request. Declining does not reject the application, and the candidate can withdraw their agreement afterwards. A company never has access to all the profiles or CVs on the Platform.
 
-### 4.5 No messaging
+### 4.5 Tracking applications
 
-The Platform includes no messaging or chat system between candidates and recruiters. A recruiter who wishes to follow up contacts the candidate using the contact details provided in the application. Tamurt Jobs is not responsible for these exchanges.
+- The "viewed" status appears when a member of the company has actually opened the application.
+- The "shortlisted", "declined" and "hire confirmed" statuses are set by the company. "Hire confirmed" means that the company states it has decided to hire the candidate for the position; Tamurt Jobs does not verify this statement.
+- Candidates can withdraw an application at any time; the company then no longer has access to it.
+
+### 4.6 No messaging
+
+The Platform has no messaging between candidates and recruiters. Once identity has been shared, the recruiter contacts the candidate using the contact details provided. These exchanges take place outside the Platform, under the responsibility of their authors.
 
 ## 5. Content rules
 
-### 5.1 Prohibited content and conduct
+### 5.1 Prohibited conduct
 
-It is prohibited, in particular:
+In particular, it is prohibited:
 
-- to publish a fictitious, misleading or unlawful offer, or an offer requiring payment from candidates;
-- to publish an offer containing a discriminatory condition (origin, sex, age, family situation, religion, disability, sexual orientation, opinions, nationality where not required by law, physical appearance, etc.), except for a genuine and determining occupational or legal requirement, which must be justified;
-- to redirect candidates to another website, a messaging app or a premium-rate number in order to apply;
+- to publish a fictitious, misleading or illegal advert, or an advert requiring payment from candidates;
+- to publish an advert containing a discriminatory condition (origin, sex, age, family situation, religion, disability, sexual orientation, opinions, physical appearance, nationality where the law does not require it…), except for a genuine and determining occupational requirement provided for by law;
+- to redirect candidates to another website, a messaging service or a phone number to apply;
 - to collect candidates' personal data for purposes other than the recruitment concerned;
-- to circumvent security measures, extract data automatically (scraping) or disrupt the service;
+- to circumvent security measures, scrape data or disrupt the service;
 - to impersonate a person or a company.
 
 ### 5.2 Moderation
 
-Offers are subject to automated checks that **flag** potentially discriminatory wording or requests to apply outside the Platform to a human moderator. No offer is rejected automatically: the decision is taken, with reasons, by a moderator.
+Adverts go through automated checks that **flag** to a moderator any potentially discriminatory wording and any request to apply outside the Platform. No advert is ever refused automatically: the decision is made by a member of the moderation team, who states the reasons for it.
 
 ### 5.3 Reports
 
-Any visitor may report an offer they consider unlawful or contrary to the Terms, with or without an account, using the "Report" link on every offer. The report gives the reason and, if the reporter wishes, an e-mail address. Reports are reviewed by a member of the moderation team, never decided automatically, and the decision is recorded with its reasons. The reporter is told of the decision by e-mail, at their account address or at the address they gave in the form. When an offer is refused or suspended, the company is told, with the reasons for the decision, and may contest it by replying to the notification. Manifestly abusive reports may be dismissed. [TO VALIDATE: obligations under Regulation (EU) 2022/2065 (Digital Services Act) and local laws, in particular informing the company concerned, time limits and means of redress.]
+Anyone can report an advert they consider illegal or contrary to the Terms, with or without an account, through the "Report" link on every advert. The report is reviewed by a member of the moderation team, never decided automatically. Its author is informed of the decision if signed in or if they gave an e-mail address. The procedure is described on the page [Anonymous applications, CVs and reports](/en/legal/applications).
 
-## 6. Ranking of offers
+## 6. Ranking of adverts
 
-The criteria used to rank search results are described on the [How ranking works](/en/how-ranking-works) page. No offer is promoted in exchange for payment and no protected personal characteristic is used.
+The criteria used to rank search results are described on the page [How ranking works](/en/how-ranking-works). No advert is promoted in exchange for payment and no protected personal characteristic is used.
 
-## 7. Suspension and termination
+## 7. Moderation decisions, suspension and termination
 
-Tamurt Jobs may suspend an account, a company or an offer in the event of a breach of the Terms, a risk to users or a legal obligation. The decision is reasoned and notified by e-mail, unless prohibited by law. Users may challenge the decision by replying to the notification [TO COMPLETE: dedicated contact address].
+Tamurt Jobs may refuse or suspend an advert, and suspend an account or a company, in the event of a breach of the Terms, a risk to users or a legal obligation. Each decision states its reasons and is notified by e-mail to the person concerned, unless the law prevents it. It sets out the facts and the rules on which it is based.
 
-Users may delete their account at any time from their settings. The consequences of deletion are described in the [privacy policy](/en/legal/privacy).
+The decision may be challenged:
+
+- by e-mail to {{contactEmail}}, stating the decision concerned; the challenge is reviewed, where possible, by a person who did not take the decision;
+- before the competent courts.
+
+Users can delete their account at any time from their settings. The consequences of deletion are described in the [privacy policy](/en/legal/privacy).
 
 ## 8. Availability and liability
 
-Tamurt Jobs uses reasonable means to ensure the availability and security of the service, without guaranteeing permanent availability. Interruptions may occur for maintenance.
+Tamurt Jobs uses reasonable means to keep the Platform available and secure, without guaranteeing permanent availability; interruptions may occur for maintenance.
 
-Tamurt Jobs is not responsible for the content of offers published by companies, nor for recruitment decisions, nor for exchanges between candidates and recruiters outside the Platform, subject to its obligations as the host of such content. [TO VALIDATE: limitation of liability compatible with the consumer law applicable to candidates.]
+Tamurt Jobs is not responsible for the content of adverts published by companies, for hiring decisions, or for exchanges between candidates and recruiters outside the Platform, without prejudice to its obligations as the host of that content. Nothing in these Terms limits the rights that consumers have under the mandatory provisions of the law of their country of residence.
 
 ## 9. Intellectual property
 
-The Platform, its brand and its editorial content are protected. Users keep their rights over the content they upload and grant Tamurt Jobs a licence limited to what is necessary to provide the service (hosting, display, transmission to the recipient companies).
+The Platform, its name, its logo and its editorial content are protected. Users keep their rights in the content they upload and grant Tamurt Services LLC, for as long as that content remains on the Platform, the right to host it, display it and send it to the companies concerned, only to the extent necessary for the service.
 
 ## 10. Personal data
 
@@ -117,8 +131,12 @@ The processing of personal data is described in the [privacy policy](/en/legal/p
 
 ## 11. Governing law and disputes
 
-[TO VALIDATE: governing law and competent courts. Consumers keep the protection of the mandatory provisions of the law of their country of residence. Mention, where applicable, of a consumer mediator or of the EU online dispute resolution platform.]
+These Terms are governed by the law of the State of New Mexico (United States). If you are a consumer, you also benefit from the mandatory provisions of the law of your country of habitual residence, and you may bring proceedings before the courts of your place of residence.
+
+In case of difficulty, please contact Tamurt Jobs first to seek an amicable solution.
+
+The Terms are written in French; in case of discrepancy with a translation, the French version prevails.
 
 ## 12. Contact
 
-[TO COMPLETE: contact e-mail address and postal address.]
+The ways to contact Tamurt Jobs are listed in the [legal notice](/en/legal/notice).

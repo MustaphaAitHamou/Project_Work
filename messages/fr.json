@@ -36,7 +36,6 @@
   "page": "Page {page} sur {total}",
   "pagination": "Pagination",
   "noResults": "Aucun résultat",
-  "draftNotice": "Projet de document à faire valider par un professionnel du droit — non contractuel en l'état.",
   "actions": "Actions",
   "status": "Statut",
   "date": "Date",
@@ -160,7 +159,7 @@
   "captchaExpired": "La vérification anti-robot a expiré ou a déjà servi. Elle vient d'être relancée : réessayez dans un instant.",
   "captchaUnavailable": "Le service anti-robot ne répond pas. Réessayez dans un instant.",
   "suspendedTitle": "Compte suspendu",
-  "suspendedText": "Votre compte a été suspendu. Si vous pensez qu'il s'agit d'une erreur, contactez le support en répondant à l'e-mail de notification.",
+  "suspendedText": "Votre compte a été suspendu. Si vous pensez qu'il s'agit d'une erreur, vous pouvez contester la décision par les moyens de contact indiqués dans les mentions légales.",
   "validation": {
    "fixErrors": "Veuillez corriger les champs indiqués.",
    "firstName": "Indiquez votre prénom.",
@@ -256,7 +255,8 @@
   "no_pending_request": "Aucune demande n'est en attente pour cette candidature.",
   "request_expired": "Cette demande a expiré.",
   "application_closed": "Cette candidature n'est plus en cours.",
-  "nothing_to_revoke": "Votre identité n'est pas partagée pour cette candidature."
+  "nothing_to_revoke": "Votre identité n'est pas partagée pour cette candidature.",
+  "tax_unavailable": "Le traitement fiscal de votre situation n'est pas encore établi : la souscription payante n'est pas disponible pour le moment."
  },
  "enums": {
   "contractType": {
@@ -1010,8 +1010,8 @@
    "notice": "Mentions légales",
    "applications": "Candidatures anonymes, CV et signalements"
   },
-  "draftBanner": "Projet de document à faire valider par un professionnel du droit avant mise en production. Il ne constitue pas une garantie de conformité.",
-  "fallbackNotice": "Ce document n'est pas encore disponible dans votre langue. Langue d'affichage : {language}."
+  "fallbackNotice": "Ce document n'est pas encore disponible dans votre langue. Langue d'affichage : {language}.",
+  "tableLabel": "Tableau"
  },
  "emails": {
   "greeting": "Bonjour {name},",
@@ -1098,15 +1098,15 @@
   },
   "account_suspended": {
    "subject": "Votre compte Tamurt Jobs est suspendu",
-   "body": "Votre compte a été suspendu par notre équipe. Si vous pensez qu'il s'agit d'une erreur, répondez à cet e-mail.",
+   "body": "Votre compte a été suspendu par notre équipe. Si vous pensez qu'il s'agit d'une erreur, vous pouvez contester la décision par les moyens de contact indiqués dans nos mentions légales.",
    "reason": "Motif : {reason}"
   },
   "company_suspension": {
    "subjectSuspended": "Entreprise suspendue : {company}",
    "subjectReinstated": "Suspension levée : {company}",
-   "suspended": "Votre entreprise a été suspendue par notre équipe. Ses annonces ne sont plus visibles et leur renouvellement s'arrêtera à la fin de la période payée. Si vous pensez qu'il s'agit d'une erreur, répondez à cet e-mail.",
+   "suspended": "Votre entreprise a été suspendue par notre équipe. Ses annonces ne sont plus visibles et leur renouvellement s'arrêtera à la fin de la période payée. Si vous pensez qu'il s'agit d'une erreur, vous pouvez contester la décision par les moyens de contact indiqués dans nos mentions légales.",
    "reason": "Motif : {reason}",
-   "reinstated": "La suspension de votre entreprise a été levée : vous pouvez de nouveau publier des annonces. Les annonces suspendues ne sont pas remises en ligne automatiquement ; répondez à cet e-mail pour demander leur rétablissement.",
+   "reinstated": "La suspension de votre entreprise a été levée : vous pouvez de nouveau publier des annonces. Les annonces suspendues ne sont pas remises en ligne automatiquement ; vous pouvez demander leur rétablissement par les moyens de contact indiqués dans nos mentions légales.",
    "cta": "Accéder à mon espace recruteur"
   },
   "privacy_request_update": {
@@ -1550,7 +1550,10 @@
     "lu_rcs": "Numéro RCS",
     "es_nif": "NIF / CIF",
     "uk_crn": "Numéro Companies House",
-    "be_kbo": "Numéro d'entreprise (BCE/KBO)"
+    "be_kbo": "Numéro d'entreprise (BCE/KBO)",
+    "de_vat": "Numéro de TVA allemand (USt-IdNr.)",
+    "it_piva": "Numéro de TVA italien (partita IVA)",
+    "pt_nipc": "Numéro d'identification fiscale portugais (NIPC)"
    },
    "idHints": {
     "fr_siren": "9 chiffres, figurant sur votre Kbis ou avis de situation SIRENE.",
@@ -1563,7 +1566,10 @@
     "lu_rcs": "Exemple : B123456.",
     "es_nif": "NIF de l'entreprise (CIF), ou NIF/NIE pour un indépendant.",
     "uk_crn": "8 caractères, figurant sur le certificat d'immatriculation.",
-    "be_kbo": "10 chiffres, par exemple 0403.170.701."
+    "be_kbo": "10 chiffres, par exemple 0403.170.701.",
+    "de_vat": "DE suivi de 9 chiffres, par exemple DE123456789.",
+    "it_piva": "11 chiffres, par exemple 01234567897.",
+    "pt_nipc": "9 chiffres, par exemple 501234560."
    },
    "secondary": {
     "fr_siret": "SIRET du siège (facultatif)",
@@ -1905,7 +1911,26 @@
   "reactivateDescription": "L'offre de lancement est terminée : l'abonnement remet l'annonce en ligne dès que Stripe confirme le paiement.",
   "reactivateButton": "Payer et réactiver",
   "trialActiveTitle": "Abonnement enregistré",
-  "trialActiveText": "Votre annonce reste en ligne. Aucun prélèvement avant le {date} ; vous pouvez résilier d'ici là depuis la facturation."
+  "trialActiveText": "Votre annonce reste en ligne. Aucun prélèvement avant le {date} ; vous pouvez résilier d'ici là depuis la facturation.",
+  "summaryNet": "Prix hors taxes",
+  "summaryTaxVat": "TVA ({rate})",
+  "summaryTaxReverseEu": "TVA : autoliquidation par votre entreprise",
+  "summaryTaxReverseUk": "TVA britannique : autoliquidation par votre entreprise",
+  "summaryTaxCh": "TVA suisse : impôt sur les acquisitions, à déclarer par votre entreprise",
+  "summaryTaxCa": "TPS/TVH et TVQ : non facturées",
+  "summaryTotal": "Total à payer",
+  "summaryFirstCharge": "Premier prélèvement",
+  "summaryFirstChargeNow": "à la validation du paiement",
+  "billingCurrencyNote": "Montants en {currency}, prélevés tels qu'affichés, sans conversion.",
+  "taxUnavailableTitle": "Souscription payante indisponible pour votre entreprise",
+  "taxUnavailable": {
+   "tax_profile_pending": "Le traitement de la TVA pour les entreprises établies en France est en cours de détermination : la souscription vous sera proposée dès qu'il sera établi.",
+   "vat_number_required": "Un numéro de TVA intracommunautaire valide est nécessaire pour souscrire : indiquez-le dans le profil de votre entreprise.",
+   "vat_number_invalid": "Le numéro de TVA de votre entreprise n'est pas reconnu par le service VIES de la Commission européenne : vérifiez-le dans le profil de votre entreprise.",
+   "vat_check_unavailable": "Le service VIES de vérification des numéros de TVA ne répond pas : réessayez dans quelques minutes.",
+   "market_not_supported": "La souscription payante n'est pas encore proposée aux entreprises établies dans votre pays."
+  },
+  "taxUnavailableNoCharge": "Aucune somme ne vous est demandée. Prix de référence : {price} hors taxes par mois."
  },
  "launchOffer": {
   "badge": "Offre de lancement",

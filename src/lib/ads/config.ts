@@ -34,10 +34,23 @@ export interface AdsConfig {
 const CLIENT_RE = /^ca-pub-\d{10,20}$/;
 const SLOT_RE = /^\d{6,20}$/;
 
-/** AdSense publisher id (ca-pub-…) from the deployment configuration; null when absent or malformed. */
+/**
+ * Tamurt Jobs' AdSense publisher id, given by the owner for tamurtjobs.com. It is public by
+ * nature (ads.txt, page source). It only enables the ownership check (meta tag and
+ * ads.txt): no ad is shown until the back-office switch `ads.enabled` is turned on, and real ads
+ * only on the production site (ADS_MODE).
+ */
+export const TAMURT_ADSENSE_CLIENT = "ca-pub-4180830143130482";
+
+/**
+ * AdSense publisher id for this deployment: NEXT_PUBLIC_ADSENSE_CLIENT when set and not empty
+ * ("none" disables it), otherwise Tamurt Jobs' own id; null when malformed.
+ */
 export function adsenseClient(raw = process.env.NEXT_PUBLIC_ADSENSE_CLIENT): string | null {
-  const value = raw?.trim();
-  return value && CLIENT_RE.test(value) ? value : null;
+  // An empty value (unset deployment variable) means "not configured": Tamurt Jobs' own id.
+  const value = raw?.trim() || TAMURT_ADSENSE_CLIENT;
+  if (value === "none") return null;
+  return CLIENT_RE.test(value) ? value : null;
 }
 
 /** Keeps only known placements with a well-formed ad unit id. */

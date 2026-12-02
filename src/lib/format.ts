@@ -3,7 +3,7 @@ import { isTifinagh, toTifinagh } from "@/lib/i18n/tifinagh";
 
 /** Intl locale for an application locale (Tamazight in Tifinagh is formatted as Kabyle, then transcribed). */
 export const intlLocale = (locale: string) =>
-  locale === "ar" ? "ar-u-nu-latn" : locale === "en" ? "en-GB" : locale === "es" ? "es-ES" : locale === "kab" || locale === "kab-tfng" ? "kab" : "fr-FR";
+  ({ ar: "ar-u-nu-latn", en: "en-GB", es: "es-ES", de: "de-DE", it: "it-IT", pt: "pt-PT", nl: "nl-BE", kab: "kab", "kab-tfng": "kab" })[locale] ?? "fr-FR";
 
 /** Text produced by Intl, in the script of the locale (month names in Tifinagh for kab-tfng). */
 export const inScript = (text: string, locale: string) => (isTifinagh(locale) ? toTifinagh(text) : text);

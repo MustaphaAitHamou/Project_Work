@@ -10,6 +10,7 @@
 
 ## Ce que fait le code
 
+- **Identifiant éditeur :** `ca-pub-4180830143130482` (domaine `tamurtjobs.com`, communiqué par le propriétaire). Il est inscrit par défaut dans le code (`src/lib/ads/config.ts`, `next.config.ts`) : aucune variable n'est nécessaire. `NEXT_PUBLIC_ADSENSE_CLIENT` le remplace ; la valeur `none` le désactive. Il n'est pas secret (il figure dans `ads.txt` et dans le code source des pages).
 - **Emplacements :** un emplacement par page publique (accueil, recherche, fiche d'offre, liste et page des entreprises). Chacun est étiqueté « Publicité ».
 - **Jamais de publicité :**
   - dans les espaces candidat, recruteur et administration ;
@@ -37,18 +38,18 @@
   - le bouton « Postuler » reste accessible sur une fiche d'offre qui porte un emplacement.
 - L'approbation du site par Google n'est **pas** simulée : elle aura lieu sur le domaine public.
 - **`ads.txt` :** il est généré automatiquement à l'adresse `/ads.txt` à partir de l'identifiant éditeur.
-- **Politique de sécurité (CSP) :** elle n'autorise les domaines de Google que si l'identifiant éditeur est configuré.
-- **Textes :** la politique cookies et la politique de confidentialité ont été mises à jour. Les passages `[À VALIDER]` sont à faire relire par le juriste.
+- **Politique de sécurité (CSP) :** elle n'autorise les domaines de Google que si le code de Google peut se charger : identifiant valide **et** `ADS_MODE` `test` ou `live` à la compilation. En mode `placeholder` (préproduction), ils restent interdits.
+- **Textes (mise à jour du 2 décembre 2026) :**
+  - la politique cookies indique qu'aucune publicité n'est diffusée à cette date et décrit la CMP de Google et ses cookies (lien vers les règles de Google) pour le jour où elle le sera ;
+  - la politique de confidentialité cite Google comme destinataire seulement si la publicité est activée, sans aucune donnée de candidature.
 
 ## Démarches à faire (propriétaire)
 
-1. **Créer le compte AdSense** sur https://adsense.google.com avec ton compte Google, puis ajouter le site (domaine final de Tamurt Jobs).
-   - AdSense est distinct de Google Ads : ton compte Google Ads ne suffit pas.
-   - Le titulaire du compte reçoit les paiements. Il faut renseigner son identité et ses informations fiscales dans AdSense.
-2. **Donner l'identifiant éditeur** `ca-pub-…`. Il n'est pas secret : tu peux me le donner dans le chat.
-   - Production (Iglao) : GitHub → Settings → Environments → `production` → variable `NEXT_PUBLIC_ADSENSE_CLIENT`, puis un déploiement Iglao (avec ton approbation). La valeur est inscrite dans le code **à la compilation** : la mettre seulement dans `/etc/tamurt-jobs/env` ne suffit pas.
-   - La balise de vérification Google (`google-adsense-account`) et `ads.txt` sont alors en place, **même si l'interrupteur `ads.enabled` reste à `false`** : Google peut vérifier le site sans qu'aucune annonce ne s'affiche.
-   - Préproduction (Vercel) : inutile pour l'approbation. Google ne peut pas examiner un site protégé par mot de passe et marqué `noindex`.
+1. **Compte AdSense** : fait. L'identifiant éditeur `ca-pub-4180830143130482` a été communiqué pour `tamurtjobs.com`.
+   - Le titulaire du compte reçoit les paiements. Son identité et ses informations fiscales se renseignent dans AdSense (Tamurt Services LLC : formulaire W-8 ou W-9 selon le statut fiscal retenu avec le comptable).
+2. **Identifiant éditeur dans le site** : fait (02/12/2026), dans le code par défaut.
+   - La balise de vérification Google (`google-adsense-account`) et `ads.txt` sont servis par toutes les compilations, **même si l'interrupteur `ads.enabled` reste à `false`** : Google peut vérifier le site sans qu'aucune annonce ne s'affiche.
+   - Préproduction (Vercel) : la balise y figure aussi, mais Google ne peut pas examiner un site protégé par mot de passe et marqué `noindex`. L'examen se fera sur `tamurtjobs.com`.
 3. **Si Jobs est sur un sous-domaine** (par exemple `jobs.exemple.com`), Google lit `ads.txt` sur le domaine racine. Il faut que `exemple.com/ads.txt` serve le même contenu, ou redirige vers `jobs.exemple.com/ads.txt`.
 4. **Message de consentement :** AdSense → Confidentialité et messages → « Réglementations européennes ».
    - Créer le message.
@@ -61,24 +62,28 @@
 6. **Demander la validation du site** une fois le site en ligne sur son domaine final. Google la donne en quelques jours à quelques semaines ; elle n'est pas garantie. **Le lancement n'attend pas cette validation.**
 7. **Une fois le site approuvé et le message publié :** Back-office → Paramètres → `ads.enabled` = `true`.
 
-## Prêt pour la demande d'approbation ? (état au 28/11/2026)
+## Prêt pour la demande d'approbation ? (état au 02/12/2026)
 
 | Exigence de Google | État | Preuve ou action |
 | --- | --- | --- |
 | Site public sur son domaine final, en HTTPS | **À faire** (Iglao, `tamurtjobs.com`) | La préproduction ne peut pas servir : elle est protégée et marquée `noindex`. |
-| Propriété du site prouvée | Prêt | Balise `google-adsense-account` et `/ads.txt` générés dès que l'identifiant est défini (vérifié le 28/11 avec un identifiant factice). |
-| `ads.txt` à la racine du domaine | Prêt | `google.com, pub-…, DIRECT, f08c47fec0942fa0` (vérifié le 28/11). Si le site est sur un sous-domaine, voir l'étape 3. |
+| Propriété du site prouvée | Prêt | Balise `google-adsense-account` avec `ca-pub-4180830143130482` sur toutes les pages (E2E `launch-final.spec.ts`, 02/12). |
+| `ads.txt` à la racine du domaine | Prêt | `google.com, pub-4180830143130482, DIRECT, f08c47fec0942fa0` (E2E, 02/12). Le site sera servi à la racine de `tamurtjobs.com` : l'étape 3 ne s'applique pas. |
 | Robot AdSense autorisé | Prêt | En production, `robots.txt` autorise `Mediapartners-Google` sur les pages publiques, résultats de recherche compris (test unitaire `robots.test.ts`). Préproduction et développement restent fermés à tous les robots. |
 | Contenu original et suffisant | **À surveiller** | Google refuse souvent les sites à peu de contenu. Demander l'approbation quand des offres réelles sont en ligne (quelques dizaines au moins) et que les pages éditoriales (à propos, classement, entreprises) sont remplies. |
-| Navigation claire, pages légales | Prêt, **textes à valider** | Mentions légales, confidentialité et cookies en ligne. Les passages `[À VALIDER]` attendent le juriste (identité de l'éditeur notamment). |
+| Navigation claire, pages légales | Prêt | Mentions légales, confidentialité et cookies finalisés le 02/12/2026, sans annotation de travail. Les informations de l'éditeur encore inconnues (téléphone, directeur de la publication…) sont suivies dans JURIDIQUE.md et bloquent la production (`npm run legal:check`). |
 | Message de consentement (EEE, Royaume-Uni, Suisse) | **À faire dans AdSense** | Étape 4 ci-dessus. Le code charge la CMP de Google avec le script AdSense ; elle ne peut être testée qu'une fois le compte ouvert et le message publié. |
 | Emplacements conformes | Prêt | Étiquette « Publicité », jamais dans les espaces privés, l'authentification, le paiement ni les pages juridiques (E2E `ads.spec.ts`, modes `placeholder` et `test`). |
-| Aucune annonce réelle sans ton accord | Garanti | Hors production, `live` est ramené à `test`. En production, rien ne s'affiche tant que l'identifiant n'est pas défini **et** que l'interrupteur `ads.enabled` n'est pas passé à `true` par toi. |
+| Aucune annonce réelle sans ton accord | Garanti | Hors production, `live` est ramené à `test`. En production, rien ne s'affiche tant que l'interrupteur `ads.enabled` (à `false` par défaut) n'est pas passé à `true` par toi, après l'approbation de Google. |
 
 Vérifications du 28/11/2026 (compilation locale avec l'identifiant factice `ca-pub-0000000000000000` et `ADS_MODE=test`) :
 - `ads.spec.ts`, 3 sur 3 : interrupteur coupé, aucun emplacement ni script ; interrupteur allumé, emplacements étiquetés sur les seules pages publiques, avec `data-adtest="on"` ; `ads.txt` et politique de sécurité ;
 - `/ads.txt` exact, balise de vérification présente ;
 - en mode `placeholder` (par défaut hors production), aucune requête vers les serveurs de Google (suite E2E de la CI).
+
+Vérifications du 02/12/2026 (compilation locale par défaut, mode `placeholder`, identifiant réel inscrit dans le code) :
+- `launch-final.spec.ts` : `/ads.txt` exact pour `pub-4180830143130482`, balise `google-adsense-account` présente, aucune requête vers les serveurs de Google ;
+- `ads.spec.ts` : emplacements de test étiquetés sur les seules pages publiques, aucun dans les espaces privés, le paiement ni l'administration ; politique de sécurité sans domaine Google en mode `placeholder`.
 
 **Non testable avant l'ouverture du compte :** l'affichage réel du message de consentement de Google, le lien « Paramètres des cookies » qui le rouvre, le remplissage des blocs et le décompte des revenus.
 

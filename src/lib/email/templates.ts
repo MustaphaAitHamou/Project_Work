@@ -2,13 +2,17 @@ import { createTranslator } from "next-intl";
 import fr from "../../../messages/fr.json";
 import en from "../../../messages/en.json";
 import es from "../../../messages/es.json";
+import de from "../../../messages/de.json";
+import it from "../../../messages/it.json";
+import pt from "../../../messages/pt.json";
+import nl from "../../../messages/nl.json";
 import ar from "../../../messages/ar.json";
 import kab from "../../../messages/kab.json";
 import kabTfng from "../../../messages/kab-tfng.json";
 import { interpolate, renderEmail, type EmailContent, type RenderedEmail } from "./render";
 import { offerFirstPaidDay, offerLastDay } from "../billing/offer";
 
-const MESSAGES = { fr, en, es, ar, kab, "kab-tfng": kabTfng } as const;
+const MESSAGES = { fr, en, es, de, it, pt, nl, ar, kab, "kab-tfng": kabTfng } as const;
 type Locale = keyof typeof MESSAGES;
 
 export const EMAIL_TEMPLATES = [

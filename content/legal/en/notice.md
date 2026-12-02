@@ -1,36 +1,68 @@
 # Legal notice
 
-**Draft of 6 November 2026, updated on 2 December 2026 — information to be completed and validated. This text has not been legally validated. Forming an LLC in the United States does not exempt the company from the local obligations (registration, representation, tax, employment-agency regulations) of the countries where the service is offered.**
+*Last updated: 2 December 2026*
 
-## Publisher
+## 1. Publisher
 
-**Tamurt Services LLC**, operator of the Tamurt Jobs platform
-Limited liability company formed in the State of New Mexico, United States [TO CONFIRM: filing number and date with the New Mexico Secretary of State; the tamurtshopping.com website still says "being formed"]
-Federal tax identification number (EIN): pending assignment by the IRS — no number assigned to date
-[TO COMPLETE: postal address of the company]
-[TO COMPLETE: contact e-mail address specific to Tamurt Jobs and, where applicable, telephone number]
-Publication director: [TO CONFIRM: the person named for Tamurt Shopping (tamurtshopping.com) is Negan Yaghmoracen Ait Yidir]
+The Tamurt Jobs website is published by **Tamurt Services LLC**, which operates the platform and enters into contracts with its users.
 
-[TO COMPLETE where applicable: VAT or tax registration numbers obtained in the countries of sale; local establishment or representative.]
+## 2. Tamurt Services LLC
 
-## Hosting
+- Legal form: single-member limited liability company organised in the State of New Mexico (United States).
+- New Mexico registration number: {{stateRegistration}}
+- Registered office: {{registeredOffice}}
+- Federal Employer Identification Number (EIN): {{ein}}
+- Activity: digital services, including the operation of the Tamurt Jobs recruitment platform.
 
-- Application in production: **Iglao** (French hosting provider, server located in France) — [TO COMPLETE: company name, legal form, postal address and telephone number of Iglao, as published in its legal notice on iglao.com].
-- Database, authentication and file storage: **Supabase Inc.**, United States — [TO COMPLETE: postal address and data hosting region chosen for the production project].
-- The pre-production site, used for tests only and not open to the public, is hosted by **Vercel Inc.** (United States).
+## 3. Mailing address
 
-## Payment
+Tamurt Services LLC
+500 4th St NW, Suite 102 #1994
+Albuquerque, NM 87102
+United States
 
-Payments are processed by **Stripe** [TO COMPLETE: contracting Stripe entity according to the country of the Stripe account of Tamurt Services LLC, and its address]. No real payment is enabled to date; publishing is free until 31 December 2026 (see the [employer terms](/en/legal/employer-terms), article 3).
+## 4. Contact us
 
-## Intellectual property
+- By e-mail: {{contactEmail}}
+- By phone: {{phone}}
+- By post: at the mailing address above.
+- To report a job advert: the "Report" link shown on every advert, with or without an account.
+- For a request about your personal data: from your account, section "Privacy and data", or by the means listed in the [privacy policy](/en/legal/privacy).
 
-The Tamurt Jobs brand, visual identity and editorial content of the site are the property of Tamurt Services LLC [TO VALIDATE: trademark filings in the target countries]. Any unauthorised reproduction is prohibited. Job offers are published under the responsibility of the companies that post them.
+Single point of contact for authorities and users under Regulation (EU) 2022/2065 (Digital Services Act): {{contactEmail}} (in French or English).
 
-## Reporting content
+Legal representative in the European Union under Regulation (EU) 2022/2065: {{euRepresentative}}
 
-Each offer includes a "Report" link, usable with or without an account; how it works is described on the [Anonymous applications, CVs and reports](/en/legal/applications) page. You can also write to [TO COMPLETE: reporting e-mail address]. [TO VALIDATE: single point of contact under Regulation (EU) 2022/2065 (Digital Services Act) and legal representative in the Union where applicable.]
+## 5. Publication director
 
-## Personal data and cookies
+Publication is directed by the legal representative of Tamurt Services LLC.
 
-See the [privacy policy](/en/legal/privacy) and the [cookie policy](/en/legal/cookies).
+Publication director: {{publicationDirector}}
+
+## 6. Hosting
+
+- **Website and application**: Iglao, a service operated by ATM — F85 Quartier Le Pont, 07580 Saint-Pons, France — phone: +33 9 72 360 160.
+- **Database, accounts and files**: Supabase Pte. Ltd. — 65 Chulia Street #38-02/03, OCBC Centre, Singapore 049513.
+- Database location: {{databaseRegion}}
+
+## 7. Intellectual property
+
+The Tamurt Jobs name, its logo, its visual identity and the editorial content of the website are protected. Any full or partial reproduction or reuse without the written permission of Tamurt Services LLC is prohibited, subject to the exceptions provided by law.
+
+Job adverts, company descriptions and company logos are published by the companies themselves, which retain their rights.
+
+## 8. Content published on the platform
+
+Tamurt Jobs hosts content provided by its users: job adverts and company pages, candidates' profiles and CVs.
+
+- Each company is responsible for the adverts it publishes; each candidate, for the information they upload.
+- Before publication, Tamurt Jobs checks that the company exists and refers to a moderator any advert whose wording needs to be reviewed (see the [terms of use](/en/legal/terms)).
+- As soon as manifestly illegal content is reported to it, Tamurt Jobs acts promptly to remove it or disable access to it.
+
+## 9. Reporting
+
+Every job advert has a "Report" link, usable with or without an account. Each report is reviewed by a member of the moderation team. The procedure, the possible decisions and how to challenge them are described on the page [Anonymous applications, CVs and reports](/en/legal/applications).
+
+## 10. Privacy and cookies
+
+The processing of your personal data is described in the [privacy policy](/en/legal/privacy); the use of cookies, in the [cookie policy](/en/legal/cookies).

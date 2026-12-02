@@ -8,8 +8,9 @@ import { getJobPrice } from "@/lib/jobs/queries";
 import { getStripe } from "@/lib/billing/stripe";
 import { checkoutMode } from "@/lib/billing/checkout-mode";
 import { conversionTrialEnd, offerFirstPaidDay, offerLastDay } from "@/lib/billing/offer";
+import { companyTax } from "@/lib/billing/company-tax";
+import { taxAmountMinor } from "@/lib/billing/tax";
 import { formatMoneyMinor } from "@/lib/format";
-import { env } from "@/lib/env";
 import { getCountryNamer } from "@/lib/i18n/names-server";
 import { PageHeader } from "@/components/layout/dashboard-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -37,13 +38,25 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
   const now = new Date();
   const mode = checkoutMode(job, now);
   if (!mode) redirect(`/${locale}/employer/jobs/${jobId}`);
-  const price = await getJobPrice(loc?.country_code);
+  const [price, tax] = await Promise.all([getJobPrice(loc?.country_code), companyTax(mine.company.id)]);
   const billingReady = Boolean(getStripe());
   const trialEnd = mode === "convert" && job.free_until ? conversionTrialEnd(job.free_until, now) : null;
   const firstCharge = trialEnd ? offerFirstPaidDay(trialEnd, locale) : null;
-  const priceWithTax = price
-    ? t(price.tax_behavior === "inclusive" ? "priceInclTax" : "priceExclTax", { price: formatMoneyMinor(price.unit_amount, price.currency, locale) })
-    : null;
+  // Order summary: price excluding taxes, taxes for this company's situation, total charged.
+  const decision = tax?.decision ?? { kind: "unavailable" as const, reason: "market_not_supported" as const };
+  const taxUnavailable = decision.kind === "unavailable";
+  const money = (minor: number) => (price ? formatMoneyMinor(minor, price.currency, locale) : "");
+  const net = price ? (price.tax_behavior === "inclusive" ? Math.round((price.unit_amount * 10000) / (10000 + (decision.kind === "charge" ? decision.rateBps : 0))) : price.unit_amount) : 0;
+  const taxMinor = price ? (price.tax_behavior === "inclusive" ? price.unit_amount - net : taxAmountMinor(decision, net)) : 0;
+  const total = net + taxMinor;
+  const taxLabel =
+    decision.kind === "charge"
+      ? t("summaryTaxVat", { rate: `${decision.rateBps / 100} %` })
+      : decision.kind === "reverse_charge"
+        ? t(decision.scheme === "uk" ? "summaryTaxReverseUk" : "summaryTaxReverseEu")
+        : decision.kind === "not_collected"
+          ? t(decision.scheme === "ch" ? "summaryTaxCh" : "summaryTaxCa")
+          : null;
   const heading =
     mode === "convert"
       ? { title: t("convertTitle"), description: t("convertDescription", { lastDay: job.free_until ? offerLastDay(job.free_until, locale) : "" }) }
@@ -84,31 +97,51 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
               <dt className="text-muted-foreground">{t("market")}</dt>
               <dd className="font-medium">{[loc?.city, countryName(loc?.country_code)].filter(Boolean).join(", ")}</dd>
             </div>
-            {price && (
-              <>
-                <div>
-                  <dt className="text-muted-foreground">{t("price")}</dt>
-                  <dd className="text-lg font-bold text-primary">
-                    {formatMoneyMinor(price.unit_amount, price.currency, locale)} <span className="text-sm font-normal text-muted-foreground">{t("perMonth")}</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-muted-foreground">{t("billingCurrency")}</dt>
-                  <dd className="font-medium">{price.currency}</dd>
-                </div>
-              </>
-            )}
           </dl>
+          {price && !taxUnavailable && (
+            <dl className="divide-y divide-border rounded-lg border border-border" data-testid="order-summary">
+              <div className="flex items-baseline justify-between gap-4 px-4 py-2.5">
+                <dt className="text-muted-foreground">{t("summaryNet")}</dt>
+                <dd className="font-medium tabular-nums" data-testid="summary-net">
+                  {money(net)} <span className="text-xs font-normal text-muted-foreground">{t("perMonth")}</span>
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 px-4 py-2.5">
+                <dt className="text-muted-foreground">{taxLabel}</dt>
+                <dd className="font-medium tabular-nums" data-testid="summary-tax">
+                  {money(taxMinor)}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 bg-muted/40 px-4 py-3">
+                <dt className="font-semibold">{t("summaryTotal")}</dt>
+                <dd className="text-lg font-bold text-primary tabular-nums" data-testid="summary-total">
+                  {money(total)} <span className="text-sm font-normal text-muted-foreground">{t("perMonth")}</span>
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 px-4 py-2.5">
+                <dt className="text-muted-foreground">{t("summaryFirstCharge")}</dt>
+                <dd className="text-end font-medium">{firstCharge ?? t("summaryFirstChargeNow")}</dd>
+              </div>
+            </dl>
+          )}
+          {price && taxUnavailable && decision.kind === "unavailable" && (
+            <Alert variant="warning" data-testid="tax-unavailable">
+              <AlertTitle>{t("taxUnavailableTitle")}</AlertTitle>
+              <AlertDescription>
+                {t(`taxUnavailable.${decision.reason}`)} {t("taxUnavailableNoCharge", { price: money(price.unit_amount) })}
+              </AlertDescription>
+            </Alert>
+          )}
           <ul className="list-disc space-y-1 ps-5 text-muted-foreground">
-            <li>{price?.tax_behavior === "inclusive" ? t("taxInclusive") : env().STRIPE_AUTOMATIC_TAX ? t("taxExclusive") : t("taxExclusiveNoAutoTax")}</li>
+            <li>{t("billingCurrencyNote", { currency: price?.currency ?? "" })}</li>
             <li>{t("renewal")}</li>
             <li>{t("cancellation")}</li>
             <li>{mode === "convert" ? t("convertActivation") : t("activation")}</li>
           </ul>
           <CheckoutForm
             jobId={job.id}
-            disabled={!billingReady || !price}
-            chargeConsent={firstCharge && priceWithTax ? t("convertConsent", { price: priceWithTax, firstCharge }) : null}
+            disabled={!billingReady || !price || taxUnavailable}
+            chargeConsent={firstCharge && price ? t("convertConsent", { price: money(total), firstCharge }) : null}
             submitLabel={mode === "convert" ? t("convertButton") : mode === "reactivate" ? t("reactivateButton") : t("payButton")}
           />
         </CardContent>

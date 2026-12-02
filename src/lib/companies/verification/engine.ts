@@ -39,6 +39,13 @@ export async function queryRegistries(input: VerificationInput, cfg: EngineConfi
       return [cfg.viesEnabled ? await lookupVies("BE", n, fetcher, timeoutMs) : unavailable("eu_vies", "not_configured")];
     case "ES":
       return [cfg.viesEnabled ? await lookupVies("ES", n, fetcher, timeoutMs) : unavailable("eu_vies", "not_configured")];
+    // Prepared markets (closed until their compliance checklist is done): VAT number in VIES.
+    case "DE":
+      return [cfg.viesEnabled ? await lookupVies("DE", n.replace(/^DE/, ""), fetcher, timeoutMs) : unavailable("eu_vies", "not_configured")];
+    case "IT":
+      return [cfg.viesEnabled ? await lookupVies("IT", n, fetcher, timeoutMs) : unavailable("eu_vies", "not_configured")];
+    case "PT":
+      return [cfg.viesEnabled ? await lookupVies("PT", n, fetcher, timeoutMs) : unavailable("eu_vies", "not_configured")];
     case "LU": {
       const vat = input.secondary.lu_vat?.replace(/^LU/, "");
       if (!vat) return [];

@@ -2,7 +2,7 @@
 
 **Document de travail, non juridique.** Il recense les questions à faire trancher par un conseil local **avant** d'ouvrir la publication payante dans chaque pays. Les références citées sont indicatives et doivent être confirmées ; aucune autorisation, certification ou agrément n'est présumé acquis. La création d'une LLC aux États-Unis ne dispense d'aucune obligation locale.
 
-Dans l'application, chaque marché dispose de la même checklist de 14 points (`/admin/countries/<code>`), dont 11 bloquants. La publication payante d'un pays ne peut être activée qu'une fois les points bloquants traités, ou par une dérogation motivée et journalisée. À la livraison, **la publication payante est désactivée dans les neuf pays** (elle n'est ouverte en France et en Belgique que dans la base locale de développement).
+Dans l'application, chaque marché dispose de la même checklist de 14 points (`/admin/countries/<code>`), dont 11 bloquants. La publication payante d'un pays ne peut être activée qu'une fois les points bloquants traités, ou par une dérogation motivée et journalisée. À la livraison, **la publication payante est désactivée dans tous les pays** (elle n'est ouverte en France et en Belgique que dans la base locale de développement). Douze pays sont enregistrés : les neuf marchés d'origine et l'Allemagne, l'Italie et le Portugal, ajoutés **fermés** le 02/12/2026 (aucun interrupteur activé, statut « à examiner », absents des listes de l'interface). Le suivi juridique consolidé est dans [JURIDIQUE.md](JURIDIQUE.md) ; la fiscalité dans [FISCALITE.md](FISCALITE.md).
 
 ## Points communs à tous les marchés
 
@@ -16,7 +16,7 @@ Dans l'application, chaque marché dispose de la même checklist de 14 points (`
 | Transferts de données (`data_transfers`) | oui | Encadrement des transferts vers les États-Unis et les sous-traitants (Supabase, Vercel, Stripe, fournisseur d'e-mail, Cloudflare). |
 | Représentant / délégué (`privacy_representative`) | oui | Représentant local (UE, Royaume-Uni, Suisse), délégué à la protection des données, déclarations auprès de l'autorité. |
 | Conditions commerciales (`commercial_terms`) | oui | CGV recruteurs, renouvellement automatique, résiliation, droit de rétractation éventuel des petites entreprises. |
-| Fiscalité (`tax_registration`) | oui | Immatriculation TVA/TPS/taxes de vente, taux, autoliquidation, mentions de facture ; configuration de Stripe Tax. |
+| Fiscalité (`tax_registration`) | oui | Immatriculation TVA/TPS/taxes de vente, taux, autoliquidation, mentions de facture ; profil fiscal `BILLING_TAX_PROFILE` (FISCALITE.md). |
 | Paiement et devise (`payments_currency`) | oui | Disponibilité de Stripe pour les clients du pays, devise de facturation, contrôle des changes. |
 | Cookies et commerce électronique (`cookies_ecommerce`) | oui | Traceurs, mentions légales, statut d'hébergeur ou de plateforme (par exemple règlement européen sur les services numériques). |
 | Facturation électronique (`e_invoicing`) | non | Obligations de facture électronique. |
@@ -64,6 +64,22 @@ Dans l'application, chaque marché dispose de la même checklist de 14 points (`
 - Lois d'États sur la vie privée (par exemple Californie) selon les seuils.
 - Licences d'agence d'emploi dans certains États ; taxes de vente sur les services numériques selon les États.
 
+### Allemagne (préparé, fermé)
+- Non-discrimination : loi générale sur l'égalité de traitement (AGG, § 11 : offres d'emploi neutres).
+- Mentions légales (*Impressum*, DDG § 5) en allemand recommandé ; textes juridiques actuellement affichés en anglais.
+- Placement privé : sans autorisation préalable depuis 2002 ; rémunération par le demandeur d'emploi strictement encadrée (SGB III, §§ 296 et 297), sans objet ici puisque le service est gratuit pour les candidats — à confirmer.
+- Vérification des entreprises : numéro de TVA (USt-IdNr.) contrôlé dans VIES.
+
+### Italie (préparé, fermé)
+- Pari opportunità (D.lgs. 198/2006, art. 27) : pas de mention de sexe, d'âge ou de situation familiale dans les offres.
+- Intermédiation (D.lgs. 276/2003, art. 4 et 6) : autorisation ministérielle des agences ; régime d'un site d'offres à confirmer.
+- Vérification des entreprises : partita IVA contrôlée dans VIES.
+
+### Portugal (préparé, fermé)
+- Código do Trabalho (art. 24 et 25) : égalité et non-discrimination dans l'accès à l'emploi.
+- Agences privées de placement (DL 260/2009, IEFP) : régime applicable à un site d'offres à confirmer.
+- Vérification des entreprises : NIPC contrôlé dans VIES.
+
 ### Algérie
 - Loi n° 18-07 relative à la protection des données à caractère personnel : formalités préalables auprès de l'Autorité nationale (ANPDP), régime des transferts à l'étranger.
 - Placement des travailleurs (loi n° 04-19) : agrément des organismes privés de placement à analyser.
@@ -76,5 +92,5 @@ Dans l'application, chaque marché dispose de la même checklist de 14 points (`
 - Aucune photo, aucune collecte de nationalité ou d'origine ; contrôle des formulations discriminatoires avec revue humaine.
 - Candidature directement sur la plateforme, gratuite pour les candidats ; aucune messagerie.
 - Export, rectification et suppression des données en libre-service ; demandes suivies avec échéance ; journal des accès aux CV.
-- Textes juridiques en projet, avec bandeau, en français et en anglais ; à traduire et adapter par pays.
-- Prix affichés hors taxes ou toutes taxes comprises selon le tarif ; calcul des taxes dépendant de Stripe Tax (désactivé par défaut et signalé en production).
+- Textes juridiques finalisés le 02/12/2026, sans annotation de travail, en français (version de référence) et en anglais ; affichés en anglais pour les autres langues, avec un avis. Les informations de l'éditeur encore inconnues ne sont pas affichées et bloquent la production (`npm run legal:check`, JURIDIQUE.md).
+- Prix hors taxes ; récapitulatif avant paiement (prix HT, taxe ou motif d'absence de taxe, total, date du premier prélèvement) ; cas fiscaux non établis exclus de la souscription (FISCALITE.md).

@@ -47,6 +47,7 @@ export const KNOWN_ERROR_KEYS = [
   "duplicate",
   "invalid_input",
   "billing_unavailable",
+  "tax_unavailable",
   "captcha_failed",
   "file_invalid",
   "application_rejected",

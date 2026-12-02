@@ -3,13 +3,11 @@ import { Languages } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
+import { LANGUAGE_LABELS, LANGUAGE_SHORT } from "@/i18n/languages";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 
-const LABELS: Record<string, string> = { fr: "Français", en: "English", es: "Español", ar: "العربية", kab: "Tamaziɣt", "kab-tfng": "ⵜⴰⵎⴰⵣⵉⵖⵜ" };
-/** Code shown on the button (« ⵣ », the yaz, for Tamazight in Tifinagh). */
-const SHORT: Record<string, string> = { "kab-tfng": "ⵣ" };
 
 export function LocaleSwitcher() {
   const locale = useLocale();
@@ -24,7 +22,9 @@ export function LocaleSwitcher() {
         <Button variant="ghost" size="sm" className="gap-1.5">
           <Languages aria-hidden />
           <span className="sr-only">{t("changeLanguage")}, </span>
-          <span className="uppercase">{SHORT[locale] ?? locale}</span>
+          {/* Full public name on large screens, short form otherwise (never a technical code). */}
+          <span className="lg:hidden">{LANGUAGE_SHORT[locale as AppLocale]}</span>
+          <span className="hidden lg:inline">{LANGUAGE_LABELS[locale as AppLocale]}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -39,7 +39,7 @@ export function LocaleSwitcher() {
             }}
             className={l === locale ? "font-semibold" : undefined}
           >
-            {LABELS[l]}
+            {LANGUAGE_LABELS[l]}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

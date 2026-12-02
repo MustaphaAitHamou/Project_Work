@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 // kab: tamazight (kabyle) in Latin script; its Tifinagh version (kab-tfng) is derived from it by
 // scripts/generate-tifinagh-messages.ts.
-const LOCALES = { fr: "fr-FR", en: "en-GB", es: "es-ES", ar: "ar", kab: "kab" };
+const LOCALES = { fr: "fr-FR", en: "en-GB", es: "es-ES", de: "de-DE", it: "it-IT", pt: "pt-PT", nl: "nl-BE", ar: "ar", kab: "kab" };
 const LANGUAGES = ["fr", "en", "es", "ar", "de", "it", "nl", "pt", "kab", "ber", "zh", "ru", "tr", "pl", "ro", "wo", "ln", "sw", "ja", "ko", "hi", "uk", "el", "he", "fa"];
 const EXCLUDED = new Set(["EU", "EZ", "UN", "ZZ", "QO", "XA", "XB", "AA", "QM", "QN", "QP", "QQ", "QR", "QS", "QT", "QU", "QV", "QW", "QX", "QY", "QZ", "XC", "XD", "XE", "XF", "XG", "XH", "XI", "XJ", "XL", "XM", "XN", "XO", "XP", "XQ", "XR", "XS", "XT", "XU", "XV", "XW", "XX", "XY", "XZ", "ZA0"]);
 
@@ -36,6 +36,10 @@ for (const [locale, intl] of Object.entries(LOCALES)) {
     es: { ber: "Bereber / tamazight" },
     ar: { ber: "الأمازيغية" },
     kab: { ber: "Tamaziɣt" },
+    de: { ber: "Berberisch / Tamazight" },
+    it: { ber: "Berbero / tamazight" },
+    pt: { ber: "Berbere / tamazight" },
+    nl: { ber: "Berbers / Tamazight" },
   };
   messages.languages = Object.fromEntries(
     LANGUAGES.map((l) => {

@@ -3,7 +3,7 @@ import { Inter, Noto_Sans_Arabic, Noto_Sans_Tifinagh, Plus_Jakarta_Sans } from "
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { routing, isRtl } from "@/i18n/routing";
+import { routing, isRtl, htmlLang } from "@/i18n/routing";
 import { getSessionUser } from "@/lib/auth/session";
 import { appEnv, siteUrl } from "@/lib/env";
 import { adsenseClient } from "@/lib/ads/config";
@@ -67,7 +67,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const [user, t] = await Promise.all([getSessionUser(), getTranslations("common")]);
   const dir = isRtl(locale) ? "rtl" : "ltr";
   return (
-    <html lang={locale} dir={dir} data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable}${locale === "ar" ? ` ${arabic.variable}` : ""}${locale === "kab-tfng" ? ` ${tifinagh.variable}` : ""}`}>
+    <html lang={htmlLang(locale)} dir={dir} data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable}${locale === "ar" ? ` ${arabic.variable}` : ""}${locale === "kab-tfng" ? ` ${tifinagh.variable}` : ""}`}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <Providers dir={dir}>

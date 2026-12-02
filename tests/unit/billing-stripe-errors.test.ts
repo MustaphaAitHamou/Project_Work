@@ -15,7 +15,8 @@ const stripeError = Object.assign(new Error("Invalid email address: jeanne@examp
 });
 const stripe = {
   checkout: { sessions: { create: vi.fn(), expire: vi.fn() } },
-  customers: { create: vi.fn() },
+  customers: { create: vi.fn(), update: vi.fn().mockResolvedValue({}), listTaxIds: vi.fn(), createTaxId: vi.fn() },
+  taxRates: { list: vi.fn(), create: vi.fn() },
   billingPortal: { sessions: { create: vi.fn() } },
 };
 vi.mock("@/lib/billing/stripe", () => ({ getStripe: () => stripe, stripeMode: () => "test" }));
@@ -24,6 +25,10 @@ const rpc = vi.fn();
 const maybeSingle = vi.fn();
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminClient: () => ({ rpc, from: () => ({ select: () => ({ eq: () => ({ maybeSingle }) }) }) }),
+}));
+// Tax treatment decided by Tamurt Jobs (src/lib/billing/tax.ts): here an EU reverse charge.
+vi.mock("@/lib/billing/company-tax", () => ({
+  companyTax: async () => ({ country: "BE", vatNumber: null, vat: "valid", decision: { kind: "reverse_charge", scheme: "eu" } }),
 }));
 vi.mock("@/lib/env", () => ({
   env: () => ({ STRIPE_PRODUCT_NAME: "Annonce Tamurt Jobs", STRIPE_AUTOMATIC_TAX: false }),

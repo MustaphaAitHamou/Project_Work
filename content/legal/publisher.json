@@ -1,0 +1,16 @@
+{
+  "$comment": "Informations publiques de l'éditeur, insérées dans content/legal/*/*.md à la place de {{clé}}. Une ligne dont la valeur est null n'est pas affichée. Ne jamais inscrire ici une donnée non vérifiée ni une adresse personnelle. Les informations obligatoires encore manquantes sont listées par `npm run legal:check` (docs/JURIDIQUE.md).",
+  "updated": "2026-12-02",
+  "company": "Tamurt Services LLC",
+  "correspondenceAddress": "500 4th St NW, Suite 102 #1994, Albuquerque, NM 87102, United States",
+  "stateRegistration": null,
+  "registeredOffice": null,
+  "ein": null,
+  "phone": null,
+  "contactEmail": null,
+  "privacyEmail": null,
+  "publicationDirector": null,
+  "euRepresentative": null,
+  "ukRepresentative": null,
+  "databaseRegion": null
+}

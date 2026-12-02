@@ -14,7 +14,10 @@ export type IdTypeCode =
   | "lu_rcs"
   | "es_nif"
   | "uk_crn"
-  | "be_kbo";
+  | "be_kbo"
+  | "de_vat"
+  | "it_piva"
+  | "pt_nipc";
 
 export type SecondaryCode = "fr_siret" | "fr_vat" | "dz_nif" | "dz_nis" | "ca_bn" | "us_ein" | "lu_vat" | "eu_vat";
 
@@ -128,6 +131,45 @@ export function isValidUkCrn(v: string): boolean {
   return /^(\d{8}|(SC|NI|OC|SO|NC|SL|SE|SP|IP|SR|RC|FC|GE|LP|NL|NF|NO|NP|NR|NZ|R0|ES|ZC|LS|SA|NA|IC|SG|SI|SZ|AC|CE|CS|GS|IS|RS|SF)\d{6})$/.test(v);
 }
 
+/** German VAT identification number (USt-IdNr.): DE + 9 digits, ISO 7064 MOD 11,10 check digit. */
+export function isValidGermanVat(vat: string): boolean {
+  if (!/^DE\d{9}$/.test(vat)) return false;
+  const d = vat.slice(2);
+  let product = 10;
+  for (let i = 0; i < 8; i++) {
+    let sum = (Number(d[i]) + product) % 10;
+    if (sum === 0) sum = 10;
+    product = (2 * sum) % 11;
+  }
+  const check = (11 - product) % 10;
+  return check === Number(d[8]);
+}
+
+/** Italian VAT number (partita IVA): 11 digits, Luhn-type check digit. */
+export function isValidItalianPiva(piva: string): boolean {
+  if (!/^\d{11}$/.test(piva) || /^0{11}$/.test(piva)) return false;
+  let sum = 0;
+  for (let i = 0; i < 10; i++) {
+    let n = Number(piva[i]);
+    if (i % 2 === 1) {
+      n *= 2;
+      if (n > 9) n -= 9;
+    }
+    sum += n;
+  }
+  return (10 - (sum % 10)) % 10 === Number(piva[10]);
+}
+
+/** Portuguese tax number of a legal person (NIPC): 9 digits, mod 11 check digit. */
+export function isValidPortugueseNipc(nipc: string): boolean {
+  if (!/^[5-9]\d{8}$/.test(nipc)) return false;
+  let sum = 0;
+  for (let i = 0; i < 8; i++) sum += Number(nipc[i]) * (9 - i);
+  const rest = sum % 11;
+  const check = rest < 2 ? 0 : 11 - rest;
+  return check === Number(nipc[8]);
+}
+
 export const ID_TYPES: Record<IdTypeCode, IdTypeDefinition> = {
   fr_siren: {
     code: "fr_siren",
@@ -223,6 +265,30 @@ export const ID_TYPES: Record<IdTypeCode, IdTypeDefinition> = {
       return v.length === 9 ? `0${v}` : v;
     },
     validate: isValidBelgianEnterprise,
+    secondary: [],
+  },
+  de_vat: {
+    code: "de_vat",
+    country: "DE",
+    placeholder: "DE123456789",
+    normalize: (s) => (upperAlnum(s).startsWith("DE") ? upperAlnum(s) : `DE${digitsOnly(s)}`),
+    validate: isValidGermanVat,
+    secondary: [],
+  },
+  it_piva: {
+    code: "it_piva",
+    country: "IT",
+    placeholder: "01234567897",
+    normalize: (s) => digitsOnly(upperAlnum(s).replace(/^IT/, "")),
+    validate: isValidItalianPiva,
+    secondary: [],
+  },
+  pt_nipc: {
+    code: "pt_nipc",
+    country: "PT",
+    placeholder: "501234560",
+    normalize: (s) => digitsOnly(upperAlnum(s).replace(/^PT/, "")),
+    validate: isValidPortugueseNipc,
     secondary: [],
   },
 };

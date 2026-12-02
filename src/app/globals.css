@@ -206,33 +206,63 @@
   .container-page {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
+  /*
+   * Textes juridiques : lisibles sur téléphone (corps 15-16 px, interligne ample, titres
+   * hiérarchisés, listes aérées), tableaux défilant dans leur cadre plutôt qu'élargissant la page.
+   */
   .prose-tj {
-    @apply text-[15px] leading-7 text-foreground;
+    @apply text-[15px] leading-7 text-foreground sm:text-base sm:leading-8;
+    overflow-wrap: anywhere;
+  }
+  .prose-tj h1 {
+    @apply text-3xl font-extrabold tracking-tight text-balance sm:text-4xl;
+  }
+  .prose-tj h1 + p {
+    @apply mt-2 text-sm text-muted-foreground;
   }
   .prose-tj h2 {
-    @apply mt-8 mb-3 text-lg font-semibold;
+    @apply mt-10 mb-3 scroll-mt-24 border-t border-border pt-6 text-xl font-bold tracking-tight text-balance;
   }
   .prose-tj h3 {
-    @apply mt-6 mb-2 font-semibold;
+    @apply mt-6 mb-2 scroll-mt-24 text-base font-semibold;
   }
   .prose-tj p {
     @apply my-3;
   }
   .prose-tj ul {
-    @apply my-3 list-disc ps-6;
+    @apply my-3 list-disc space-y-1.5 ps-6;
   }
   .prose-tj ol {
-    @apply my-3 list-decimal ps-6;
+    @apply my-3 list-decimal space-y-1.5 ps-6;
+  }
+  .prose-tj li > ul,
+  .prose-tj li > ol {
+    @apply my-1.5;
+  }
+  .prose-tj li::marker {
+    @apply text-muted-foreground;
+  }
+  .prose-tj strong {
+    @apply font-semibold;
   }
   .prose-tj a {
-    @apply text-primary underline underline-offset-2;
+    @apply font-medium text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary;
+  }
+  .prose-tj code {
+    @apply rounded bg-muted px-1 py-0.5 text-[0.9em];
+  }
+  .prose-tj .legal-table {
+    @apply my-4 overflow-x-auto rounded-lg border border-border focus-visible:outline-2 focus-visible:outline-ring;
   }
   .prose-tj table {
-    @apply my-4 w-full text-sm;
+    @apply w-full min-w-[32rem] border-collapse text-sm;
+  }
+  .prose-tj th {
+    @apply bg-muted/60 font-semibold;
   }
   .prose-tj th,
   .prose-tj td {
-    @apply border border-border px-2 py-1 text-start align-top;
+    @apply border-b border-border px-3 py-2 text-start align-top;
   }
 }
 
@@ -265,22 +295,25 @@
 }
 @layer components {
   /*
-   * Filet au-dessus du pied de page : bleu, vert (un peu plus foncé que le turquoise des
-   * accents), jaune. Une toute petite zone rouge au milieu du vert, au centre exact de l'écran,
-   * en clin d'œil discret au drapeau amazigh. Même rendu en thème clair et sombre.
+   * Filet au-dessus du pied de page : bleu, vert franc, jaune, en trois tiers égaux. Une petite zone
+   * rouge de 16 px marque le centre exact de l'écran, en clin d'œil discret au drapeau amazigh : elle
+   * est posée par-dessus (pseudo-élément centré), indépendamment de la largeur des tiers colorés.
+   * Même rendu en thème clair et sombre.
    */
   .brand-bar {
     position: relative;
     z-index: 1; /* au-dessus du halo décoratif du pied de page, qui ternirait les couleurs */
     height: 0.25rem;
-    background: linear-gradient(
-      90deg,
-      #3557e8 0 33.3333%,
-      #26baa7 33.3333% calc(50% - 3px),
-      #e3262f calc(50% - 3px) calc(50% + 3px),
-      #26baa7 calc(50% + 3px) 66.6667%,
-      var(--highlight) 66.6667% 100%
-    );
+    background: linear-gradient(90deg, #3557e8 0 33.3333%, #16a34a 33.3333% 66.6667%, var(--highlight) 66.6667% 100%);
+  }
+  .brand-bar::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 16px;
+    transform: translateX(-50%);
+    background: #e3262f;
   }
   .tj-float {
     animation: tj-float 5s ease-in-out infinite alternate;

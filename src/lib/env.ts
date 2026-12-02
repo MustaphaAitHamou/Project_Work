@@ -147,11 +147,12 @@ export function integrationStatus() {
     if (!e.TURNSTILE_SECRET_KEY) problems.push("captcha_not_configured");
     // Own server (Iglao): without it, every visitor would share the reverse proxy's address in rate limits.
     if (!process.env.VERCEL && !e.CLIENT_IP_HEADER) problems.push("client_ip_header_missing");
-    if (!e.STRIPE_AUTOMATIC_TAX) problems.push("stripe_tax_disabled");
+    // Tax treatment of paid subscriptions (docs/FISCALITE.md): undetermined, French customers cannot subscribe.
+    if (!["non_eu_supplier", "fr_established"].includes(process.env.BILLING_TAX_PROFILE ?? "")) problems.push("billing_tax_profile_undetermined");
   }
   return {
     appEnv: appEnv(),
-    stripe: { mode: stripeMode, webhook: Boolean(e.STRIPE_WEBHOOK_SECRET), automaticTax: e.STRIPE_AUTOMATIC_TAX },
+    stripe: { mode: stripeMode, webhook: Boolean(e.STRIPE_WEBHOOK_SECRET), taxProfile: process.env.BILLING_TAX_PROFILE ?? "undetermined" },
     email: { provider: e.EMAIL_PROVIDER },
     captcha: Boolean(e.TURNSTILE_SECRET_KEY && e.NEXT_PUBLIC_TURNSTILE_SITE_KEY),
     monitoring: Boolean(e.NEXT_PUBLIC_SENTRY_DSN),

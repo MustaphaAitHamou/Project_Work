@@ -8,8 +8,14 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54
 const supabaseOrigin = new URL(supabaseUrl).origin;
 const turnstileEnabled = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
 // Google AdSense and its certified consent platform (Privacy & messaging) are allowed only when
-// a publisher id is configured. Ads are then shown or hidden from the back-office (ads.enabled).
-const adsConfigured = /^ca-pub-\d{10,20}$/.test(process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() ?? "");
+// ads can actually load: a publisher id (Tamurt Jobs' own by default, as in src/lib/ads/config.ts)
+// and an ADS_MODE that loads Google's code (test or live; placeholder and off never do). Ads are
+// then shown or hidden from the back-office (ads.enabled).
+const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || "ca-pub-4180830143130482";
+const appEnvForAds =
+  process.env.APP_ENV ?? (process.env.VERCEL_ENV === "production" ? "production" : process.env.VERCEL_ENV === "preview" ? "preprod" : "development");
+const adsModeAtBuild = process.env.ADS_MODE?.trim() || (appEnvForAds === "production" ? "live" : "placeholder");
+const adsConfigured = /^ca-pub-\d{10,20}$/.test(adsenseClient) && (adsModeAtBuild === "test" || adsModeAtBuild === "live");
 const ADS_SCRIPT = "https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.adtrafficquality.google https://*.doubleclick.net https://*.googletagservices.com https://*.googleadservices.com";
 const ADS_FRAME = "https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.googleadservices.com";
 const ADS_CONNECT = "https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://*.googleadservices.com https://*.gstatic.com";

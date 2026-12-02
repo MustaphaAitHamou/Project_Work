@@ -48,7 +48,7 @@
    - le changement de carte ;
    - l'accès aux factures ;
    - aucun changement d'offre.
-3. Sur le serveur Iglao, dans `/etc/tamurt-jobs/env` : `STRIPE_SECRET_KEY` (`sk_live_…`), `STRIPE_WEBHOOK_SECRET` et `STRIPE_AUTOMATIC_TAX`, selon la décision fiscale du § 6. Puis `systemctl restart tamurt-jobs`.
+3. Sur le serveur Iglao, dans `/etc/tamurt-jobs/env` : `STRIPE_SECRET_KEY` (`sk_live_…`), `STRIPE_WEBHOOK_SECRET` et `BILLING_TAX_PROFILE`, selon la décision fiscale du § 6 ([FISCALITE.md](FISCALITE.md)). Puis `systemctl restart tamurt-jobs`.
 4. Contrôle : `/api/health` (avec le secret des tâches) ne doit plus signaler `stripe_not_live`. Faire ensuite un paiement réel de contrôle sur une annonce interne, puis le rembourser depuis le back-office (rôle finance).
 
 **Calendrier** : pas nécessaire pour ouvrir la bêta gratuite. En revanche, il est nécessaire **avant le 31/12/2026** pour que les recruteurs puissent souscrire avant la fin de la gratuité ; sinon, leurs annonces passeront en pause le 1er janvier.
@@ -64,13 +64,13 @@
 
 ## 6. Questions fiscales et juridiques à faire valider
 
-Pour ton comptable et ton conseil ; je ne tranche rien :
-- **TVA UE** : vente B2B de services électroniques par une société hors UE à des entreprises de l'UE. L'autoliquidation par le client est le cas général, avec collecte et contrôle du numéro de TVA. Le code collecte déjà le numéro de TVA au paiement.
-- **Royaume-Uni, Suisse, Canada** : règles propres de TVA, TPS ou TVH sur les services numériques B2B.
-- **États-Unis** : imposition des services numériques selon les États, et seuils.
-- **Stripe Tax** : prêt dans le code (`STRIPE_AUTOMATIC_TAX`), désactivé. À activer après la décision fiscale.
-- **Factures** : mentions obligatoires (vendeur Tamurt Services LLC, adresse, numéro de TVA du client, mention d'autoliquidation).
-- **CGV** : les clauses de l'offre de lancement et de remboursement sont `[À VALIDER]`. Le vendeur nommé dans les textes doit être Tamurt Services LLC, comme sur le compte Stripe.
+L'analyse complète et les règles appliquées par le code sont dans [FISCALITE.md](FISCALITE.md) (02/12/2026). En résumé :
+- **Profil fiscal** (`BILLING_TAX_PROFILE`) : à choisir avec le comptable selon le lieu de direction effective de la LLC. Tant qu'il vaut `undetermined`, les entreprises établies en France ne peuvent pas souscrire. Les autres entreprises de l'UE ne le peuvent qu'avec un numéro de TVA valide (VIES), en autoliquidation.
+- **Royaume-Uni, Suisse, Canada** : aucune taxe facturée aux entreprises (autoliquidation ou impôt sur les acquisitions par le client).
+- **États-Unis, Algérie** : pas de souscription payante tant qu'un avis fiscal local n'a pas été obtenu.
+- **Stripe Tax** : non utilisé. Le taux est imposé par Tamurt Jobs (taux de taxe Stripe explicite), pour que le total prélevé soit exactement celui du récapitulatif affiché avant le paiement.
+- **Factures** : émises par Stripe au nom du compte. Le vendeur (Tamurt Services LLC et son adresse d'Albuquerque) doit être celui du compte Stripe. La mention « Reverse charge » apparaît sur les factures en autoliquidation (`tax_exempt: reverse`).
+- **CGV** : finalisées le 02/12/2026 et alignées sur le code (offre de lancement, renouvellement, remboursements, taxes).
 
 ## 7. Vérifié en mode test le 01/12/2026
 

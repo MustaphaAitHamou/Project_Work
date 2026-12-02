@@ -10,8 +10,11 @@ describe("AdSense configuration", () => {
     expect(adsenseClient(" ca-pub-1234567890123456 ")).toBe("ca-pub-1234567890123456");
     expect(adsenseClient("pub-1234567890123456")).toBeNull();
     expect(adsenseClient("ca-pub-12AB")).toBeNull();
-    expect(adsenseClient("")).toBeNull();
-    expect(adsenseClient(undefined)).toBeNull();
+    expect(adsenseClient("none")).toBeNull();
+    // Without configuration (unset or empty variable), Tamurt Jobs' own publisher id (public, used
+    // for the ownership check).
+    expect(adsenseClient(undefined)).toBe("ca-pub-4180830143130482");
+    expect(adsenseClient("")).toBe("ca-pub-4180830143130482");
   });
 
   it("keeps only known placements with numeric ad unit ids", () => {

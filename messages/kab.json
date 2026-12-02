@@ -36,7 +36,6 @@
   "page": "Asebter {page} seg {total}",
   "pagination": "Isebtar",
   "noResults": "Ulac igmaḍ",
-  "draftNotice": "Asenfar n warrat ara yesneqden umussnaw n uzref. Akka tura, ur yeqqen ula d yiwen.",
   "actions": "Tigawin",
   "status": "Addad",
   "date": "Azemz",
@@ -160,7 +159,7 @@
   "captchaExpired": "Asenqed mgal iṛubuten yemmut wakud-is neɣ yettwaseqdec yakan. Yebda-d tikkelt-nniḍen: ɛreḍet deg kra n tesdatin.",
   "captchaUnavailable": "Ameẓlu mgal iṛubuten ur d-yerri ara. Ɛreḍet deg kra n tesdatin.",
   "suspendedTitle": "Amiḍan yettwaḥbes",
-  "suspendedText": "Amiḍan-nwen yettwaḥbes. Ma tɣilem d tuccḍa, nermset tallalt s tririt ɣef yimayl n walɣu.",
+  "suspendedText": "Amiḍan-nwen yettwaḥbes. Ma twalam d tuccḍa, tzemrem ad tcetkim mgal tagrurt s yiberdan n unermis yettwabedren deg yiwenniten usḍifen.",
   "validation": {
    "fixErrors": "Ttxil-wet, ṣeggmet urtiyen i d-yettwamlen.",
    "firstName": "Mmlet-d isem-nwen.",
@@ -256,7 +255,8 @@
   "no_pending_request": "Ulac asuter yettraǧun i tuttra-a.",
   "request_expired": "Asuter-a yemmut wakud-is.",
   "application_closed": "Tuttra-a ur telli ara deg leɛmal.",
-  "nothing_to_revoke": "Timagit-nwen ur tettwabḍa ara i tuttra-a."
+  "nothing_to_revoke": "Timagit-nwen ur tettwabḍa ara i tuttra-a.",
+  "tax_unavailable": "Asemdu n tbazert n tegnit-nwen mazal ur yettwasbedd ara : ajerred s lexlaṣ ulac-it tura."
  },
  "enums": {
   "contractType": {
@@ -1010,8 +1010,8 @@
    "notice": "Talɣut tazerfant",
    "applications": "Tuttriwin war isem, CV d ticetkiyin"
   },
-  "draftBanner": "Arrat-a d asenfar ara yeɣṛen umussnaw n uzref send ad yeffeɣ. Ur yeḍmin ara d akken yemmezg d yizerfan.",
-  "fallbackNotice": "Arrat-a ur yelli ara yakan s tutlayt-nwen. Tutlayt n uskan: {language}."
+  "fallbackNotice": "Arrat-a ur yelli ara yakan s tutlayt-nwen. Tutlayt n uskan: {language}.",
+  "tableLabel": "Tafelwit"
  },
  "emails": {
   "greeting": "Azul {name},",
@@ -1098,15 +1098,15 @@
   },
   "account_suspended": {
    "subject": "Amiḍan-nwen Tamurt Jobs yettwaḥbes",
-   "body": "Amiḍan-nwen yettwaḥbes sɣur agraw-nneɣ. Ma tɣilem d tuccḍa, err-d ɣef yimayl-a.",
+   "body": "Tarbaɛt-nneɣ teḥbes amiḍan-nwen. Ma twalam d tuccḍa, tzemrem ad tcetkim mgal tagrurt s yiberdan n unermis yettwabedren deg yiwenniten-nneɣ usḍifen.",
    "reason": "Ssebba: {reason}"
   },
   "company_suspension": {
    "subjectSuspended": "Takebbanit tettwaḥbes: {company}",
    "subjectReinstated": "Aḥbas yettwakkes: {company}",
-   "suspended": "Takebbanit-nwen tettwaḥbes sɣur agraw-nneɣ. Isumar-is ur ttbanen ara, asmiren-nsen ad yeḥbes deg taggara n tallit yettwaxelṣen. Ma tɣilem d tuccḍa, err-d ɣef yimayl-a.",
+   "suspended": "Tarbaɛt-nneɣ teḥbes takebbanit-nwen. Isumar-is ur d-ttbanen ara, ad iḥbes usnulfu-nsen di taggara n tallit yettwaxelṣen. Ma twalam d tuccḍa, tzemrem ad tcetkim mgal tagrurt s yiberdan n unermis yettwabedren deg yiwenniten-nneɣ usḍifen.",
    "reason": "Ssebba: {reason}",
-   "reinstated": "Aḥbas n tkebbanit-nwen yettwakkes: tzemrem ad tessuffɣem isumar tikkelt-nniḍen. Isumar yettwaḥebsen ur d-ttuɣalen ara s wudem awurman; err-d ɣef yimayl-a akken ad tessutrem tuɣalin-nsen.",
+   "reinstated": "Aḥbas n tkebbanit-nwen yettwakkes : tzemrem ad d-tessuffɣem isumar tikkelt nniḍen. Isumar yettwaḥebsen ur d-uɣalen ara s wudem awurman ; tzemrem ad tsutrem tuɣalin-nsen s yiberdan n unermis yettwabedren deg yiwenniten-nneɣ usḍifen.",
    "cta": "Kcem ɣer tmnaḍt-iw n umsexdem"
   },
   "privacy_request_update": {
@@ -1550,7 +1550,10 @@
     "lu_rcs": "Uṭṭun RCS",
     "es_nif": "NIF / CIF",
     "uk_crn": "Uṭṭun Companies House",
-    "be_kbo": "Uṭṭun n tkebbanit (BCE/KBO)"
+    "be_kbo": "Uṭṭun n tkebbanit (BCE/KBO)",
+    "de_vat": "Uṭṭun n TVA n Lalman (USt-IdNr.)",
+    "it_piva": "Uṭṭun n TVA n Ṭelyan (partita IVA)",
+    "pt_nipc": "Uṭṭun n tbazert n Purtugal (NIPC)"
    },
    "idHints": {
     "fr_siren": "9 n wuṭṭunen, yettban deg Kbis neɣ deg ulɣu n waddad SIRENE.",
@@ -1563,7 +1566,10 @@
     "lu_rcs": "Amedya: B123456.",
     "es_nif": "NIF n tkebbanit (CIF), neɣ NIF/NIE i yiman-is.",
     "uk_crn": "8 n yisekkilen, yettban deg ugerdas n usekles.",
-    "be_kbo": "10 n wuṭṭunen, amedya 0403.170.701."
+    "be_kbo": "10 n wuṭṭunen, amedya 0403.170.701.",
+    "de_vat": "DE d 9 n wuṭṭunen, amedya DE123456789.",
+    "it_piva": "11 n wuṭṭunen, amedya 01234567897.",
+    "pt_nipc": "9 n wuṭṭunen, amedya 501234560."
    },
    "secondary": {
     "fr_siret": "SIRET n usqamu (d afrayan)",
@@ -1905,7 +1911,26 @@
   "reactivateDescription": "Asumer n ubeddu yekfa: ajerred yettarra asumer ɣer uẓeṭṭa ticki yesentem Stripe axelleṣ.",
   "reactivateButton": "Xelleṣ, ales armad",
   "trialActiveTitle": "Ajerred yettwasekles",
-  "trialActiveText": "Asumer-nwen yeqqim deg uẓeṭṭa. Ulac axelleṣ send {date}; tzemrem ad tesfesxem send azemz-nni seg ufaturi."
+  "trialActiveText": "Asumer-nwen yeqqim deg uẓeṭṭa. Ulac axelleṣ send {date}; tzemrem ad tesfesxem send azemz-nni seg ufaturi.",
+  "summaryNet": "Ssuma war tibzert",
+  "summaryTaxVat": "TVA ({rate})",
+  "summaryTaxReverseEu": "TVA : d takebbanit-nwen ara tt-yesselqen (autoliquidation)",
+  "summaryTaxReverseUk": "TVA n Tagldit Yedduklen : d takebbanit-nwen ara tt-yesselqen",
+  "summaryTaxCh": "TVA n Swis : tabzert ɣef useɣ, d takebbanit-nwen ara tt-yesselqen",
+  "summaryTaxCa": "GST/HST d QST : ur ttwafaturint ara",
+  "summaryTotal": "Asemday ara tettwaxelṣem",
+  "summaryFirstCharge": "Tukksa tamezwarut",
+  "summaryFirstChargeNow": "mi ara yettwasentem uxelleṣ",
+  "billingCurrencyNote": "Iwṭṭuten s {currency}, ttwakksen akken i d-ttbanen, war abeddel.",
+  "taxUnavailableTitle": "Ajerred s lexlaṣ ulac-it i tkebbanit-nwen",
+  "taxUnavailable": {
+   "tax_profile_pending": "Asemdu n TVA i tkebbaniyin yellan deg Fransa mazal ittwaxdem : ajerred ad awen-d-yettwasumer akken kan ara yettwasbedd.",
+   "vat_number_required": "Ilaq wuṭṭun n TVA n Tdukli Tagraɣlant ameɣtu akken ad tjerrdem : rnut-t deg umaɣnu n tkebbanit-nwen.",
+   "vat_number_invalid": "Uṭṭun n TVA n tkebbanit-nwen ur t-yessin ara umeẓlu VIES n Tkumisyunt Tagraɣlant : senqdet-t deg umaɣnu n tkebbanit-nwen.",
+   "vat_check_unavailable": "Ameẓlu VIES n usenqed n wuṭṭunen n TVA ur d-yerri ara : ɛreḍ tikkelt nniḍen deg kra n tesdatin.",
+   "market_not_supported": "Ajerred s lexlaṣ mazal ur yettwasumer ara i tkebbaniyin yellan deg tmurt-nwen."
+  },
+  "taxUnavailableNoCharge": "Ulac ayen ara tettwaxelṣem. Ssuma n tmuɣli : {price} war tibzert i wayyur."
  },
  "launchOffer": {
   "badge": "Asumer n ubeddu",

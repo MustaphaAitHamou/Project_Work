@@ -109,24 +109,25 @@ Détail des commandes : [deploy/iglao/README.md](../deploy/iglao/README.md).
 | Resend | domaine retenu ; clé API | formulaire sécurisé, ou saisie directe dans Supabase et sur le serveur |
 | Turnstile production | clé de site (publique) ; clé secrète | clé de site dans la conversation ; clé secrète saisie directement |
 | Stripe | réponse du support sur le pays du compte ; EIN ; décision fiscale | conversation (rien de secret) |
-| AdSense | identifiant `ca-pub-…` ; identifiants des 5 blocs ; message de consentement publié | conversation (non secrets) |
+| AdSense | identifiant fourni (`ca-pub-4180830143130482`, intégré le 02/12) ; identifiants des 5 blocs ; message de consentement publié | conversation (non secrets) |
 | Supervision | DSN Sentry (public) ; clé Healthchecks ; sonde de disponibilité | conversation |
 
 ## 5. Points juridiques et fiscaux à faire valider (je ne tranche rien)
 
-- **Exploitant** :
-  - Tamurt Services LLC (États-Unis), avec adresse et numéro d'immatriculation, dans les mentions légales, les CGU et CGV, la politique de confidentialité (responsable de traitement) et les factures ;
+- **Exploitant** (02/12/2026 : textes finalisés, suivi dans [JURIDIQUE.md](JURIDIQUE.md)) :
+  - Tamurt Services LLC (Nouveau-Mexique), adresse de correspondance à Albuquerque, dans les mentions légales, les CGU et CGV et la politique de confidentialité ;
+  - restent à fournir : siège statutaire et numéro d'enregistrement au Nouveau-Mexique, téléphone, directeur de la publication, adresses e-mail ;
   - même entité que le compte Stripe.
 - **Représentants** :
   - dans l'UE (art. 27 RGPD) et au Royaume-Uni, pour un responsable de traitement établi hors de ces zones ;
   - en Suisse, selon la LPD.
-- **Hébergeur** : coordonnées d'Iglao dans les mentions légales.
+- **Hébergeur** : coordonnées d'Iglao (ATM, Saint-Pons) dans les mentions légales, telles que publiées par Iglao ; SIREN et TVA incohérents dans les registres (JURIDIQUE.md § 4).
 - **Placement privé** (France, art. L.5321-1) : le service relève-t-il de ce régime ?
-- **Textes `[À VALIDER]`** : offre de lancement, remboursement, âge minimal, droit applicable.
+- **Choix par défaut des textes** (offre de lancement, remboursement, âge minimal de 16 ans, droit du Nouveau-Mexique avec protections impératives) : à confirmer, JURIDIQUE.md § 7.
 - **Confidentialité** :
   - sous-traitants : Supabase, Iglao, Vercel (préproduction), Resend, Cloudflare, Stripe, Google AdSense, Sentry ;
   - durées de conservation des sauvegardes (14 jours pour la base, 4 semaines pour les fichiers).
-- **Fiscalité** : TVA UE en autoliquidation B2B, Royaume-Uni, Suisse, Canada, taxes des États américains ; Stripe Tax ([STRIPE_LIVE.md](STRIPE_LIVE.md) § 6).
+- **Fiscalité** : profil fiscal, autoliquidation UE, Royaume-Uni, Suisse, Canada, États-Unis, Algérie ([FISCALITE.md](FISCALITE.md)).
 - **Mention « 9 pays »** si seule la France ouvre (risque de mention trompeuse).
 
 ## 6. Estimation du temps restant

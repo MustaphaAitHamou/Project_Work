@@ -66,9 +66,11 @@ L'application est servie sur http://localhost:3000, les e-mails sont visibles da
 | [DEPLOYMENT](docs/DEPLOYMENT.md) | mise en production Supabase, Vercel, Stripe, e-mails, tâches planifiées, checklist de lancement |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | organisation du code, flux de paiement, vérification, modération, e-mails, choix techniques |
 | [SECURITY](docs/SECURITY.md) | modèle de menace, contrôles en place, limites connues |
-| [DATA_RETENTION](docs/DATA_RETENTION.md) | durées de conservation appliquées et à définir |
+| [DATA_RETENTION](docs/DATA_RETENTION.md) | durées de conservation appliquées par la maintenance |
+| [JURIDIQUE](docs/JURIDIQUE.md) | suivi juridique interne : résolu, préparé, bloquant |
+| [FISCALITE](docs/FISCALITE.md) | TVA et taxes des abonnements, par pays et par profil fiscal |
 | [COMPLIANCE_CHECKLIST](docs/COMPLIANCE_CHECKLIST.md) | points réglementaires à valider pays par pays |
 | [TAMURT_HQ_API](docs/TAMURT_HQ_API.md) | API interne d'indicateurs agrégés |
 | [STATUS](docs/STATUS.md) | fait, testé, bloqué |
 
-Les textes juridiques (`content/legal/`) sont des **projets à faire valider** par un conseil juridique ; ils sont affichés avec un bandeau l'indiquant.
+Les textes juridiques (`content/legal/`) sont finalisés (mise à jour du 2 décembre 2026) et ne contiennent aucune annotation de travail. Les informations de l'éditeur sont centralisées dans `content/legal/publisher.json` : une information encore inconnue n'est pas affichée, et `npm run legal:check` échoue tant qu'il en manque une, ce qui bloque le déploiement de production. Suivi : [docs/JURIDIQUE.md](docs/JURIDIQUE.md).

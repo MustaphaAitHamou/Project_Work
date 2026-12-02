@@ -2,6 +2,28 @@
 
 Ce document distingue strictement ce qui est **implémenté et vérifié par des tests**, ce qui est **implémenté mais non validé contre le service réel** (faute d'accès ou de clés depuis l'environnement de développement), et ce qui **reste à faire ou à décider**.
 
+## Finalisation juridique et de lancement (02/12/2026)
+
+| Point | État | Vérifié par |
+|---|---|---|
+| Textes juridiques FR/EN (mentions légales, CGU, CGV recruteurs, confidentialité, cookies, candidatures) | finalisés : aucun bandeau ni annotation de travail, « Dernière mise à jour : 2 décembre 2026 », Tamurt Services LLC et son adresse de correspondance d'Albuquerque ; une information obligatoire inconnue n'est pas affichée et bloque la production (`npm run legal:check`, 8 informations manquantes) | unitaires `legal-content` ; E2E `launch-final` ; suivi [JURIDIQUE.md](JURIDIQUE.md) |
+| Hébergeur et prestataires | Iglao (ATM, Saint-Pons) tel que publié par Iglao ; SIREN et TVA d'Iglao incohérents avec les registres (non repris) ; Supabase, Resend, Cloudflare, Sentry, Stripe, Google | sources officielles consultées le 02/12 (JURIDIQUE.md § 11) |
+| Facturation | prix 5,95 € HT inchangé ; récapitulatif avant paiement (HT, taxe ou motif, total, premier prélèvement) ; profil fiscal `BILLING_TAX_PROFILE` (non déterminé par défaut : pas de souscription pour les entreprises françaises) ; autoliquidation UE après contrôle VIES ; taux de TVA Stripe explicite | unitaires `tax` ; E2E `launch-offer` ; Stripe réel (session à 7,14 € pour une entreprise française avec le profil de test) — [FISCALITE.md](FISCALITE.md) |
+| Conservation des données | nouvelles purges : journal d'accès 12 mois, journal d'administration 3 ans, signalements anonymisés 12 mois après la décision, demandes de droits 3 ans, facturation 10 ans | intégration `retention-and-erasure` — [DATA_RETENTION.md](DATA_RETENTION.md) |
+| Droit à l'effacement | **défaut corrigé** : la suppression d'un compte présent dans un journal (export de ses données, téléchargement d'un CV, action d'administration) échouait ; l'auteur est désormais retiré du journal, toute autre modification reste refusée | intégration `retention-and-erasure` (le défaut a été reproduit avant correction) |
+| AdSense | identifiant `ca-pub-4180830143130482` intégré (balise de vérification, `/ads.txt`) ; aucune requête à Google en préproduction ; aucune annonce réelle | E2E `ads`, `launch-final` — [ADSENSE.md](ADSENSE.md) |
+| Logo | mention « BETA » jaune sous « Jobs », dessin unique, en-tête et pied de page, clair et sombre | E2E `launch-final` |
+| Pied de page | bleu, vert, jaune ; repère rouge de 16 px au centre exact de l'écran | E2E `recruiter-decisions` à 360, 768 et 1440 px |
+| Langues et pays | interface en allemand, italien, portugais et néerlandais (Belgique) ; menu « Tamazight — latin » et « Tamazight — tifinagh » (plus de « KAB ») ; Allemagne, Italie et Portugal enregistrés **fermés** | unitaires (complétude, ICU) ; E2E `launch-final`, `tamazight` |
+
+| Suite (02/12) | Résultat |
+|---|---|
+| Unitaires | 285/285 (33 fichiers) |
+| Intégration | 73/73 (11 fichiers) |
+| Bout en bout | 73 réussis, 0 échec, 14 ignorés (Stripe réel et Turnstile avec clés de test, exécutés à part). Un test a d'abord échoué : il attendait l'ancienne formulation de l'autorisation de prélèvement (montant hors taxes). Son attente a été corrigée, et le test rejoué (2/2). |
+| Stripe réel, mode test (`STRIPE_REAL=1`) | 6/6. La session Checkout de l'application totalise 7,14 € (5,95 € + TVA 20 %) pour une entreprise française avec le profil de test ; à la fin de l'offre de lancement, le premier prélèvement est de 7,14 €. Le test de conversion a d'abord échoué : il simulait l'abonnement sans les taux de taxe de la session (5,95 € prélevés). Il recopie désormais la session de l'application et passe. |
+| Qualité | `tsc` strict, ESLint (0 erreur), `next build`, lint SQL, types générés à jour |
+
 ## Résultats des tests
 
 | Suite | Résultat (28/11, fin de journée) | Portée |
@@ -28,7 +50,7 @@ Les tests d'intégration et E2E s'exécutent contre une pile Supabase locale ré
 | Rafraîchissement léger des listes et compteurs (toutes les minutes et au retour sur l'onglet) | fait, déployé | bout en bout (sans rechargement de la page) |
 | Barre de couleurs du pied de page (bleu, vert plus foncé, jaune, marque rouge au centre) | fait, déployé | bout en bout, captures 360 px et 1440 px |
 | Tamazight en écriture latine (`/kab`) et en tifinagh (`/kab-tfng`) | fait ; relecture native à prévoir | unitaires (transcription, alignement des fichiers, dates), bout en bout et accessibilité — [TRADUCTION_TAMAZIGHT.md](TRADUCTION_TAMAZIGHT.md) |
-| Textes juridiques mis à jour, nouvelle page « Candidatures anonymes, CV et signalements » | rédigé, **non validé juridiquement** | [JURIDIQUE.md](JURIDIQUE.md) |
+| Textes juridiques mis à jour, nouvelle page « Candidatures anonymes, CV et signalements » | finalisés le 02/12 (voir plus haut) | [JURIDIQUE.md](JURIDIQUE.md) |
 | Secret de contournement Vercel : nouveau secret, webhook Stripe de test et tests de préproduction basculés, GitHub Actions lit le secret en vigueur dans Vercel | fait ; ancien secret révoqué le 02/12 (refusé par la préproduction depuis) ; secret GitHub de secours à supprimer ou remplacer par le propriétaire | événement Stripe de test reçu et traité ; tests de préproduction : 9 réussis, 4 ignorés (sans objet avec les vraies clés Turnstile) |
 | Clé Turnstile de Vercel différente de celle de Supabase | **à corriger par le propriétaire** | empreintes SHA-256 (sans valeur affichée) — [SECURITY.md](SECURITY.md) |
 
@@ -56,7 +78,7 @@ Bloquants restants, de ton côté : secret CAPTCHA de Supabase (préproduction),
 
 **Back-office** — six rôles, tableau de bord (indicateurs et graphiques accessibles, revenus réservés à la finance), vérification des entreprises, suspension (désormais notifiée par e-mail), modération des annonces, signalements, utilisateurs et rôles, pays et checklist de conformité (publication payante bloquée sans checklist ou dérogation motivée), tarifs versionnés par pays et devise, paiements et remboursements, demandes RGPD et effacement, règles de modération, modèles d'e-mails par langue, journal d'audit et d'accès, paramètres, clients de l'API Tamurt HQ.
 
-**Transversal** — 4 langues (arabe en RTL), 9 marchés, 6 devises, recherche plein texte et par distance, sitemap et robots, en-têtes de sécurité, limitation de débit, file d'e-mails transactionnelle, tâches planifiées protégées, API Tamurt HQ (agrégats uniquement).
+**Transversal** — 10 langues d'interface (arabe en RTL, tamazight en latin et en tifinagh), 9 marchés (plus l'Allemagne, l'Italie et le Portugal, préparés et fermés), 6 devises, recherche plein texte et par distance, sitemap et robots, en-têtes de sécurité, limitation de débit, file d'e-mails transactionnelle, tâches planifiées protégées, API Tamurt HQ (agrégats uniquement).
 
 **Inscription et candidatures anonymes (16 novembre 2026)**
 - Inscription : messages explicites par cas (champs manquants, e-mail invalide, mot de passe trop faible, adresse peut-être déjà inscrite avec liens vers la connexion et la réinitialisation, trop de tentatives, réseau, erreur technique), affichés sous les champs, annoncés aux lecteurs d'écran, saisie conservée, focus sur le premier champ à corriger ; limite par adresse en plus de la limite par IP ; un utilisateur connecté n'est plus jamais envoyé vers l'inscription (accueil et pages d'inscription). Affichage contrôlé sur ordinateur, tablette et mobile.
@@ -104,16 +126,16 @@ Bloquants restants, de ton côté : secret CAPTCHA de Supabase (préproduction),
 **Bloquant avant l'ouverture publique de la bêta gratuite** (actions du propriétaire, détail dans [PRODUCTION_PLAN.md](PRODUCTION_PLAN.md))
 - Domaine `tamurtjobs.com`, VPS Iglao, projet Supabase de production (Pro, UE), Resend (domaine vérifié et SMTP de Supabase), clés Turnstile de production.
 - **Ouverture de la publication** dans les pays retenus (back-office → Pays, checklist ou dérogation motivée) : aujourd'hui fermée partout, même en préproduction, donc aucune annonce ne peut être publiée.
-- Validation juridique des textes et identité de l'exploitant ; adaptation de la mention « 9 pays » si seuls certains pays ouvrent.
+- Informations de l'éditeur encore manquantes (siège statutaire, téléphone, directeur de la publication, e-mails, représentants UE et Royaume-Uni, région de la base de production) : `npm run legal:check`, [JURIDIQUE.md](JURIDIQUE.md) § 5 ; adaptation de la mention « 9 pays » si seuls certains pays ouvrent.
 - Étape 3 de T-10 (connexion et e-mails réels avec le vrai widget) ; GO / NO GO.
 
 **Bloquant avant ouverture payante**
-- Validation juridique de tous les textes (`content/legal/`, mentions `[À COMPLÉTER]` / `[À VALIDER]`) et identification complète de Tamurt Services LLC.
-- Checklist de conformité de chaque pays avec un conseil local ([COMPLIANCE_CHECKLIST.md](COMPLIANCE_CHECKLIST.md)) ; à la livraison, la publication payante est désactivée dans les neuf pays.
-- Comptes et clés : Stripe live (et Stripe Tax), fournisseur d'e-mail, Turnstile, registres, projets Supabase et Vercel.
+- Profil fiscal (`BILLING_TAX_PROFILE`) décidé avec le comptable, compte Stripe au nom de Tamurt Services LLC et EIN ([FISCALITE.md](FISCALITE.md), [STRIPE_LIVE.md](STRIPE_LIVE.md)).
+- Checklist de conformité de chaque pays avec un conseil local ([COMPLIANCE_CHECKLIST.md](COMPLIANCE_CHECKLIST.md)) ; à la livraison, la publication payante est désactivée dans les douze pays.
+- Comptes et clés : Stripe live, fournisseur d'e-mail, Turnstile, registres, projets Supabase et Vercel.
 - Choix de la région d'hébergement et encadrement des transferts de données.
 
-**Offre de lancement (28 novembre 2026)** — publication gratuite pour toutes les entreprises jusqu'au 31/12/2026 23:59:59 (Paris), puis 5,95 € HT par mois et par annonce ; mise en pause sans suppression des annonces non converties, conversion sans prélèvement avant la fin, rappels par e-mail. Détails et tests : [LAUNCH_OFFER.md](LAUNCH_OFFER.md). Clause des CGV recruteurs **à valider** par un conseil.
+**Offre de lancement (28 novembre 2026)** — publication gratuite pour toutes les entreprises jusqu'au 31/12/2026 23:59:59 (Paris), puis 5,95 € HT par mois et par annonce ; mise en pause sans suppression des annonces non converties, conversion sans prélèvement avant la fin, rappels par e-mail. Détails et tests : [LAUNCH_OFFER.md](LAUNCH_OFFER.md). Clause rédigée dans les CGV recruteurs (article 4), alignée sur le code.
 
 **Refonte visuelle premium (28 novembre 2026)** — Inter et Plus Jakarta Sans (plus de police à empattements), bleu roi, bleu nuit, touches de jaune et de turquoise, composants, pages et espaces revus, contrastes AA, CLS 0 à 0,02 : [DESIGN.md](DESIGN.md).
 
@@ -131,8 +153,8 @@ Bloquants restants, de ton côté : secret CAPTCHA de Supabase (préproduction),
 **Recommandé**
 - ~~Double authentification obligatoire pour les comptes du back-office~~ : faite le 25/11 (exigée par la base elle-même).
 - Analyse antivirus des fichiers déposés (contrôles structurels seulement aujourd'hui).
-- Durées de conservation des journaux d'audit, signalements, demandes et comptes inactifs ([DATA_RETENTION.md](DATA_RETENTION.md)).
-- Relecture des traductions anglaise, espagnole et arabe par des locuteurs natifs, et traduction des textes juridiques en espagnol et en arabe (affichés aujourd'hui en anglais et en français avec un avertissement).
+- Comptes inactifs : décider d'une durée (les autres durées sont appliquées depuis le 02/12, [DATA_RETENTION.md](DATA_RETENTION.md)).
+- Relecture des traductions (anglais, espagnol, arabe, allemand, italien, portugais, néerlandais, tamazight) par des locuteurs natifs, et traduction des textes juridiques dans ces langues (affichés aujourd'hui en anglais ou en français, avec un avis).
 - Supervision : Sentry intégré (sans donnée personnelle), point de santé ; reste à brancher le DSN et une sonde de disponibilité.
 - Audit d'accessibilité manuel et test d'intrusion externe.
 - ~~Information de l'auteur d'un signalement sur la suite donnée~~ : faite le 25/11 (e-mail de décision dans sa langue).
