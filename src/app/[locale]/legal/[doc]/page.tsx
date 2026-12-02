@@ -12,8 +12,12 @@ import { getLanguageNamer } from "@/lib/i18n/names-server";
 const DOCS = ["terms", "employer-terms", "privacy", "cookies", "notice", "applications"] as const;
 type Doc = (typeof DOCS)[number];
 
-/** Draft texts exist in French and English; Spanish falls back to English, Arabic to French. */
-const FALLBACKS: Record<string, readonly string[]> = { fr: ["fr"], en: ["en", "fr"], es: ["es", "en", "fr"], ar: ["ar", "fr"] };
+/**
+ * Draft texts exist in French and English; Spanish falls back to English, Arabic and Tamazight
+ * to French (legal texts are not machine-translated: an approximate legal translation would be
+ * misleading).
+ */
+const FALLBACKS: Record<string, readonly string[]> = { fr: ["fr"], en: ["en", "fr"], es: ["es", "en", "fr"], ar: ["ar", "fr"], kab: ["fr"], "kab-tfng": ["fr"] };
 
 async function loadDoc(doc: Doc, locale: string): Promise<{ content: string; shownLocale: string }> {
   const base = path.join(process.cwd(), "content", "legal");

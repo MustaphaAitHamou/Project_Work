@@ -15,13 +15,15 @@ import fr from "../../../messages/fr.json";
 import en from "../../../messages/en.json";
 import es from "../../../messages/es.json";
 import ar from "../../../messages/ar.json";
+import kab from "../../../messages/kab.json";
+import kabTfng from "../../../messages/kab-tfng.json";
 import { ANONYMIZATION_ENGINE_VERSION, reviewAnonymizedText, type CvOwner } from "./anonymized-cv";
 import { redactionLabels } from "./labels";
 import type { RedactionLabels } from "./redact";
 
 type Admin = SupabaseClient<Database>;
 
-const MESSAGES = { fr, en, es, ar } as const;
+const MESSAGES = { fr, en, es, ar, kab, "kab-tfng": kabTfng } as const;
 
 /** Libellés de masquage dans la langue du candidat (« [nom masqué] »). */
 export function labelsForLocale(locale: string): RedactionLabels {

@@ -14,7 +14,7 @@ import { FormMessage } from "@/components/forms/form-message";
 import { FormField } from "@/components/forms/form-field";
 import { changeEmailAction, updateSettingsAction } from "@/app/[locale]/candidate/actions";
 
-const LANGS: Record<string, string> = { fr: "Français", en: "English", es: "Español", ar: "العربية" };
+const LANGS: Record<string, string> = { fr: "Français", en: "English", es: "Español", ar: "العربية", kab: "Tamaziɣt", "kab-tfng": "ⵜⴰⵎⴰⵣⵉⵖⵜ" };
 
 export function SettingsForm({
   values,

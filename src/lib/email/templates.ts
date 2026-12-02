@@ -3,10 +3,12 @@ import fr from "../../../messages/fr.json";
 import en from "../../../messages/en.json";
 import es from "../../../messages/es.json";
 import ar from "../../../messages/ar.json";
+import kab from "../../../messages/kab.json";
+import kabTfng from "../../../messages/kab-tfng.json";
 import { interpolate, renderEmail, type EmailContent, type RenderedEmail } from "./render";
 import { offerFirstPaidDay, offerLastDay } from "../billing/offer";
 
-const MESSAGES = { fr, en, es, ar } as const;
+const MESSAGES = { fr, en, es, ar, kab, "kab-tfng": kabTfng } as const;
 type Locale = keyof typeof MESSAGES;
 
 export const EMAIL_TEMPLATES = [

@@ -1,6 +1,10 @@
 import { defineRouting } from "next-intl/routing";
 
-export const locales = ["fr", "en", "es", "ar"] as const;
+/**
+ * kab : tamazight (variété kabyle) en écriture latine ; kab-tfng : la même langue en tifinagh,
+ * transcrite automatiquement de kab (scripts/generate-tifinagh-messages.ts).
+ */
+export const locales = ["fr", "en", "es", "ar", "kab", "kab-tfng"] as const;
 export type AppLocale = (typeof locales)[number];
 export const rtlLocales: ReadonlyArray<AppLocale> = ["ar"];
 

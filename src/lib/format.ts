@@ -1,5 +1,12 @@
 /** Locale-aware formatting helpers (Intl-based, no external data). */
-const intlLocale = (locale: string) => (locale === "ar" ? "ar-u-nu-latn" : locale === "en" ? "en-GB" : locale === "es" ? "es-ES" : "fr-FR");
+import { isTifinagh, toTifinagh } from "@/lib/i18n/tifinagh";
+
+/** Intl locale for an application locale (Tamazight in Tifinagh is formatted as Kabyle, then transcribed). */
+export const intlLocale = (locale: string) =>
+  locale === "ar" ? "ar-u-nu-latn" : locale === "en" ? "en-GB" : locale === "es" ? "es-ES" : locale === "kab" || locale === "kab-tfng" ? "kab" : "fr-FR";
+
+/** Text produced by Intl, in the script of the locale (month names in Tifinagh for kab-tfng). */
+export const inScript = (text: string, locale: string) => (isTifinagh(locale) ? toTifinagh(text) : text);
 
 export function formatMoneyMinor(amountMinor: number, currency: string, locale: string, minorUnits = 2): string {
   return new Intl.NumberFormat(intlLocale(locale), {
@@ -22,7 +29,7 @@ export function formatDate(value: string | Date | null | undefined, locale: stri
   if (!value) return "—";
   const d = typeof value === "string" ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return "—";
-  return new Intl.DateTimeFormat(intlLocale(locale), { timeZone: "UTC", ...opts }).format(d);
+  return inScript(new Intl.DateTimeFormat(intlLocale(locale), { timeZone: "UTC", ...opts }).format(d), locale);
 }
 
 export function formatDateTime(value: string | Date | null | undefined, locale: string): string {

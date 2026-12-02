@@ -72,6 +72,17 @@ recopie-le.
 | D5 | Paramètres : `ads.enabled` reste `false` ; une date invalide pour `billing.free_publication_until` | « Données invalides. » |
 | D6 | `recette.moderation` | Ne voit que ses sections (pas Paiements ni Paramètres) |
 
+## B bis. Corrections du 02/12 (10 minutes)
+
+| # | Action | Résultat attendu |
+| --- | --- | --- |
+| B7 | Candidat : ouvrir « Mes CV » | Le CV de la recette porte « Version anonyme à vérifier » : le nom du CV est masqué, 2 éléments sont signalés |
+| B8 | Corriger ou confirmer les éléments signalés, puis « Valider cette version » | « Version anonyme validée » ; l'aperçu montre les rubriques du CV |
+| B9 | Importer un CV au nom d'une autre personne fictive | Ce nom est masqué partout, même retapé en majuscules ou sans accents |
+| B10 | Recruteur : ouvrir la candidature | Titre neutre (« Développement web »), CV par rubriques ; « Confirmer l'embauche » demande une confirmation |
+| B11 | Langue « Tamaziɣt », puis « ⵜⴰⵎⴰⵣⵉⵖⵜ » | Interface traduite ; dates en tifinagh ; textes juridiques en français avec avis |
+| B12 | Pied de page | Barre bleu, vert, jaune, petite marque rouge au centre |
+
 ## E. E-mails réels : seulement quand le SMTP Resend est configuré, et avec ton accord
 
 | # | Action | Résultat attendu |

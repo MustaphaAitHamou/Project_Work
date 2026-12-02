@@ -14,6 +14,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { AdminForm } from "@/components/admin/admin-form";
 import { deleteEmailTemplateAction, upsertEmailTemplateAction } from "../actions";
+import { routing } from "@/i18n/routing";
 
 const SAMPLE = { job_title: "Comptable", company_name: "ACME", status: "shortlisted", outcome: "verified", decision: "approve", alert_name: "Comptable Lyon", jobs: [], grace_days: 3, type: "export", suspended: true, reason: "Annonce non conforme", days_left: 7 };
 
@@ -23,7 +24,7 @@ export default async function AdminEmailsPage({ params, searchParams }: { params
   await requirePermission(locale, "emails.manage");
   const sp = await searchParams;
   const template = (EMAIL_TEMPLATES as readonly string[]).includes(sp.template ?? "") ? (sp.template as (typeof EMAIL_TEMPLATES)[number]) : EMAIL_TEMPLATES[0];
-  const lang = ["fr", "en", "es", "ar"].includes(sp.lang ?? "") ? sp.lang! : locale;
+  const lang = (routing.locales as readonly string[]).includes(sp.lang ?? "") ? sp.lang! : locale;
   const t = await getTranslations("admin.emails");
   const supabase = await createClient();
   const { data: overrides } = await supabase.from("email_templates").select("*");
@@ -44,7 +45,7 @@ export default async function AdminEmailsPage({ params, searchParams }: { params
           ))}
         </NativeSelect>
         <NativeSelect name="lang" defaultValue={lang} className="w-28" aria-label={t("language")}>
-          {["fr", "en", "es", "ar"].map((l) => (
+          {routing.locales.map((l) => (
             <option key={l} value={l}>
               {l}
             </option>

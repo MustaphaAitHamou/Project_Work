@@ -20,29 +20,31 @@ const HEADINGS: Record<HeadingKind, string[]> = {
     "synthese", "accroche", "objectif", "objectif professionnel", "projet professionnel", "summary", "professional summary",
     "profile", "professional profile", "about", "about me", "objective", "career objective", "perfil", "perfil profesional",
     "sobre mi", "resumen", "resumen profesional", "objetivo", "objetivo profesional", "ملخص", "نبذة", "الملف الشخصي", "الهدف المهني",
+    "amaɣnu", "amaɣnu n uxeddim", "agzul",
   ],
   skills: [
     "competences", "competences techniques", "competences cles", "competences professionnelles", "competences informatiques",
     "competences transversales", "savoir faire", "savoir etre", "savoir-faire", "savoir-etre", "aptitudes", "atouts", "qualites",
     "outils", "outils maitrises", "logiciels", "informatique", "environnement technique", "stack technique", "technologies",
     "skills", "technical skills", "key skills", "hard skills", "soft skills", "core competencies", "competencies", "tools",
-    "habilidades", "competencias", "conocimientos", "herramientas", "المهارات", "الكفاءات", "المهارات التقنية",
+    "habilidades", "competencias", "conocimientos", "herramientas", "المهارات", "الكفاءات", "المهارات التقنية", "timusniwin", "tamusni",
   ],
   experience: [
     "experience", "experiences", "experience professionnelle", "experiences professionnelles", "parcours professionnel", "parcours",
     "emplois", "historique professionnel", "stages", "missions", "work experience", "professional experience", "experience history",
     "employment", "employment history", "career history", "internships", "experiencia", "experiencias", "experiencia profesional",
     "experiencia laboral", "trayectoria profesional", "practicas", "الخبرة", "الخبرات", "الخبرة المهنية", "الخبرات المهنية",
+    "tirmit", "tirmitin", "tirmitin n uxeddim",
   ],
   education: [
     "formation", "formations", "formation academique", "formation initiale", "formation continue", "cursus", "etudes", "scolarite",
     "parcours academique", "parcours scolaire", "education", "academic background", "studies", "training", "formacion",
-    "formacion academica", "estudios", "educacion", "التعليم", "التكوين", "المسار الدراسي", "المؤهلات العلمية",
+    "formacion academica", "estudios", "educacion", "التعليم", "التكوين", "المسار الدراسي", "المؤهلات العلمية", "taɣuri", "asileɣ",
   ],
   certifications: [
     "diplomes", "diplome", "diplomes et certifications", "certifications", "certification", "certificats", "habilitations",
     "diplomas", "certificates", "licenses and certifications", "licences and certifications", "qualifications", "titulos",
-    "certificaciones", "titulaciones", "الشهادات", "الدبلومات",
+    "certificaciones", "titulaciones", "الشهادات", "الدبلومات", "igerdasen", "agerdas",
   ],
   other: [
     "langues", "competences linguistiques", "languages", "idiomas", "centres d'interet", "centres d interet", "interets", "loisirs",
@@ -50,7 +52,7 @@ const HEADINGS: Record<HeadingKind, string[]> = {
     "voluntariado", "projets", "projets personnels", "projects", "realisations", "achievements", "publications", "prix",
     "distinctions", "awards", "references", "referencias", "divers", "autres", "informations complementaires",
     "additional information", "informacion adicional", "otros", "permis", "mobilite", "disponibilite", "اللغات", "الهوايات",
-    "المراجع", "معلومات إضافية",
+    "المراجع", "معلومات إضافية", "tutlayin", "tutlayt",
   ],
   contact: [
     "contact", "contacts", "coordonnees", "informations personnelles", "infos personnelles", "etat civil", "personal details",

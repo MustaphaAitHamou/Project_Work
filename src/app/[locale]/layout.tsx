@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Noto_Sans_Arabic, Noto_Sans_Tifinagh, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -20,6 +20,8 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "
 // Arabic locale only (its variable is set on Arabic pages only): never downloaded for the other
 // languages, even when a page shows a word in Arabic (e.g. the language menu).
 const arabic = Noto_Sans_Arabic({ subsets: ["arabic"], variable: "--font-arabic", display: "swap", preload: false });
+// Tamazight in Tifinagh only (same principle).
+const tifinagh = Noto_Sans_Tifinagh({ subsets: ["tifinagh"], weight: "400", variable: "--font-tifinagh", display: "swap", preload: false });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -65,7 +67,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const [user, t] = await Promise.all([getSessionUser(), getTranslations("common")]);
   const dir = isRtl(locale) ? "rtl" : "ltr";
   return (
-    <html lang={locale} dir={dir} data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable}${locale === "ar" ? ` ${arabic.variable}` : ""}`}>
+    <html lang={locale} dir={dir} data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable}${locale === "ar" ? ` ${arabic.variable}` : ""}${locale === "kab-tfng" ? ` ${tifinagh.variable}` : ""}`}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <Providers dir={dir}>

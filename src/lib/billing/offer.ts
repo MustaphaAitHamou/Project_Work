@@ -1,3 +1,5 @@
+import { inScript, intlLocale } from "@/lib/format";
+
 /**
  * Offre de lancement (publication gratuite jusqu'au 31 décembre 2026, heure de Paris) :
  * dates affichées et fin d'essai Stripe. L'instant de fin lui-même vient de la base
@@ -6,12 +8,11 @@
  */
 export const OFFER_TIME_ZONE = "Europe/Paris";
 
-const intlLocale = (locale: string) => (locale === "ar" ? "ar-u-nu-latn" : locale === "en" ? "en-GB" : locale === "es" ? "es-ES" : "fr-FR");
 
 function parisDay(at: Date, locale: string): string {
   const text = new Intl.DateTimeFormat(intlLocale(locale), { timeZone: OFFER_TIME_ZONE, day: "numeric", month: "long", year: "numeric" }).format(at);
   // Ordinal français du premier jour du mois : « 1er janvier 2027 ».
-  return locale === "fr" ? text.replace(/^1(?=\s)/, "1er") : text;
+  return locale === "fr" ? text.replace(/^1(?=\s)/, "1er") : inScript(text, locale);
 }
 
 /** Dernier jour gratuit, heure de Paris (la fin est exclue) : « 31 décembre 2026 ». */

@@ -1,4 +1,4 @@
-# État du projet — 28 novembre 2026
+# État du projet — 2 décembre 2026
 
 Ce document distingue strictement ce qui est **implémenté et vérifié par des tests**, ce qui est **implémenté mais non validé contre le service réel** (faute d'accès ou de clés depuis l'environnement de développement), et ce qui **reste à faire ou à décider**.
 
@@ -16,6 +16,21 @@ Ce document distingue strictement ce qui est **implémenté et vérifié par des
 | Qualité | OK | `tsc` strict, ESLint (0 erreur), `next build`, lint SQL, types générés à jour |
 
 Les tests d'intégration et E2E s'exécutent contre une pile Supabase locale réelle (PostgreSQL, Auth, Storage, Mailpit) et le vrai serveur Next.js (en CI : build de production). La **CI GitHub Actions est verte** sur `main` : audit des dépendances, typage, lint, tests unitaires, migrations appliquées sur une base vierge, lint SQL, cohérence des types générés, tests d'intégration, build de production et tests E2E. Les tests E2E n'interrogent pas les registres d'entreprises (services tiers), pour rester déterministes.
+
+## Corrections de la recette candidat / recruteur du 02/12/2026
+
+| Point | État | Vérifié par |
+|---|---|---|
+| CV anonymisé : noms écrits dans le CV (même s'ils diffèrent du compte), contrôle du serveur, blocage des identifiants directs, confirmation explicite des noms possibles | fait, déployé | tests unitaires (identités fictives), intégration, bout en bout ; préproduction : la seule version validée (celle de la recette) masquée aux recruteurs puis renvoyée au candidat (re-contrôle : 1 examinée, 1 renvoyée, 0 restante) — [ANONYMISATION_CV.md](ANONYMISATION_CV.md) |
+| CV anonymisé présenté par rubriques, aperçu exact pour le candidat ; intitulés neutres pendant la phase anonyme | fait, déployé | unitaires et bout en bout |
+| Écriture inclusive à point médian retirée (interface, données de démonstration, 4 annonces de démonstration de la préproduction) | fait | test de non-régression `wording` |
+| « Retenir » → « Confirmer l'embauche » avec confirmation ; libellés, e-mails et statuts (4 langues + tamazight) | fait, déployé | bout en bout `recruiter-decisions` |
+| Rafraîchissement léger des listes et compteurs (toutes les minutes et au retour sur l'onglet) | fait, déployé | bout en bout (sans rechargement de la page) |
+| Barre de couleurs du pied de page (bleu, vert plus foncé, jaune, marque rouge au centre) | fait, déployé | bout en bout, captures 360 px et 1440 px |
+| Tamazight en écriture latine (`/kab`) et en tifinagh (`/kab-tfng`) | fait ; relecture native à prévoir | unitaires (transcription, alignement des fichiers, dates), bout en bout et accessibilité — [TRADUCTION_TAMAZIGHT.md](TRADUCTION_TAMAZIGHT.md) |
+| Textes juridiques mis à jour, nouvelle page « Candidatures anonymes, CV et signalements » | rédigé, **non validé juridiquement** | [JURIDIQUE.md](JURIDIQUE.md) |
+| Secret de contournement Vercel : nouveau secret, webhook Stripe de test et tests de préproduction basculés, GitHub Actions lit le secret en vigueur dans Vercel | fait ; ancien secret révoqué en fin de session | événement Stripe de test reçu et traité ; tests de préproduction : 9 réussis, 4 ignorés (sans objet avec les vraies clés Turnstile) |
+| Clé Turnstile de Vercel différente de celle de Supabase | **à corriger par le propriétaire** | empreintes SHA-256 (sans valeur affichée) — [SECURITY.md](SECURITY.md) |
 
 ## Audit technique du 01/12/2026
 

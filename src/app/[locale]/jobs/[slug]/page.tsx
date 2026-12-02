@@ -21,6 +21,7 @@ import { ApplyButton, type ApplyState } from "@/components/jobs/apply-button";
 import { SaveJobButton } from "@/components/jobs/save-job-button";
 import { ReportDialog } from "@/components/jobs/report-dialog";
 import { CompanyAvatar } from "@/components/companies/company-avatar";
+import { routing } from "@/i18n/routing";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t("metaTitle", { title: job.title!, company: job.company_name!, city: job.city ?? "" }),
     description: (job.description ?? "").replace(/\s+/g, " ").slice(0, 160),
-    alternates: { canonical: `/${locale}${path}`, languages: { fr: `/fr${path}`, en: `/en${path}`, es: `/es${path}`, ar: `/ar${path}` } },
+    alternates: { canonical: `/${locale}${path}`, languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}${path}`])) },
     robots: job.is_open ? undefined : { index: false, follow: true },
     openGraph: { type: "article", title: `${job.title} · ${job.company_name}` },
   };

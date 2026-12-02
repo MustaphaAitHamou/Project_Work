@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CONTRACT_TYPES, LANGUAGE_LEVELS, MARKETS, REMOTE_PREFERENCES, WORK_TIMES } from "@/lib/domain";
+import { routing } from "@/i18n/routing";
 
 const optionalText = (max: number) =>
   z
@@ -76,7 +77,7 @@ export const educationSchema = z
   .refine((e) => !e.startDate || !e.endDate || e.endDate >= e.startDate, { path: ["endDate"] });
 
 export const notificationSettingsSchema = z.object({
-  locale: z.enum(["fr", "en", "es", "ar"]),
+  locale: z.enum(routing.locales),
   notifyApplicationUpdates: z.boolean(),
   notifyJobAlerts: z.boolean(),
   notifyBilling: z.boolean(),
