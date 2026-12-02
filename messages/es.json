@@ -320,7 +320,7 @@
    "viewed": "Consultada",
    "shortlisted": "Preseleccionada",
    "rejected": "Descartada",
-   "hired": "Seleccionada",
+   "hired": "Contratación confirmada",
    "job_closed": "Oferta cerrada",
    "withdrawn": "Retirada"
   },
@@ -659,7 +659,7 @@
    "contractTypes": "Tipos de contrato deseados",
    "workTime": "Jornada",
    "remotePreference": "Teletrabajo",
-   "willingToRelocate": "Dispuesto(a) a mudarme",
+   "willingToRelocate": "Puedo mudarme por un empleo",
    "mobilityCountries": "Países donde puede trabajar",
    "save": "Guardar el perfil",
    "saved": "Perfil guardado",
@@ -1030,7 +1030,7 @@
    "body_viewed": "El reclutador de {company} ha consultado su candidatura al puesto «{job}».",
    "body_shortlisted": "Buenas noticias: tu candidatura al puesto «{job}» ha sido preseleccionada por {company}. Para contactarte, la empresa te pedirá primero que levantes el anonimato.",
    "body_rejected": "{company} no ha seleccionado su candidatura al puesto «{job}». No se desanime: cada día se publican nuevas ofertas.",
-   "body_hired": "Enhorabuena: {company} ha indicado que su candidatura al puesto «{job}» ha sido seleccionada.",
+   "body_hired": "Enhorabuena: {company} ha confirmado tu contratación para el puesto «{job}».",
    "body_job_closed": "La oferta «{job}» de {company} se ha cerrado. Su candidatura ya no está en curso.",
    "cta": "Ver mis candidaturas"
   },
@@ -1815,7 +1815,7 @@
    "cvUnavailable": "CV no disponible (retirado o anonimizado).",
    "decision": "Decisión",
    "shortlist": "Preseleccionar",
-   "hire": "Seleccionar",
+   "hire": "Confirmar la contratación",
    "reject": "Descartar",
    "rating": "Valoración interna",
    "archive": "Archivar",
@@ -1823,7 +1823,11 @@
    "privateNotes": "La valoración y el archivo son internos: no se comunican al candidato. Los cambios de estado sí se le notifican.",
    "history": "Historial",
    "statusUpdated": "Estado actualizado",
-   "saved": "Guardado"
+   "saved": "Guardado",
+   "hireConfirmTitle": "¿Confirmar la contratación de esta persona candidata?",
+   "hireConfirmText": "La persona candidata recibirá una notificación y un correo indicando que has confirmado su contratación para este puesto. Utiliza esta decisión solo cuando la contratación esté realmente decidida.",
+   "hireConfirmAnonymous": "Aún no conoces su identidad: para organizar la contratación, pide primero que levante el anonimato.",
+   "hireConfirmButton": "Confirmar la contratación"
   }
  },
  "billing": {
@@ -2391,7 +2395,7 @@
    "downloadCv": "Descargar el CV original",
    "zone": "Zona deseada",
    "city": "Ciudad",
-   "relocate": "Dispuesto/a a mudarse",
+   "relocate": "Posibilidad de traslado",
    "cvRechecking": "La versión anónima de este CV se está revisando de nuevo: se mostrará en cuanto la persona candidata la valide otra vez. Mientras tanto, evalúa el perfil de arriba."
   },
   "candidate": {

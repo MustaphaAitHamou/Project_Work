@@ -14,9 +14,10 @@
 #   GIT_SHA             commit exact à déployer
 # Facultatives :
 #   PREPROD_URL                       https://<projet>.vercel.app (alias de préproduction à vérifier)
-#   VERCEL_AUTOMATION_BYPASS_SECRET   contournement « Protection Bypass for Automation » : permet
-#                                     de vérifier /api/health et noindex derrière Vercel
-#                                     Authentication, qui reste activée
+#   VERCEL_AUTOMATION_BYPASS_SECRET   secours seulement : le contournement « Protection Bypass for
+#                                     Automation » en vigueur est lu dans le projet Vercel avec
+#                                     VERCEL_TOKEN (permet de vérifier /api/health et noindex
+#                                     derrière Vercel Authentication, qui reste activée)
 #   SKIP_DEPLOYMENT_URL_CHECKS=1      seulement depuis un poste dont le réseau ne joint que l'alias
 #                                     (proxy) : l'adresse unique du déploiement n'est alors pas
 #                                     contrôlée, et le résumé le dit. Jamais dans GitHub Actions.
@@ -130,8 +131,18 @@ summary "- Protection Vercel Authentication : active (${targets[*]})"
 # 7. Santé et non-indexation, à travers la protection (contournement réservé à l'automatisation),
 #    sur l'alias quand il est connu (il sert ce déploiement, vérifié au point 5).
 check_url=${PREPROD_URL:-$url}
+# Le secret de contournement en vigueur est lu dans le projet Vercel (le plus récent de portée
+# « automation-bypass ») : une rotation ne demande donc aucune mise à jour dans GitHub. Le secret
+# GitHub VERCEL_AUTOMATION_BYPASS_SECRET ne sert plus que de secours si l'API ne le donne pas.
+# Masqué dans les journaux de GitHub Actions dès qu'il est lu.
+current_bypass=$(vercel_api GET "/v9/projects/${VERCEL_PROJECT_ID}" 2> /dev/null \
+  | jq -r '(.protectionBypass // {}) | to_entries | map(select(.value.scope == "automation-bypass")) | sort_by(.value.createdAt) | last | .key // empty' || true)
+if [ -n "$current_bypass" ]; then
+  echo "::add-mask::$current_bypass"
+  VERCEL_AUTOMATION_BYPASS_SECRET=$current_bypass
+fi
 if [ -z "${VERCEL_AUTOMATION_BYPASS_SECRET:-}" ]; then
-  echo "::warning::Santé non vérifiée : VERCEL_AUTOMATION_BYPASS_SECRET absent (le site reste protégé)."
+  echo "::warning::Santé non vérifiée : aucun secret de contournement disponible (le site reste protégé)."
   summary "- Santé HTTP : non vérifiée (secret de contournement absent)"
   exit 0
 fi

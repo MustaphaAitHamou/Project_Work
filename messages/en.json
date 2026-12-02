@@ -1030,7 +1030,7 @@
    "body_viewed": "The recruiter at {company} has viewed your application for the position “{job}”.",
    "body_shortlisted": "Good news: your application for \"{job}\" has been shortlisted by {company}. To contact you, the recruiter will first ask you to lift your anonymity.",
    "body_rejected": "{company} has not selected your application for the position “{job}”. Don't be discouraged: new jobs are published every day.",
-   "body_hired": "Congratulations: {company} has indicated that your application for the position “{job}” was successful.",
+   "body_hired": "Congratulations: {company} has confirmed that you are hired for the position “{job}”.",
    "body_job_closed": "The job “{job}” at {company} has been closed. Your application is no longer in progress.",
    "cta": "See my applications"
   },
@@ -1815,7 +1815,7 @@
    "cvUnavailable": "CV unavailable (withdrawn or anonymised).",
    "decision": "Decision",
    "shortlist": "Shortlist",
-   "hire": "Hire",
+   "hire": "Confirm hire",
    "reject": "Reject",
    "rating": "Internal rating",
    "archive": "Archive",
@@ -1823,7 +1823,11 @@
    "privateNotes": "The rating and archiving are internal: they are not shared with the candidate. Status changes are notified to them.",
    "history": "History",
    "statusUpdated": "Status updated",
-   "saved": "Saved"
+   "saved": "Saved",
+   "hireConfirmTitle": "Confirm that you are hiring this candidate?",
+   "hireConfirmText": "The candidate will be told, by notification and e-mail, that you have confirmed their hiring for this position. Only use this decision once the hiring has actually been decided.",
+   "hireConfirmAnonymous": "Their identity has not been shared with you yet: to arrange the hiring, first ask them to lift their anonymity.",
+   "hireConfirmButton": "Confirm hire"
   }
  },
  "billing": {

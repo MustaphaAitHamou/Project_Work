@@ -264,6 +264,24 @@
   }
 }
 @layer components {
+  /*
+   * Filet au-dessus du pied de page : bleu, vert (un peu plus foncé que le turquoise des
+   * accents), jaune. Une toute petite zone rouge au milieu du vert, au centre exact de l'écran,
+   * en clin d'œil discret au drapeau amazigh. Même rendu en thème clair et sombre.
+   */
+  .brand-bar {
+    position: relative;
+    z-index: 1; /* au-dessus du halo décoratif du pied de page, qui ternirait les couleurs */
+    height: 0.25rem;
+    background: linear-gradient(
+      90deg,
+      #3557e8 0 33.3333%,
+      #26baa7 33.3333% calc(50% - 3px),
+      #e3262f calc(50% - 3px) calc(50% + 3px),
+      #26baa7 calc(50% + 3px) 66.6667%,
+      var(--highlight) 66.6667% 100%
+    );
+  }
   .tj-float {
     animation: tj-float 5s ease-in-out infinite alternate;
   }

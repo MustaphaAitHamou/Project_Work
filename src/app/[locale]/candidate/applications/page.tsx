@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { ApplicationStatus } from "@/lib/domain";
 import { PageHeader } from "@/components/layout/dashboard-shell";
 import { ApplicationsList, type CandidateApplication, type RevealRow } from "@/components/candidate/applications-list";
+import { AutoRefresh } from "@/components/layout/auto-refresh";
 
 /** Most recent disclosure request; a pending one past its deadline counts as expired. */
 function latestReveal(rows: RevealRow[]): RevealRow | null {
@@ -56,6 +57,7 @@ export default async function ApplicationsPage({ params }: { params: Promise<{ l
   });
   return (
     <div>
+      <AutoRefresh />
       <PageHeader title={t("title")} description={t("description")} />
       <ApplicationsList items={items} />
     </div>

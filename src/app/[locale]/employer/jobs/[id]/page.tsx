@@ -15,6 +15,7 @@ import { JobActions } from "@/components/employer/job-actions";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { AutoRefresh } from "@/components/layout/auto-refresh";
 
 export default async function EmployerJobPage({ params, searchParams }: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ submitted?: string; saved?: string; paid?: string; published?: string }> }) {
   const { locale, id } = await params;
@@ -53,6 +54,7 @@ export default async function EmployerJobPage({ params, searchParams }: { params
   const freeDays = freeUntil ? { lastDay: offerLastDay(freeUntil, locale), startDay: offerFirstPaidDay(freeUntil, locale) } : null;
   return (
     <div className="space-y-6">
+      <AutoRefresh />
       <PageHeader title={job.title} description={t("editDescription")} />
       {sp.submitted === "review" && (
         <Alert variant="warning">

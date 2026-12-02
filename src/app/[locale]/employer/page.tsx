@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { NotificationsPanel } from "@/components/notifications/notifications-panel";
+import { AutoRefresh } from "@/components/layout/auto-refresh";
 
 export default async function EmployerHome({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -32,6 +33,7 @@ export default async function EmployerHome({ params }: { params: Promise<{ local
   const byStatus = (s: JobStatus) => (jobs ?? []).filter((j) => j.status === s).length;
   return (
     <div className="space-y-6">
+      <AutoRefresh />
       <PageHeader
         title={t("title", { company: mine.company.display_name ?? mine.company.legal_name })}
         description={t("subtitle")}

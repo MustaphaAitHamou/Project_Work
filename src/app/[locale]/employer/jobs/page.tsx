@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/layout/dashboard-shell";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
+import { AutoRefresh } from "@/components/layout/auto-refresh";
 
 export default async function EmployerJobsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -37,6 +38,7 @@ export default async function EmployerJobsPage({ params }: { params: Promise<{ l
         : null;
   return (
     <div>
+      <AutoRefresh />
       <PageHeader
         title={t("title")}
         description={t("description")}

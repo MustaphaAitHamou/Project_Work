@@ -36,6 +36,8 @@ CV et profils des candidats, justificatifs de vérification des entreprises, don
 - **Limite assumée.** Le masquage est fondé sur des règles : il ne peut pas garantir l'anonymat (un intitulé rare ou une petite entreprise peuvent suffire à identifier quelqu'un). C'est pourquoi le candidat valide lui-même la version transmise, et les écrans le disent explicitement.
 - **Pas de décision automatisée.** Le tri proposé au recruteur ne repose que sur les compétences requises déclarées, la note interne et les dates ; aucune donnée sensible n'est utilisée.
 
+- **CV anonymisé** (renforcé le 01/12/2026, voir [ANONYMISATION_CV.md](ANONYMISATION_CV.md)) : les noms écrits dans le CV lui-même sont détectés, même s'ils diffèrent du compte. Le serveur contrôle le texte avant toute validation : un identifiant direct bloque, un nom possible doit être corrigé ou confirmé explicitement. Les recruteurs ne voient qu'un texte validé avec la version actuelle des contrôles ; les versions plus anciennes sont re-contrôlées par la tâche de maintenance. L'anonymat n'est jamais présenté comme garanti à 100 %.
+
 ### Inscription
 - Messages d'erreur explicites (champs manquants, e-mail invalide, mot de passe trop faible, adresse peut-être déjà inscrite, trop de tentatives, erreur réseau ou technique) sous les champs concernés et annoncés aux lecteurs d'écran ; jamais de détail technique en production (le code d'erreur de Supabase Auth n'est affiché qu'hors production pour faciliter le diagnostic).
 - Limitation : 10 inscriptions par heure et par IP, 5 par heure et par adresse.
@@ -64,6 +66,45 @@ CV et profils des candidats, justificatifs de vérification des entreprises, don
 
 ### API interne Tamurt HQ
 - Jeton porteur affiché une seule fois, stocké sous forme d'empreinte SHA-256 ; liste d'adresses IP facultative vérifiée en base ; limitation de débit ; révocation immédiate ; réponses agrégées sans donnée personnelle.
+
+### Secret de contournement Vercel (préproduction) : dépendances et rotation
+
+Le secret « Protection Bypass for Automation » permet à des automatismes de traverser Vercel
+Authentication, qui reste activée.
+
+**Rotation du 02/12/2026** : l'ancien secret avait été exposé dans un journal de travail. Un
+nouveau secret a été généré par l'API Vercel ; aucune valeur n'est écrite dans le dépôt, les
+journaux ou les rapports.
+
+| Dépendance | Rôle | État au 02/12 |
+| --- | --- | --- |
+| Webhook Stripe **test** `we_1Ufs9nQmA2ZdgvXIpX82HF6I` (paramètre `x-vercel-protection-bypass` de l'adresse) | livraison des événements Stripe de test à la préproduction | adresse mise à jour par l'API Stripe (mode test seulement) ; livraison vérifiée par un événement réel (`checkout.session.expired`, reçu et traité) |
+| GitHub Actions (`scripts/vercel-deploy-preprod.sh`) | contrôle de santé et de non-indexation après déploiement | lit désormais le secret en vigueur dans le projet Vercel avec `VERCEL_TOKEN`, masqué dans les journaux : plus rien à copier dans GitHub à chaque rotation. Le secret GitHub `VERCEL_AUTOMATION_BYPASS_SECRET` ne sert plus que de secours |
+| Fichier local `preprod-access.local.txt` (non versionné) | tests de préproduction, `scripts/preprod-run-cron.mjs` | mis à jour ; tests de préproduction : 9 réussis, 4 ignorés (vraies clés Turnstile, contrôle manuel) |
+| Variable système des déploiements (`isEnvVar`) | non utilisée par le code de l'application | — |
+
+L'ancien secret est **révoqué** une fois le dernier déploiement de la session vérifié (voir
+STATUS.md).
+
+Prochaine rotation :
+1. Générer le nouveau secret dans Vercel (Settings → Deployment Protection → Protection Bypass
+   for Automation), ou par l'API.
+2. Mettre à jour l'adresse du webhook Stripe et le fichier local.
+3. Révoquer l'ancien secret. Rien à changer dans GitHub.
+
+### Turnstile : clés à aligner
+
+Constat du 02/12/2026, par empreintes SHA-256 et sans afficher de valeur : la clé secrète
+Turnstile de **Vercel** (`TURNSTILE_SECRET_KEY`, empreinte `38797b96…`) **diffère** de celle
+enregistrée dans **Supabase** (empreinte `4558484f…`).
+
+- La connexion fonctionne : la clé de Supabase correspond au widget `0x4AAAAAAG…`.
+- La clé de Vercel est valide auprès de Cloudflare, mais pour un autre widget, ou c'est une
+  ancienne clé encore acceptée.
+- Elle ne sert qu'au contrôle propre de l'application : le **signalement anonyme** d'une offre.
+- À corriger par le propriétaire : copier la clé secrète du widget `0x4AAAAAAG…` (Cloudflare →
+  Turnstile) dans Vercel → `TURNSTILE_SECRET_KEY`, de préférence de type *Sensitive*, puis
+  redéployer.
 
 ## Limites connues et recommandations
 

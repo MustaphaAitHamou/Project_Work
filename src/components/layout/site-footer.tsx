@@ -39,8 +39,8 @@ export async function SiteFooter() {
   ];
   return (
     <footer className="relative mt-20 overflow-hidden bg-brand-deep text-brand-on [--ring:var(--highlight)]">
-      {/* Night blue in both themes, with a thin yellow and turquoise line on top. */}
-      <div aria-hidden className="h-1 bg-[linear-gradient(90deg,var(--highlight)_0%,var(--highlight)_33%,var(--teal-bright)_33%,var(--teal-bright)_66%,#3557e8_66%)]" />
+      {/* Night blue in both themes, with a thin blue, green and yellow line on top (see .brand-bar). */}
+      <div aria-hidden className="brand-bar" />
       <div aria-hidden className="pointer-events-none absolute -end-32 -top-40 size-[28rem] rounded-full bg-[#2446d6] opacity-25 blur-3xl" />
       <div className="container-page relative grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="space-y-4">

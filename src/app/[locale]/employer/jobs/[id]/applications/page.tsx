@@ -15,6 +15,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { neutralJobTitle } from "@/lib/privacy/neutral-title";
+import { AutoRefresh } from "@/components/layout/auto-refresh";
 
 const STATUSES = ["submitted", "viewed", "shortlisted", "rejected", "hired", "job_closed"] as const;
 const SORTS = ["recent", "oldest", "rating", "skills"] as const;
@@ -57,6 +58,7 @@ export default async function JobApplicationsPage({
   if (sort === "skills") rows.sort((a, b) => b.matched - a.matched);
   return (
     <div className="space-y-4">
+      <AutoRefresh />
       <PageHeader title={t("title", { job: job.title })} description={t("description")} />
       <form method="get" className="flex flex-wrap items-end gap-3 rounded-xl border bg-card p-4">
         <label className="space-y-1 text-sm">

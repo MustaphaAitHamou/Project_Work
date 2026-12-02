@@ -18,6 +18,7 @@ import { getRegionNames } from "@/lib/jobs/queries";
 import { findDirectIdentifiers } from "@/lib/privacy/redact";
 import { neutralJobTitle } from "@/lib/privacy/neutral-title";
 import { AnonymizedCvView } from "@/components/privacy/anonymized-cv-view";
+import { AutoRefresh } from "@/components/layout/auto-refresh";
 
 /** Professional profile transmitted with the application (no identity, see recruiter_get_application). */
 interface Profile {
@@ -99,6 +100,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ lo
   const cvText = cvWithheld ? null : app.resume.anonymized_text;
   return (
     <div className="space-y-6">
+      <AutoRefresh />
       <PageHeader
         title={name || alias}
         description={
@@ -316,7 +318,7 @@ export default async function ApplicationPage({ params }: { params: Promise<{ lo
               <CardTitle>{t("decision")}</CardTitle>
             </CardHeader>
             <CardContent>
-              <ApplicationControls applicationId={app.id} status={app.status} rating={app.recruiter_rating} archived={app.is_archived} />
+              <ApplicationControls applicationId={app.id} status={app.status} rating={app.recruiter_rating} archived={app.is_archived} identityShared={Boolean(identity)} />
             </CardContent>
           </Card>
           <Card>

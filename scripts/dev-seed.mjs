@@ -65,7 +65,7 @@ const companies = [
       description: "Entreprise fictive créée par le script de développement local (scripts/dev-seed.mjs).",
     },
     jobs: [
-      { title: "Développeur·se React / TypeScript", country: "FR", city: "Lyon", contract_type: "permanent", work_mode: "hybrid", remote_scope: "employer_country", experience_level: "mid", salary_min: 42000, salary_max: 52000, salary_currency: "EUR", salary_period: "year", required_skills: ["React", "TypeScript", "Accessibilité"], working_languages: ["fr"] },
+      { title: "Développeur ou développeuse React / TypeScript", country: "FR", city: "Lyon", contract_type: "permanent", work_mode: "hybrid", remote_scope: "employer_country", experience_level: "mid", salary_min: 42000, salary_max: 52000, salary_currency: "EUR", salary_period: "year", required_skills: ["React", "TypeScript", "Accessibilité"], working_languages: ["fr"] },
       { title: "Product designer UX/UI", country: "FR", city: "Paris", contract_type: "permanent", work_mode: "remote", remote_scope: "listed_countries", remote_countries: ["FR", "BE", "CH", "LU", "ES"], experience_level: "senior", salary_min: 50000, salary_max: 60000, salary_currency: "EUR", salary_period: "year", required_skills: ["Figma", "Design system"], working_languages: ["fr", "en"] },
       { title: "Stagiaire data analyst", country: "FR", city: "Marseille", contract_type: "internship", work_mode: "onsite", experience_level: "entry", salary_min: 1000, salary_max: 1200, salary_currency: "EUR", salary_period: "month", required_skills: ["SQL", "Python"], working_languages: ["fr"] },
     ],
@@ -90,7 +90,7 @@ const companies = [
       description: "Entreprise fictive créée par le script de développement local.",
     },
     jobs: [
-      { title: "Infirmier·ère de bloc opératoire", country: "CA", city: "Montréal", contract_type: "permanent", work_mode: "onsite", experience_level: "mid", salary_min: 38, salary_max: 45, salary_currency: "CAD", salary_period: "hour", required_skills: ["Bloc opératoire", "Asepsie"], working_languages: ["fr", "en"], work_authorization: "sponsorship_available" },
+      { title: "Infirmier ou infirmière de bloc opératoire", country: "CA", city: "Montréal", contract_type: "permanent", work_mode: "onsite", experience_level: "mid", salary_min: 38, salary_max: 45, salary_currency: "CAD", salary_period: "hour", required_skills: ["Bloc opératoire", "Asepsie"], working_languages: ["fr", "en"], work_authorization: "sponsorship_available" },
       { title: "Développeur back-end Node.js (télétravail international)", country: "CA", city: "Toronto", contract_type: "freelance", work_mode: "remote", remote_scope: "worldwide", experience_level: "senior", salary_min: 500, salary_max: 650, salary_currency: "CAD", salary_period: "day", required_skills: ["Node.js", "PostgreSQL"], working_languages: ["en"] },
       { title: "Chef de chantier gros œuvre", country: "BE", city: "Liège", contract_type: "fixed_term", work_mode: "onsite", experience_level: "senior", salary_min: 3500, salary_max: 4200, salary_currency: "EUR", salary_period: "month", required_skills: ["Gros œuvre", "Sécurité chantier"], working_languages: ["fr"] },
     ],

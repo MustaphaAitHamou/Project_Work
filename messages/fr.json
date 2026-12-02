@@ -320,7 +320,7 @@
    "viewed": "Consultée",
    "shortlisted": "Présélectionnée",
    "rejected": "Refusée",
-   "hired": "Retenue",
+   "hired": "Embauche confirmée",
    "job_closed": "Offre clôturée",
    "withdrawn": "Retirée"
   },
@@ -607,7 +607,7 @@
    "readyTitle": "Vous êtes prêt à postuler en 1 clic",
    "readyText": "Votre profil est complet et votre CV principal est en place.",
    "completeTitle": "Complétez votre profil",
-   "completeText": "{done} étape(s) sur {total} terminée(s). Ensuite, chaque candidature se fait en un clic.",
+   "completeText": "Étapes terminées : {done} sur {total}. Ensuite, chaque candidature se fait en un clic.",
    "progress": "Progression du profil",
    "stepDone": "terminé",
    "stepTodo": "à faire",
@@ -659,7 +659,7 @@
    "contractTypes": "Types de contrat souhaités",
    "workTime": "Temps de travail",
    "remotePreference": "Télétravail",
-   "willingToRelocate": "Prêt(e) à déménager",
+   "willingToRelocate": "Je peux déménager pour un emploi",
    "mobilityCountries": "Pays où vous pouvez travailler",
    "save": "Enregistrer le profil",
    "saved": "Profil enregistré",
@@ -834,7 +834,7 @@
   "requestType": "Type de demande",
   "requestDetails": "Votre demande",
   "requestSubmit": "Envoyer la demande",
-  "requestSent": "Demande envoyée. Vous serez informé(e) par e-mail.",
+  "requestSent": "Demande envoyée. Nous vous répondrons par e-mail.",
   "invalid": "Précisez votre demande.",
   "error": "Une erreur est survenue.",
   "deleteTitle": "Supprimer mon compte",
@@ -1030,7 +1030,7 @@
    "body_viewed": "Le recruteur de {company} a consulté votre candidature au poste « {job} ».",
    "body_shortlisted": "Bonne nouvelle : votre candidature au poste « {job} » a été présélectionnée par {company}. Pour vous contacter, le recruteur vous demandera d'abord de lever l'anonymat.",
    "body_rejected": "{company} n'a pas retenu votre candidature au poste « {job} ». Ne vous découragez pas : de nouvelles offres sont publiées chaque jour.",
-   "body_hired": "Félicitations : {company} a indiqué avoir retenu votre candidature au poste « {job} ».",
+   "body_hired": "Félicitations : {company} a confirmé votre embauche au poste « {job} ».",
    "body_job_closed": "L'offre « {job} » de {company} a été clôturée. Votre candidature n'est plus en cours.",
    "cta": "Voir mes candidatures"
   },
@@ -1448,7 +1448,7 @@
    "needs_documents": "Aucun registre public n'est interrogeable automatiquement pour ce pays : ajoutez un extrait d'immatriculation récent (moins de 3 mois) pour une vérification manuelle.",
    "needs_authority": "Votre entreprise a été trouvée au registre, mais votre nom ne figure pas parmi ses représentants légaux. Ajoutez un justificatif de pouvoir (délégation, mandat signé) pour finaliser la vérification.",
    "registry_unavailable": "Le registre officiel n'a pas pu être consulté pour le moment. Votre dossier est transmis à notre équipe ; vous pouvez ajouter un extrait d'immatriculation pour accélérer le traitement.",
-   "manual_review": "Les contrôles automatiques sont terminés. Un membre de l'équipe finalise la vérification de votre entreprise ; vous serez informé(e) de la décision par e-mail."
+   "manual_review": "Les contrôles automatiques sont terminés. Un membre de l'équipe finalise la vérification de votre entreprise ; la décision vous sera communiquée par e-mail."
   }
  },
  "employer": {
@@ -1815,7 +1815,7 @@
    "cvUnavailable": "CV indisponible (retiré ou anonymisé).",
    "decision": "Décision",
    "shortlist": "Présélectionner",
-   "hire": "Retenir",
+   "hire": "Confirmer l'embauche",
    "reject": "Refuser",
    "rating": "Note interne",
    "archive": "Archiver",
@@ -1823,7 +1823,11 @@
    "privateNotes": "La note et l'archivage sont internes : ils ne sont pas communiqués au candidat. Les changements de statut lui sont notifiés.",
    "history": "Historique",
    "statusUpdated": "Statut mis à jour",
-   "saved": "Enregistré"
+   "saved": "Enregistré",
+   "hireConfirmTitle": "Confirmer l'embauche de ce candidat ?",
+   "hireConfirmText": "Le candidat sera informé, par notification et par e-mail, que vous avez confirmé son embauche pour ce poste. N'utilisez cette décision que lorsque l'embauche est réellement décidée.",
+   "hireConfirmAnonymous": "Son identité ne vous a pas encore été communiquée : pour organiser l'embauche, demandez d'abord la levée de l'anonymat.",
+   "hireConfirmButton": "Confirmer l'embauche"
   }
  },
  "billing": {
@@ -2391,7 +2395,7 @@
    "downloadCv": "Télécharger le CV original",
    "zone": "Zone souhaitée",
    "city": "Ville",
-   "relocate": "Ouvert à un déménagement",
+   "relocate": "Déménagement possible",
    "cvRechecking": "La version anonyme de ce CV fait l'objet d'une nouvelle vérification : elle s'affichera dès que le candidat l'aura revalidée. En attendant, évaluez le profil ci-dessus."
   },
   "candidate": {

@@ -5,11 +5,27 @@ import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { setApplicationStatusAction, updateApplicationMetaAction } from "@/app/[locale]/employer/actions";
 import { cn } from "@/lib/utils";
 
-export function ApplicationControls({ applicationId, status, rating, archived }: { applicationId: string; status: string; rating: number | null; archived: boolean }) {
+export function ApplicationControls({
+  applicationId,
+  status,
+  rating,
+  archived,
+  identityShared = false,
+}: {
+  applicationId: string;
+  status: string;
+  rating: number | null;
+  archived: boolean;
+  /** The candidate has shared their identity (contact details needed to arrange the hiring). */
+  identityShared?: boolean;
+}) {
   const t = useTranslations("employer.applications");
+  const tc = useTranslations("common");
+  const [confirmHire, setConfirmHire] = useState(false);
   const locale = useLocale();
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -30,7 +46,8 @@ export function ApplicationControls({ applicationId, status, rating, archived }:
             <Check aria-hidden />
             {t("shortlist")}
           </Button>
-          <Button variant={status === "hired" ? "default" : "outline"} disabled={pending || status === "hired"} onClick={() => run(() => setApplicationStatusAction(locale, applicationId, "hired"))}>
+          {/* Hiring is told to the candidate: an explicit confirmation is asked first. */}
+          <Button variant={status === "hired" ? "default" : "outline"} disabled={pending || status === "hired"} onClick={() => setConfirmHire(true)}>
             <Trophy aria-hidden />
             {t("hire")}
           </Button>
@@ -67,6 +84,30 @@ export function ApplicationControls({ applicationId, status, rating, archived }:
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">{t("privateNotes")}</p>
+      <Dialog open={confirmHire} onOpenChange={setConfirmHire}>
+        <DialogContent closeLabel={tc("close")}>
+          <DialogHeader>
+            <DialogTitle>{t("hireConfirmTitle")}</DialogTitle>
+            <DialogDescription>{t("hireConfirmText")}</DialogDescription>
+          </DialogHeader>
+          {!identityShared && <p className="rounded-md bg-muted p-3 text-sm">{t("hireConfirmAnonymous")}</p>}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setConfirmHire(false)}>
+              {tc("cancel")}
+            </Button>
+            <Button
+              disabled={pending}
+              onClick={() => {
+                setConfirmHire(false);
+                run(() => setApplicationStatusAction(locale, applicationId, "hired"));
+              }}
+            >
+              <Trophy aria-hidden />
+              {t("hireConfirmButton")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
