@@ -22,6 +22,7 @@ Ce document distingue strictement ce qui est **implémenté et vérifié par des
 | Unitaires | 294/294 (34 fichiers) |
 | Intégration | 73/73 (11 fichiers) |
 | Bout en bout | 73 réussis, 0 échec, 14 ignorés (Stripe réel et Turnstile, exécutés à part) ; `production-beta` 1/1 en mode production |
+| Préproduction réelle (déploiement `9b3bc4d`, READY) | 12 réussis, 4 ignorés (vrai widget Turnstile, vérification manuelle) : repère de 48 px, libellés tamazight, lien de contact, textes juridiques, `ads.txt` sans requête à Google |
 | Qualité | `tsc` strict, ESLint (0 erreur), `next build`, lint SQL, types générés à jour |
 
 ## Finalisation juridique et de lancement (02/12/2026)

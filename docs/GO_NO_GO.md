@@ -32,9 +32,10 @@ Iglao, aucun paiement n'est activé.
 2. **Supabase production** :
    - créer le projet (région Paris `eu-west-3` ; choisir Free ou Pro, voir les sauvegardes) ;
    - puis me donner un jeton d'accès par le formulaire sécurisé. J'applique les 32 migrations et je configure l'authentification (adresse du site, redirections, modèles, SMTP, CAPTCHA). Je renseigne aussi la région dans les mentions.
-3. **Resend** :
-   - clé API par le formulaire sécurisé. J'ajoute le domaine `tamurtjobs.com` et je te donne les enregistrements DNS exacts ;
-   - tu les ajoutes dans Plesk → DNS.
+3. **Resend** (clé non transmise le 02/12 : le formulaire sécurisé a été refusé) :
+   - à faire toi-même : Resend → Domains → Add domain → `tamurtjobs.com` (région Europe), puis recopier dans Plesk → DNS les enregistrements affichés par Resend (DKIM, SPF du sous-domaine d'envoi, MX de retour) et ajouter `_dmarc` (`v=DMARC1; p=none;`) ;
+   - créer une clé API « Sending access » limitée à ce domaine ; la saisir dans Plesk (`RESEND_API_KEY`) et dans Supabase → Authentication → SMTP (hôte `smtp.resend.com`, port 465, utilisateur `resend`, mot de passe = la clé) ;
+   - ou me la confier plus tard par le formulaire sécurisé : je fais ces étapes et je vérifie l'envoi.
 4. **Plesk** (20 min, [deploy/plesk/README.md](../deploy/plesk/README.md) § 4) : HTTPS, SFTP, Node.js 22, variables, tâches planifiées.
 5. **Cloudflare** : widget Turnstile pour `tamurtjobs.com`.
 6. **GitHub** → environnement `production` : variables et secrets listés dans le workflow **Production (Iglao Plesk)**.

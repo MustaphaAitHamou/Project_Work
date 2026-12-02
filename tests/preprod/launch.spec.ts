@@ -41,11 +41,12 @@ test("BETA logo, footer bar centred (48 px red mark), language menu with public 
   });
   expect(mark.width).toBe("48px");
   expect(Math.abs(mark.left + mark.barWidth / 2 - mark.viewport / 2)).toBeLessThanOrEqual(1);
+  // Checked before opening the language menu: an open menu hides the rest of the page from assistive technologies.
+  await expect(page.locator("footer").getByRole("link", { name: "Nous contacter" })).toHaveAttribute("href", "mailto:kabylesolidepro@gmail.com");
   await page.getByRole("button", { name: /Changer de langue/ }).click();
   for (const name of ["Deutsch", "Italiano", "Português", "Nederlands (België)", "Tamazight", "ⵜⴰⵎⴰⵣⵉⵖⵜ"]) {
     await expect(page.getByRole("menuitem", { name, exact: true })).toBeVisible();
   }
-  await expect(page.locator("footer").getByRole("link", { name: "Nous contacter" })).toHaveAttribute("href", "mailto:kabylesolidepro@gmail.com");
   await expect(page.locator("header")).not.toContainText(/\bKAB\b/);
 });
 
