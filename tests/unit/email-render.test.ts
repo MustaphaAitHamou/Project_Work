@@ -59,3 +59,24 @@ describe("transactional e-mails", () => {
     expect(buildEmail("job_expired", "ar", { job_title: "x" }, { siteUrl: "https://jobs.example" }).html).toContain('dir="rtl"');
   });
 });
+
+describe("launch offer e-mails before online payment opens (public beta without Stripe live)", () => {
+  const opts = { siteUrl: "https://jobs.example" };
+  it("the reminder does not invite to subscribe while payment is not open, but still announces the pause", () => {
+    const payload = { free_until: "2027-01-01T00:00:00+01:00", days_left: 29 };
+    const open = buildEmail("free_period_ending", "fr", payload, opts);
+    expect(open.text).toContain("souscrivez son abonnement");
+    const closed = buildEmail("free_period_ending", "fr", payload, { ...opts, paymentsOpen: false });
+    expect(closed.text).not.toContain("souscrivez");
+    expect(closed.text).toContain("La souscription en ligne n'est pas encore ouverte");
+    expect(closed.text).toContain("mises en pause le 1er janvier 2027");
+  });
+  it("the end-of-offer e-mail points to the job ad without promising a reactivation that cannot be paid", () => {
+    const payload = { job_title: "Comptable", job_id: "00000000-0000-0000-0000-000000000000" };
+    const closed = buildEmail("free_period_ended", "fr", payload, { ...opts, paymentsOpen: false });
+    expect(closed.text).toContain("Le paiement en ligne n'est pas encore ouvert");
+    expect(closed.text).toContain("Voir l'annonce");
+    expect(closed.text).not.toContain("Réactiver l'annonce");
+    expect(buildEmail("free_period_ended", "fr", payload, opts).text).toContain("Réactiver l'annonce");
+  });
+});

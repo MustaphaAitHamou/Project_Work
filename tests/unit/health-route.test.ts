@@ -29,10 +29,10 @@ describe("/api/health", () => {
     state.authorized = false;
   });
 
-  it("production, anonymous: status and database only", async () => {
+  it("production, anonymous: status, database and the commit of the running build only", async () => {
     const { code, body } = await call();
     expect(code).toBe(200);
-    expect(body).toEqual({ status: "ok", database: "ok" });
+    expect(body).toEqual({ status: "ok", database: "ok", release: expect.any(String) });
   });
 
   it("production, with the scheduled-jobs secret: full configuration", async () => {

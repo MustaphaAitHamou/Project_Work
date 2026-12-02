@@ -3,7 +3,7 @@
 Ce guide décrit le déploiement de Tamurt Jobs :
 - **Supabase** : base de données, authentification, stockage ;
 - **Vercel** pour la **préproduction** uniquement ;
-- un **VPS Iglao** pour la **production** (procédure complète dans [deploy/iglao/README.md](../deploy/iglao/README.md)) ;
+- l'**hébergement Plesk d'Iglao** déjà souscrit pour la **production** (`tamurtjobs.com` est sur `plesk01-eu-lim1.iglao.net`) : procédure et compatibilité dans [deploy/plesk/README.md](../deploy/plesk/README.md), workflow **Production (Iglao Plesk)** ; la procédure VPS ([deploy/iglao/README.md](../deploy/iglao/README.md)) reste le repli si l'offre mutualisée ne suffit pas ;
 - **Stripe** pour les paiements, **Resend** pour les e-mails ([EMAIL.md](EMAIL.md)).
 
 Chaque étape qui dépend d'un compte externe est réalisée par le propriétaire ou avec ses accès. Ce qui a été vérifié, et comment, est consigné dans [LAUNCH_LOG.md](LAUNCH_LOG.md).

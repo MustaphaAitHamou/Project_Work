@@ -9,6 +9,7 @@ import { JOB_STATUS_VARIANT } from "@/lib/domain";
 import { formatDate, jobPath } from "@/lib/format";
 import { getLaunchOffer } from "@/lib/billing/launch-offer";
 import { offerFirstPaidDay, offerLastDay } from "@/lib/billing/offer";
+import { paymentsOpen } from "@/lib/billing/stripe";
 import { PageHeader } from "@/components/layout/dashboard-shell";
 import { JobForm } from "@/components/employer/job-form";
 import { JobActions } from "@/components/employer/job-actions";
@@ -50,7 +51,10 @@ export default async function EmployerJobPage({ params, searchParams }: { params
   const offerOpen = Boolean(offer?.open);
   // During the offer a closed advert reopens for free; afterwards it needs a running subscription.
   const canReopen = liveSub || offerOpen;
-  const billingAction = job.status === "pending_payment" ? "pay" : isFree && !liveSub ? "convert" : freeEnded ? "reactivate" : null;
+  // Before Stripe live on the production site, no button leads to a payment that cannot be taken.
+  const journeyOpen = paymentsOpen();
+  const billingNeed = job.status === "pending_payment" ? "pay" : isFree && !liveSub ? "convert" : freeEnded ? "reactivate" : null;
+  const billingAction = journeyOpen ? billingNeed : null;
   const freeDays = freeUntil ? { lastDay: offerLastDay(freeUntil, locale), startDay: offerFirstPaidDay(freeUntil, locale) } : null;
   return (
     <div className="space-y-6">
@@ -71,13 +75,19 @@ export default async function EmployerJobPage({ params, searchParams }: { params
       {isFree && freeDays && sp.published !== "free" && !liveSub && (
         <Alert variant="info" data-testid="free-active">
           <AlertTitle>{t("freeActiveTitle", { lastDay: freeDays.lastDay })}</AlertTitle>
-          <AlertDescription>{t("freeActiveText", { startDay: freeDays.startDay })}</AlertDescription>
+          <AlertDescription>{journeyOpen ? t("freeActiveText", { startDay: freeDays.startDay }) : t("freeActiveTextPaymentsClosed", { startDay: freeDays.startDay })}</AlertDescription>
         </Alert>
       )}
       {freeEnded && (
         <Alert variant="warning" data-testid="free-ended">
           <AlertTitle>{t("freeEndedTitle")}</AlertTitle>
-          <AlertDescription>{t("freeEndedText")}</AlertDescription>
+          <AlertDescription>{journeyOpen ? t("freeEndedText") : t("freeEndedTextPaymentsClosed")}</AlertDescription>
+        </Alert>
+      )}
+      {!journeyOpen && billingNeed === "pay" && (
+        <Alert variant="info" data-testid="payments-not-open">
+          <AlertTitle>{t("paymentsClosedTitle")}</AlertTitle>
+          <AlertDescription>{t("pendingPaymentPaymentsClosed")}</AlertDescription>
         </Alert>
       )}
       {sp.paid && job.status === "pending_payment" && (

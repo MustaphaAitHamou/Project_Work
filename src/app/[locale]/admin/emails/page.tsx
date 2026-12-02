@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { AdminForm } from "@/components/admin/admin-form";
 import { deleteEmailTemplateAction, upsertEmailTemplateAction } from "../actions";
 import { routing } from "@/i18n/routing";
+import { paymentsOpen } from "@/lib/billing/stripe";
 
 const SAMPLE = { job_title: "Comptable", company_name: "ACME", status: "shortlisted", outcome: "verified", decision: "approve", alert_name: "Comptable Lyon", jobs: [], grace_days: 3, type: "export", suspended: true, reason: "Annonce non conforme", days_left: 7 };
 
@@ -31,7 +32,7 @@ export default async function AdminEmailsPage({ params, searchParams }: { params
   const current = (overrides ?? []).find((o) => o.template === template && o.locale === lang);
   // Aperçu de l'offre de lancement avec sa vraie date de fin.
   const offer = await getLaunchOffer();
-  const preview = buildEmail(template, lang, { ...SAMPLE, free_until: offer?.freeUntil }, { siteUrl: env().NEXT_PUBLIC_SITE_URL, firstName: "Lina", override: current?.is_active ? { subject: current.subject, body: current.body } : null });
+  const preview = buildEmail(template, lang, { ...SAMPLE, free_until: offer?.freeUntil }, { siteUrl: env().NEXT_PUBLIC_SITE_URL, firstName: "Lina", override: current?.is_active ? { subject: current.subject, body: current.body } : null, paymentsOpen: paymentsOpen() });
   return (
     <div className="space-y-6">
       <PageHeader title={t("title")} description={t("description")} />

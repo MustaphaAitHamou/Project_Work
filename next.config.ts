@@ -66,8 +66,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   // The environment (development, preprod, production) is also known in the browser, so that
-  // browser errors are filed under the right environment in Sentry.
-  env: { NEXT_PUBLIC_APP_ENV: appEnvAtBuild },
+  // browser errors are filed under the right environment in Sentry. APP_RELEASE (commit of the
+  // build) lets a deployment check that the new version is the one answering (/api/health).
+  env: {
+    NEXT_PUBLIC_APP_ENV: appEnvAtBuild,
+    APP_RELEASE: (process.env.APP_RELEASE || process.env.GITHUB_SHA || process.env.VERCEL_GIT_COMMIT_SHA || "dev").slice(0, 12),
+  },
   turbopack: {
     rules: {
       "*.css": {

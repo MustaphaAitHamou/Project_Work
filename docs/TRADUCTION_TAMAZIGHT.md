@@ -32,8 +32,8 @@ Mise en œuvre technique :
 - **Base de données** : les comptes, e-mails, modèles d'e-mail et signalements acceptent ces deux
   langues (migration `20261202090000_tamazight_locales.sql`).
 - **Menu des langues** (02/12/2026) :
-  - libellés publics « Tamazight — latin » et « Tamazight — tifinagh » (`src/i18n/languages.ts`,
-    repris par les paramètres du compte) ;
+  - libellés publics « Tamazight » (écriture latine) et « ⵜⴰⵎⴰⵣⵉⵖⵜ » (tifinagh), décision du
+    propriétaire du 02/12/2026 (`src/i18n/languages.ts`, repris par les paramètres du compte) ;
   - sur téléphone, le bouton affiche ⵣ pour les deux variantes ;
   - les codes internes `kab` et `kab-tfng` (adresses `/kab`, `/kab-tfng`) ne sont jamais affichés ;
   - test E2E `tamazight.spec.ts`.

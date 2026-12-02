@@ -94,6 +94,7 @@
   "cookies": "Cookies",
   "cookieSettings": "Definições de cookies",
   "legalNotice": "Aviso legal",
+  "contact": "Contacto",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
   "notAnAgency": "A Tamurt Jobs publica anúncios e transmite candidaturas. Não é uma empresa de trabalho temporário, nem um empregador, nem um intermediário de pagamento de salários.",
   "applicationsInfo": "Anonimato, CV e denúncias"
@@ -1088,12 +1089,15 @@
    "subject": "Anúncio em pausa: {job}",
    "body": "A oferta de lançamento terminou: o anúncio «{job}» já não está visível e já não aceita candidaturas. O anúncio e as respetivas candidaturas ficam guardados na sua área.",
    "body2": "Para o voltar a pôr online, subscreva a assinatura na página do anúncio: é reativado assim que o pagamento for confirmado. Nada é cobrado sem a sua subscrição.",
-   "cta": "Reativar o anúncio"
+   "body2PaymentsClosed": "O pagamento online ainda não está disponível: a reposição online será proposta na página do anúncio assim que abrir. Nada é cobrado sem a sua subscrição.",
+   "cta": "Reativar o anúncio",
+   "ctaPaymentsClosed": "Ver o anúncio"
   },
   "free_period_ending": {
    "subject": "Oferta de lançamento: gratuita até {lastDay}",
    "body": "A oferta de lançamento da Tamurt Jobs termina a {lastDay} à meia-noite, hora de Paris (dentro de {days, plural, one {# dia} other {# dias}}).",
    "body2": "Para manter um anúncio online depois disso, subscreva a assinatura na sua área: nada é cobrado antes de {startDay}. Sem subscrição, os seus anúncios gratuitos serão colocados em pausa a {startDay}: deixarão de estar visíveis, mas nem eles nem as respetivas candidaturas serão eliminados, e pode reativá-los a qualquer momento.",
+   "body2PaymentsClosed": "A subscrição online ainda não está disponível: será proposta na sua área assim que abrir, e nada é cobrado sem o seu acordo. Sem subscrição, os seus anúncios gratuitos serão colocados em pausa a {startDay}: deixarão de estar visíveis, mas nem eles nem as respetivas candidaturas serão eliminados.",
    "cta": "Gerir os meus anúncios"
   },
   "account_suspended": {
@@ -1680,8 +1684,12 @@
    "publishedFreeText": "O seu anúncio está online e pode receber candidaturas. É gratuito até {lastDay} (oferta de lançamento).",
    "freeActiveTitle": "Online gratuitamente até {lastDay}",
    "freeActiveText": "Para o manter online depois desta data, subscreva a assinatura: nada é cobrado antes de {startDay}. Sem subscrição, será colocado em pausa a {startDay} (nem o anúncio nem as candidaturas serão eliminados).",
+   "freeActiveTextPaymentsClosed": "A subscrição online ainda não está disponível: será proposta nesta página assim que abrir, e nada é cobrado sem o seu acordo. Sem subscrição, o anúncio será colocado em pausa a {startDay} (nem o anúncio nem as candidaturas serão eliminados).",
    "freeEndedTitle": "Anúncio em pausa: a oferta de lançamento terminou",
    "freeEndedText": "Deixou de estar visível e de aceitar candidaturas. O anúncio e as candidaturas são conservados. Subscreva a assinatura para o voltar a pôr online assim que o pagamento for confirmado.",
+   "freeEndedTextPaymentsClosed": "Deixou de estar visível e de aceitar candidaturas. O anúncio e as candidaturas são conservados. O pagamento online ainda não está disponível: a reposição online será proposta nesta página assim que abrir.",
+   "paymentsClosedTitle": "Pagamento online ainda não disponível",
+   "pendingPaymentPaymentsClosed": "O anúncio está guardado, mas ainda não pode ser publicado: o pagamento online ainda não está disponível. A publicação será proposta nesta página assim que abrir. Nada lhe é cobrado.",
    "keepOnline": "Manter online depois da oferta",
    "reactivate": "Reativar o anúncio",
    "firstChargeOn": "Subscrição feita: primeira cobrança a {date}",
@@ -1890,6 +1898,7 @@
   "canceled": "Pagamento cancelado: o anúncio não foi publicado. Pode tentar novamente.",
   "notConfiguredTitle": "Pagamento indisponível",
   "notConfiguredText": "O pagamento online ainda não está configurado nesta plataforma. O seu anúncio continua guardado.",
+  "backToJob": "Voltar ao anúncio",
   "returnTitle": "Confirmação do pagamento",
   "activeTitle": "Pagamento confirmado: anúncio publicado",
   "activeText": "O seu anúncio está online e pode receber candidaturas.",

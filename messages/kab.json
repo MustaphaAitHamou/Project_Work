@@ -94,6 +94,7 @@
   "cookies": "Inagan n tuqqna",
   "cookieSettings": "Iɣewwaren n yinagan n tuqqna",
   "legalNotice": "Talɣut tazerfant",
+  "contact": "Anermes",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
   "notAnAgency": "Tamurt Jobs tessuffuɣ-d isumar n uxeddim, tettazen tuttriwin. Ur telli d tadbelt n uxeddim akudan, ur telli d amsexdem, ur telli d alammas n uxelleṣ n yixeddamen.",
   "applicationsInfo": "War isem, CV d ticetkiyin"
@@ -1088,12 +1089,15 @@
    "subject": "Asumer yettwasteɛfa: {job}",
    "body": "Asumer n ubeddu yekfa: asumer « {job} » ur yettban ara, ur yettqebbil ara tuttriwin. Asumer d tuttriwin-is ttwaḥerzen deg tmnaḍt-nwen.",
    "body2": "Akken ad t-terrem ɣer uẓeṭṭa, jerdet seg usebter n usumer: ad yuɣal ticki yettwasentem uxelleṣ. Ulac axelleṣ ara yilin ma yella ur tjerdem ara.",
-   "cta": "Ales armad n usumer"
+   "body2PaymentsClosed": "Axelleṣ s internet ur yeldi ara yakan: tuɣalin n usumer ɣer uẓeṭṭa ad wen-tettwasumer deg usebter-is ticki yeldi. Ulac axelleṣ ara yilin ma yella ur tjerdem ara.",
+   "cta": "Ales armad n usumer",
+   "ctaPaymentsClosed": "Wali asumer"
   },
   "free_period_ending": {
    "subject": "Asumer n ubeddu: baṭel alamma d {lastDay}",
    "body": "Asumer n ubeddu n Tamurt Jobs ad yekfu ass n {lastDay} ɣef ttnaṣfa n yiḍ, asrag n Paris (deg {days, plural, one {# n wass} other {# n wussan}}).",
    "body2": "Akken ad yeqqim usumer deg uẓeṭṭa sakin, jerdet seg tmnaḍt-nwen: ulac axelleṣ send {startDay}. War ajerred, isumar-nwen baṭel ad ttwasteɛfun ass n {startDay}: ur ttbanen ara, maca nitni d tuttriwin-nsen ur ttwakksen ara, yerna tzemrem ad ten-terrem ɣer uẓeṭṭa melmi i tebɣam.",
+   "body2PaymentsClosed": "Ajerred s internet ur yeldi ara yakan: ad wen-t-id-nsumer deg tmnaḍt-nwen ticki yeldi, yerna ulac axelleṣ ara yilin war tasirag-nwen. War ajerred, isumar-nwen baṭel ad ttwasteɛfun ass n {startDay}: ur ttbanen ara, maca nitni d tuttriwin-nsen ur ttwakksen ara.",
    "cta": "Sefrek isumar-iw"
   },
   "account_suspended": {
@@ -1680,8 +1684,12 @@
    "publishedFreeText": "Asumer-nwen yella deg uẓeṭṭa, yezmer ad yeṭṭef tuttriwin. D baṭel alamma d {lastDay} (asumer n ubeddu).",
    "freeActiveTitle": "Deg uẓeṭṭa baṭel alamma d {lastDay}",
    "freeActiveText": "Akken ad yeqqim deg uẓeṭṭa seld azemz-a, jerdet: ulac axelleṣ send {startDay}. War ajerred, ad yettwasteɛfu ass n {startDay} (netta d tuttriwin-is ur ttwakksen ara).",
+   "freeActiveTextPaymentsClosed": "Ajerred s internet ur yeldi ara yakan: ad t-id-nsumer deg usebter-a ticki yeldi, yerna ulac axelleṣ ara yilin war tasirag-nwen. War ajerred, asumer ad yettwasteɛfu ass n {startDay} (netta d tuttriwin-is ur ttwakksen ara).",
    "freeEndedTitle": "Asumer yettwasteɛfa: asumer n ubeddu yekfa",
    "freeEndedText": "Ur yettban ara, ur yettqebbil ara tuttriwin. Asumer d tuttriwin-is ttwaḥerzen. Jerdet akken ad yuɣal ɣer uẓeṭṭa ticki yettwasentem uxelleṣ.",
+   "freeEndedTextPaymentsClosed": "Ur yettban ara, ur yettqebbil ara tuttriwin. Asumer d tuttriwin-is ttwaḥerzen. Axelleṣ s internet ur yeldi ara yakan: tuɣalin-is ɣer uẓeṭṭa ad tettwasumer deg usebter-a ticki yeldi.",
+   "paymentsClosedTitle": "Axelleṣ s internet ur yeldi ara yakan",
+   "pendingPaymentPaymentsClosed": "Asumer yettwasekles, maca ur yezmir ara ad d-yeffeɣ yakan: axelleṣ s internet ur yeldi ara yakan. Asuffeɣ-is ad yettwasumer deg usebter-a ticki yeldi. Ulac axelleṣ ara yilin.",
    "keepOnline": "Ǧǧ-it deg uẓeṭṭa seld asumer",
    "reactivate": "Ales armad n usumer",
    "firstChargeOn": "Ajerred yettwaxdem: axelleṣ amezwaru ass n {date}",
@@ -1890,6 +1898,7 @@
   "canceled": "Axelleṣ yettwasefsex: asumer ur yeffiɣ ara. Tzemrem ad tɛerḍem tikkelt-nniḍen.",
   "notConfiguredTitle": "Axelleṣ ulac-it",
   "notConfiguredText": "Axelleṣ s internet ur yettwasbadu ara yakan deg usmel-a. Asumer-nwen yeqqim yettwasekles.",
+  "backToJob": "Uɣal ɣer usumer",
   "returnTitle": "Asentem n uxelleṣ",
   "activeTitle": "Axelleṣ yettwasentem: asumer yeffeɣ",
   "activeText": "Asumer-nwen yella deg uẓeṭṭa, yezmer ad yeṭṭef tuttriwin.",

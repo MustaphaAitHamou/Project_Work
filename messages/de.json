@@ -94,6 +94,7 @@
   "cookies": "Cookies",
   "cookieSettings": "Cookie-Einstellungen",
   "legalNotice": "Impressum",
+  "contact": "Kontakt",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
   "notAnAgency": "Tamurt Jobs veröffentlicht Stellenanzeigen und leitet Bewerbungen weiter. Es ist weder eine Zeitarbeitsagentur noch ein Arbeitgeber noch ein Vermittler von Lohnzahlungen.",
   "applicationsInfo": "Anonymität, Lebensläufe und Meldungen"
@@ -1088,12 +1089,15 @@
    "subject": "Stellenanzeige pausiert: {job}",
    "body": "Das Einführungsangebot ist beendet: Die Stellenanzeige „{job}“ ist nicht mehr sichtbar und nimmt keine Bewerbungen mehr an. Die Anzeige und ihre Bewerbungen bleiben in Ihrem Bereich erhalten.",
    "body2": "Um sie wieder online zu stellen, schließen Sie das Abonnement auf der Seite der Stellenanzeige ab: Sie wird reaktiviert, sobald die Zahlung bestätigt ist. Ohne Ihr Abonnement wird nichts abgebucht.",
-   "cta": "Stellenanzeige reaktivieren"
+   "body2PaymentsClosed": "Die Online-Zahlung ist noch nicht verfügbar: Die erneute Veröffentlichung wird Ihnen auf der Seite der Stellenanzeige angeboten, sobald sie freigeschaltet ist. Ohne Ihr Abonnement wird nichts abgebucht.",
+   "cta": "Stellenanzeige reaktivieren",
+   "ctaPaymentsClosed": "Stellenanzeige ansehen"
   },
   "free_period_ending": {
    "subject": "Einführungsangebot: kostenlos bis {lastDay}",
    "body": "Das Einführungsangebot von Tamurt Jobs endet am {lastDay} um Mitternacht, Pariser Zeit (in {days, plural, one {# Tag} other {# Tagen}}).",
    "body2": "Um eine Stellenanzeige danach online zu halten, schließen Sie ihr Abonnement in Ihrem Bereich ab: Vor dem {startDay} wird nichts abgebucht. Ohne Abonnement werden Ihre kostenlosen Stellenanzeigen am {startDay} pausiert: Sie sind dann nicht mehr sichtbar, werden aber samt Bewerbungen nicht gelöscht, und Sie können sie jederzeit reaktivieren.",
+   "body2PaymentsClosed": "Das Online-Abonnement ist noch nicht verfügbar: Es wird Ihnen in Ihrem Bereich angeboten, sobald es freigeschaltet ist, und ohne Ihre Zustimmung wird nichts abgebucht. Ohne Abonnement werden Ihre kostenlosen Stellenanzeigen am {startDay} pausiert: Sie sind dann nicht mehr sichtbar, werden aber samt Bewerbungen nicht gelöscht.",
    "cta": "Meine Stellenanzeigen verwalten"
   },
   "account_suspended": {
@@ -1680,8 +1684,12 @@
    "publishedFreeText": "Ihre Stellenanzeige ist online und kann Bewerbungen erhalten. Sie ist bis zum {lastDay} kostenlos (Einführungsangebot).",
    "freeActiveTitle": "Kostenlos online bis {lastDay}",
    "freeActiveText": "Um sie nach diesem Datum online zu halten, schließen Sie das Abonnement ab: Vor dem {startDay} wird nichts abgebucht. Ohne Abonnement wird sie am {startDay} pausiert (weder die Anzeige noch ihre Bewerbungen werden gelöscht).",
+   "freeActiveTextPaymentsClosed": "Das Online-Abonnement ist noch nicht verfügbar: Es wird Ihnen auf dieser Seite angeboten, sobald es freigeschaltet ist, und ohne Ihre Zustimmung wird nichts abgebucht. Ohne Abonnement wird die Stellenanzeige am {startDay} pausiert (weder die Anzeige noch ihre Bewerbungen werden gelöscht).",
    "freeEndedTitle": "Stellenanzeige pausiert: Das Einführungsangebot ist beendet",
    "freeEndedText": "Sie ist nicht mehr sichtbar und nimmt keine Bewerbungen mehr an. Die Stellenanzeige und ihre Bewerbungen bleiben erhalten. Schließen Sie das Abonnement ab, um sie nach Bestätigung der Zahlung wieder online zu stellen.",
+   "freeEndedTextPaymentsClosed": "Sie ist nicht mehr sichtbar und nimmt keine Bewerbungen mehr an. Die Stellenanzeige und ihre Bewerbungen bleiben erhalten. Die Online-Zahlung ist noch nicht verfügbar: Die erneute Veröffentlichung wird Ihnen auf dieser Seite angeboten, sobald sie freigeschaltet ist.",
+   "paymentsClosedTitle": "Online-Zahlung noch nicht verfügbar",
+   "pendingPaymentPaymentsClosed": "Die Stellenanzeige ist gespeichert, kann aber noch nicht veröffentlicht werden: Die Online-Zahlung ist noch nicht verfügbar. Die Veröffentlichung wird Ihnen auf dieser Seite angeboten, sobald sie freigeschaltet ist. Es wird nichts abgebucht.",
    "keepOnline": "Nach dem Angebot online halten",
    "reactivate": "Stellenanzeige reaktivieren",
    "firstChargeOn": "Abonnement abgeschlossen: erste Abbuchung am {date}",
@@ -1890,6 +1898,7 @@
   "canceled": "Zahlung abgebrochen: Die Stellenanzeige wurde nicht veröffentlicht. Sie können es erneut versuchen.",
   "notConfiguredTitle": "Zahlung nicht verfügbar",
   "notConfiguredText": "Die Online-Zahlung ist auf dieser Plattform noch nicht eingerichtet. Ihre Stellenanzeige bleibt gespeichert.",
+  "backToJob": "Zurück zur Stellenanzeige",
   "returnTitle": "Zahlungsbestätigung",
   "activeTitle": "Zahlung bestätigt: Stellenanzeige veröffentlicht",
   "activeText": "Ihre Stellenanzeige ist online und kann Bewerbungen erhalten.",

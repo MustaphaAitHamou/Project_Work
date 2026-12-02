@@ -94,6 +94,7 @@
   "cookies": "Cookies",
   "cookieSettings": "Configuración de cookies",
   "legalNotice": "Aviso legal",
+  "contact": "Contacto",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
   "notAnAgency": "Tamurt Jobs publica anuncios y transmite candidaturas. No es una empresa de trabajo temporal, ni un empleador, ni un intermediario de pago de salarios.",
   "applicationsInfo": "Anonimato, CV y denuncias"
@@ -1088,12 +1089,15 @@
    "subject": "Anuncio en pausa: {job}",
    "body": "La oferta de lanzamiento ha terminado: el anuncio «{job}» ya no es visible ni acepta candidaturas. El anuncio y sus candidaturas se conservan en su espacio.",
    "body2": "Para volver a publicarlo, contrate la suscripción desde la página del anuncio: se reactiva en cuanto se confirma el pago. No se cobra nada sin su suscripción.",
-   "cta": "Reactivar el anuncio"
+   "body2PaymentsClosed": "El pago en línea aún no está abierto: la nueva publicación se le ofrecerá en la página del anuncio en cuanto se abra. No se cobra nada sin su suscripción.",
+   "cta": "Reactivar el anuncio",
+   "ctaPaymentsClosed": "Ver el anuncio"
   },
   "free_period_ending": {
    "subject": "Oferta de lanzamiento: gratis hasta el {lastDay}",
    "body": "La oferta de lanzamiento de Tamurt Jobs termina el {lastDay} a medianoche, hora de París (dentro de {days, plural, one {# día} other {# días}}).",
    "body2": "Para que un anuncio siga en línea después, contrate su suscripción desde su espacio: no se cobra nada antes del {startDay}. Sin suscripción, sus anuncios gratuitos se pondrán en pausa el {startDay}: dejarán de ser visibles, pero ni ellos ni sus candidaturas se eliminarán, y podrá reactivarlos en cualquier momento.",
+   "body2PaymentsClosed": "La suscripción en línea aún no está abierta: se le ofrecerá en su espacio en cuanto se abra, y no se cobra nada sin su acuerdo. Sin suscripción, sus anuncios gratuitos se pondrán en pausa el {startDay}: dejarán de ser visibles, pero ni ellos ni sus candidaturas se eliminarán.",
    "cta": "Gestionar mis anuncios"
   },
   "account_suspended": {
@@ -1680,8 +1684,12 @@
    "publishedFreeText": "Su anuncio está en línea y puede recibir candidaturas. Es gratuito hasta el {lastDay} (oferta de lanzamiento).",
    "freeActiveTitle": "En línea gratis hasta el {lastDay}",
    "freeActiveText": "Para que siga en línea después de esa fecha, contrate la suscripción: no se cobra nada antes del {startDay}. Sin suscripción, se pondrá en pausa el {startDay} (ni el anuncio ni sus candidaturas se eliminarán).",
+   "freeActiveTextPaymentsClosed": "La suscripción en línea aún no está abierta: se le ofrecerá en esta página en cuanto se abra, y no se cobra nada sin su acuerdo. Sin suscripción, el anuncio se pondrá en pausa el {startDay} (ni el anuncio ni sus candidaturas se eliminarán).",
    "freeEndedTitle": "Anuncio en pausa: la oferta de lanzamiento ha terminado",
    "freeEndedText": "Ya no es visible ni acepta candidaturas. El anuncio y sus candidaturas se conservan. Contrate la suscripción para volver a publicarlo en cuanto se confirme el pago.",
+   "freeEndedTextPaymentsClosed": "Ya no es visible ni acepta candidaturas. El anuncio y sus candidaturas se conservan. El pago en línea aún no está abierto: la nueva publicación se le ofrecerá en esta página en cuanto se abra.",
+   "paymentsClosedTitle": "Pago en línea aún no disponible",
+   "pendingPaymentPaymentsClosed": "El anuncio está guardado, pero aún no se puede publicar: el pago en línea aún no está abierto. La publicación se le ofrecerá en esta página en cuanto se abra. No se le cobra nada.",
    "keepOnline": "Mantener en línea tras la oferta",
    "reactivate": "Reactivar el anuncio",
    "firstChargeOn": "Suscripción contratada: primer cobro el {date}",
@@ -1890,6 +1898,7 @@
   "canceled": "Pago cancelado: el anuncio no se ha publicado. Puede intentarlo de nuevo.",
   "notConfiguredTitle": "Pago no disponible",
   "notConfiguredText": "El pago en línea aún no está configurado en esta plataforma. Su anuncio queda guardado.",
+  "backToJob": "Volver al anuncio",
   "returnTitle": "Confirmación del pago",
   "activeTitle": "Pago confirmado: anuncio publicado",
   "activeText": "Su anuncio está en línea y puede recibir candidaturas.",

@@ -94,6 +94,7 @@
   "cookies": "Cookies",
   "cookieSettings": "Cookie-instellingen",
   "legalNotice": "Wettelijke vermeldingen",
+  "contact": "Contact",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
   "notAnAgency": "Tamurt Jobs publiceert vacatures en bezorgt sollicitaties. Het is geen uitzendbureau, geen werkgever en geen tussenpersoon voor loonbetalingen.",
   "applicationsInfo": "Anonimiteit, cv's en meldingen"
@@ -1088,12 +1089,15 @@
    "subject": "Vacature gepauzeerd: {job}",
    "body": "Het lanceringsaanbod is afgelopen: de vacature „{job}” is niet meer zichtbaar en aanvaardt geen sollicitaties meer. De vacature en haar sollicitaties blijven bewaard in uw ruimte.",
    "body2": "Om ze weer online te zetten, sluit u het abonnement af op de pagina van de vacature: ze wordt opnieuw geactiveerd zodra de betaling bevestigd is. Zonder uw abonnement wordt niets aangerekend.",
-   "cta": "De vacature opnieuw activeren"
+   "body2PaymentsClosed": "Online betalen is nog niet beschikbaar: opnieuw online zetten wordt u op de pagina van de vacature aangeboden zodra het opent. Zonder uw abonnement wordt niets aangerekend.",
+   "cta": "De vacature opnieuw activeren",
+   "ctaPaymentsClosed": "De vacature bekijken"
   },
   "free_period_ending": {
    "subject": "Lanceringsaanbod: gratis tot {lastDay}",
    "body": "Het lanceringsaanbod van Tamurt Jobs eindigt op {lastDay} om middernacht, Parijse tijd (over {days, plural, one {# dag} other {# dagen}}).",
    "body2": "Om een vacature daarna online te houden, sluit u het abonnement af in uw ruimte: vóór {startDay} wordt niets aangerekend. Zonder abonnement worden uw gratis vacatures op {startDay} gepauzeerd: ze zijn dan niet meer zichtbaar, maar noch de vacatures noch hun sollicitaties worden verwijderd, en u kunt ze op elk moment opnieuw activeren.",
+   "body2PaymentsClosed": "Het online abonnement is nog niet beschikbaar: het wordt u in uw ruimte aangeboden zodra het opent, en zonder uw akkoord wordt niets aangerekend. Zonder abonnement worden uw gratis vacatures op {startDay} gepauzeerd: ze zijn dan niet meer zichtbaar, maar noch de vacatures noch hun sollicitaties worden verwijderd.",
    "cta": "Mijn vacatures beheren"
   },
   "account_suspended": {
@@ -1680,8 +1684,12 @@
    "publishedFreeText": "Uw vacature staat online en kan sollicitaties ontvangen. Ze is gratis tot {lastDay} (lanceringsaanbod).",
    "freeActiveTitle": "Gratis online tot {lastDay}",
    "freeActiveText": "Om ze na die datum online te houden, sluit u het abonnement af: vóór {startDay} wordt niets aangerekend. Zonder abonnement wordt ze op {startDay} gepauzeerd (noch de vacature noch haar sollicitaties worden verwijderd).",
+   "freeActiveTextPaymentsClosed": "Het online abonnement is nog niet beschikbaar: het wordt u op deze pagina aangeboden zodra het opent, en zonder uw akkoord wordt niets aangerekend. Zonder abonnement wordt de vacature op {startDay} gepauzeerd (noch de vacature noch haar sollicitaties worden verwijderd).",
    "freeEndedTitle": "Vacature gepauzeerd: het lanceringsaanbod is afgelopen",
    "freeEndedText": "Ze is niet meer zichtbaar en aanvaardt geen sollicitaties meer. De vacature en haar sollicitaties worden bewaard. Sluit het abonnement af om ze weer online te zetten zodra de betaling bevestigd is.",
+   "freeEndedTextPaymentsClosed": "Ze is niet meer zichtbaar en aanvaardt geen sollicitaties meer. De vacature en haar sollicitaties worden bewaard. Online betalen is nog niet beschikbaar: opnieuw online zetten wordt u op deze pagina aangeboden zodra het opent.",
+   "paymentsClosedTitle": "Online betalen nog niet beschikbaar",
+   "pendingPaymentPaymentsClosed": "De vacature is opgeslagen, maar kan nog niet worden gepubliceerd: online betalen is nog niet beschikbaar. Publiceren wordt u op deze pagina aangeboden zodra het opent. Er wordt niets aangerekend.",
    "keepOnline": "Online houden na het aanbod",
    "reactivate": "De vacature opnieuw activeren",
    "firstChargeOn": "Abonnement afgesloten: eerste afschrijving op {date}",
@@ -1890,6 +1898,7 @@
   "canceled": "Betaling geannuleerd: de vacature is niet gepubliceerd. U kunt het opnieuw proberen.",
   "notConfiguredTitle": "Betaling niet beschikbaar",
   "notConfiguredText": "Online betalen is op dit platform nog niet ingesteld. Uw vacature blijft opgeslagen.",
+  "backToJob": "Terug naar de vacature",
   "returnTitle": "Bevestiging van de betaling",
   "activeTitle": "Betaling bevestigd: vacature gepubliceerd",
   "activeText": "Uw vacature staat online en kan sollicitaties ontvangen.",

@@ -51,14 +51,23 @@
    - La balise de vérification Google (`google-adsense-account`) et `ads.txt` sont servis par toutes les compilations, **même si l'interrupteur `ads.enabled` reste à `false`** : Google peut vérifier le site sans qu'aucune annonce ne s'affiche.
    - Préproduction (Vercel) : la balise y figure aussi, mais Google ne peut pas examiner un site protégé par mot de passe et marqué `noindex`. L'examen se fera sur `tamurtjobs.com`.
 3. **Si Jobs est sur un sous-domaine** (par exemple `jobs.exemple.com`), Google lit `ads.txt` sur le domaine racine. Il faut que `exemple.com/ads.txt` serve le même contenu, ou redirige vers `jobs.exemple.com/ads.txt`.
-4. **Message de consentement :** AdSense → Confidentialité et messages → « Réglementations européennes ».
+4. **Message de consentement** : préparé par le propriétaire (choix d'acceptation et de refus). À publier pour `tamurtjobs.com` une fois le site en ligne. AdSense → Confidentialité et messages → « Réglementations européennes ».
    - Créer le message.
    - Langues : français, anglais, espagnol (et arabe si proposé).
    - Lien vers la politique de confidentialité du site.
    - Publier pour le site.
-5. **Blocs d'annonces :** AdSense → Annonces → Par bloc d'annonces → « Annonces display », format adaptatif.
-   - Créer 5 blocs : `home`, `jobs`, `job`, `companies`, `company`.
-   - Me donner leurs identifiants `data-ad-slot`. Ils ne sont pas secrets.
+5. **Blocs d'annonces** : fait par le propriétaire, et intégré le 02/12/2026 (migration `20261202130000_adsense_ad_units.sql`, réglage `ads.slots`).
+
+   | Emplacement | Nom dans AdSense | `data-ad-slot` |
+   | --- | --- | --- |
+   | Accueil | tamurt-home | 2383932127 |
+   | Recherche d'offres | tamurt-jobs | 5250427758 |
+   | Fiche d'offre | tamurt-job | 744687116 |
+   | Liste des entreprises | tamurt-companies | 6019924809 |
+   | Fiche entreprise | tamurt-company | 5915983026 |
+
+   - **À vérifier** : l'identifiant de `tamurt-job` a 9 chiffres, les quatre autres 10. Il est intégré tel quel ; s'il manque un chiffre, le corriger dans AdSense → Annonces → Par bloc d'annonces, puis dans le back-office (Paramètres → `ads.slots`).
+   - Une valeur modifiée dans le back-office n'est jamais écrasée par la migration.
 6. **Demander la validation du site** une fois le site en ligne sur son domaine final. Google la donne en quelques jours à quelques semaines ; elle n'est pas garantie. **Le lancement n'attend pas cette validation.**
 7. **Une fois le site approuvé et le message publié :** Back-office → Paramètres → `ads.enabled` = `true`.
 

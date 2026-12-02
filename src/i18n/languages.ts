@@ -2,7 +2,8 @@ import type { AppLocale } from "./routing";
 
 /**
  * Noms publics des langues de l'interface (menu des langues, préférences). Les codes techniques
- * (kab, kab-tfng) ne sont jamais affichés : le tamazight est présenté avec son écriture.
+ * (kab, kab-tfng) ne sont jamais affichés : le tamazight en écriture latine s'appelle
+ * « Tamazight », celui en tifinagh « ⵜⴰⵎⴰⵣⵉⵖⵜ » (décision du propriétaire, 02/12/2026).
  */
 export const LANGUAGE_LABELS: Record<AppLocale, string> = {
   fr: "Français",
@@ -13,8 +14,8 @@ export const LANGUAGE_LABELS: Record<AppLocale, string> = {
   pt: "Português",
   nl: "Nederlands (België)",
   ar: "العربية",
-  kab: "Tamazight — latin",
-  "kab-tfng": "Tamazight — tifinagh",
+  kab: "Tamazight",
+  "kab-tfng": "ⵜⴰⵎⴰⵣⵉⵖⵜ",
 };
 
 /** Libellé court du bouton sur les petits écrans (ⵣ, le yaz, pour le tamazight). */

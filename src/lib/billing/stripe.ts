@@ -1,6 +1,6 @@
 import "server-only";
 import Stripe from "stripe";
-import { env } from "@/lib/env";
+import { env, isProductionDeployment } from "@/lib/env";
 
 let client: Stripe | null | undefined;
 
@@ -24,6 +24,16 @@ export function stripeMode(): "live" | "test" | "missing" {
   const key = env().STRIPE_SECRET_KEY;
   if (!key) return "missing";
   return key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test";
+}
+
+/**
+ * The payment journey is offered to recruiters: always outside production (test mode, so that it
+ * can be tried and tested; without a key the checkout page says payment is unavailable), and on
+ * the production site only with a live key. In production before Stripe live (public beta),
+ * every entry point to payment is hidden and recruiters are told that payment is not open yet.
+ */
+export function paymentsOpen(): boolean {
+  return !isProductionDeployment() || stripeMode() === "live";
 }
 
 /** Test hook. */

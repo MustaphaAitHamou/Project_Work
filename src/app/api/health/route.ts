@@ -29,7 +29,9 @@ export async function GET(request: NextRequest) {
   const integrations = integrationStatus();
   const healthy = database === "ok" && integrations.problems.length === 0;
   const init = { status: database === "ok" ? 200 : 503, headers: { "Cache-Control": "no-store" } };
-  if (isProductionDeployment() && !isAuthorizedCron(request)) return NextResponse.json({ status: healthy ? "ok" : "degraded", database }, init);
+  // Commit of the running build (public repository, not a secret): deployments wait for it.
+  const release = process.env.APP_RELEASE ?? "dev";
+  if (isProductionDeployment() && !isAuthorizedCron(request)) return NextResponse.json({ status: healthy ? "ok" : "degraded", database, release }, init);
   const ads = await getAdsConfig().catch(() => null);
-  return NextResponse.json({ status: healthy ? "ok" : "degraded", database, integrations: { ...integrations, ads: { mode: ads?.mode ?? "off", configured: Boolean(ads?.client), enabled: Boolean(ads?.enabled) } } }, init);
+  return NextResponse.json({ status: healthy ? "ok" : "degraded", database, release, integrations: { ...integrations, ads: { mode: ads?.mode ?? "off", configured: Boolean(ads?.client), enabled: Boolean(ads?.enabled) } } }, init);
 }

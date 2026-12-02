@@ -94,6 +94,7 @@
   "cookies": "Cookies",
   "cookieSettings": "Paramètres des cookies",
   "legalNotice": "Mentions légales",
+  "contact": "Nous contacter",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
   "notAnAgency": "Tamurt Jobs publie des annonces et transmet des candidatures. Ce n'est ni une agence d'intérim, ni un employeur, ni un intermédiaire de paiement des salaires.",
   "applicationsInfo": "Anonymat, CV et signalements"
@@ -1088,12 +1089,15 @@
    "subject": "Annonce en pause : {job}",
    "body": "L'offre de lancement est terminée : l'annonce « {job} » n'est plus visible et n'accepte plus de candidatures. L'annonce et ses candidatures sont conservées dans votre espace.",
    "body2": "Pour la remettre en ligne, souscrivez l'abonnement depuis la page de l'annonce : elle est réactivée dès la confirmation du paiement. Aucun prélèvement n'a lieu sans votre souscription.",
-   "cta": "Réactiver l'annonce"
+   "body2PaymentsClosed": "Le paiement en ligne n'est pas encore ouvert : la remise en ligne vous sera proposée sur la page de l'annonce dès son ouverture. Rien n'est prélevé sans votre souscription.",
+   "cta": "Réactiver l'annonce",
+   "ctaPaymentsClosed": "Voir l'annonce"
   },
   "free_period_ending": {
    "subject": "Offre de lancement : gratuité jusqu'au {lastDay}",
    "body": "L'offre de lancement de Tamurt Jobs se termine le {lastDay} à minuit, heure de Paris (dans {days, plural, one {# jour} other {# jours}}).",
    "body2": "Pour qu'une annonce reste en ligne ensuite, souscrivez son abonnement depuis votre espace : aucun prélèvement avant le {startDay}. Sans abonnement, vos annonces gratuites seront mises en pause le {startDay} : elles ne seront plus visibles, mais ni elles ni leurs candidatures ne seront supprimées, et vous pourrez les réactiver à tout moment.",
+   "body2PaymentsClosed": "La souscription en ligne n'est pas encore ouverte : elle vous sera proposée dans votre espace dès son ouverture, et rien n'est prélevé sans votre accord. Sans abonnement, vos annonces gratuites seront mises en pause le {startDay} : elles ne seront plus visibles, mais ni elles ni leurs candidatures ne seront supprimées.",
    "cta": "Gérer mes annonces"
   },
   "account_suspended": {
@@ -1680,8 +1684,12 @@
    "publishedFreeText": "Votre annonce est en ligne et peut recevoir des candidatures. Elle est gratuite jusqu'au {lastDay} (offre de lancement).",
    "freeActiveTitle": "En ligne gratuitement jusqu'au {lastDay}",
    "freeActiveText": "Pour qu'elle reste en ligne après cette date, souscrivez l'abonnement : aucun prélèvement avant le {startDay}. Sans abonnement, elle sera mise en pause le {startDay} (ni elle ni ses candidatures ne seront supprimées).",
+   "freeActiveTextPaymentsClosed": "La souscription en ligne n'est pas encore ouverte : elle sera proposée sur cette page dès son ouverture, et rien n'est prélevé sans votre accord. Sans abonnement, l'annonce sera mise en pause le {startDay} (ni elle ni ses candidatures ne seront supprimées).",
    "freeEndedTitle": "Annonce en pause : l'offre de lancement est terminée",
    "freeEndedText": "Elle n'est plus visible et n'accepte plus de candidatures. L'annonce et ses candidatures sont conservées. Souscrivez l'abonnement pour la remettre en ligne dès la confirmation du paiement.",
+   "freeEndedTextPaymentsClosed": "Elle n'est plus visible et n'accepte plus de candidatures. L'annonce et ses candidatures sont conservées. Le paiement en ligne n'est pas encore ouvert : la remise en ligne sera proposée sur cette page dès son ouverture.",
+   "paymentsClosedTitle": "Paiement en ligne pas encore ouvert",
+   "pendingPaymentPaymentsClosed": "L'annonce est enregistrée, mais elle ne peut pas encore être publiée : le paiement en ligne n'est pas encore ouvert. La publication sera proposée sur cette page dès son ouverture. Rien ne vous est prélevé.",
    "keepOnline": "Garder en ligne après l'offre",
    "reactivate": "Réactiver l'annonce",
    "firstChargeOn": "Abonnement souscrit : premier prélèvement le {date}",
@@ -1890,6 +1898,7 @@
   "canceled": "Paiement annulé : l'annonce n'a pas été publiée. Vous pouvez réessayer.",
   "notConfiguredTitle": "Paiement indisponible",
   "notConfiguredText": "Le paiement en ligne n'est pas encore configuré sur cette plateforme. Votre annonce reste enregistrée.",
+  "backToJob": "Retour à l'annonce",
   "returnTitle": "Confirmation du paiement",
   "activeTitle": "Paiement confirmé : annonce publiée",
   "activeText": "Votre annonce est en ligne et peut recevoir des candidatures.",

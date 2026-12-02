@@ -4,6 +4,8 @@ import { env } from "@/lib/env";
 import { getEmailProvider } from "./provider";
 import { buildEmail, isEmailTemplate, type TemplateOverride } from "./templates";
 import { isReservedAddress } from "./reserved";
+import { PUBLISHER } from "@/lib/legal/publisher";
+import { paymentsOpen } from "@/lib/billing/stripe";
 
 export interface OutboxRunResult {
   claimed: number;
@@ -49,8 +51,10 @@ export async function processEmailOutbox(limit = 25): Promise<OutboxRunResult> {
         siteUrl: env().NEXT_PUBLIC_SITE_URL,
         firstName: row.user_id ? names.get(row.user_id) : null,
         override: overrideMap.get(`${row.template}:${row.locale}`) ?? null,
+        paymentsOpen: paymentsOpen(),
       });
-      const result = await provider.send({ to: row.to_email, ...email, replyTo: env().EMAIL_REPLY_TO });
+      // Replies reach the official contact address (publisher.json) unless EMAIL_REPLY_TO overrides it.
+      const result = await provider.send({ to: row.to_email, ...email, replyTo: env().EMAIL_REPLY_TO || PUBLISHER.contactEmail || undefined });
       await admin.rpc("email_complete", { p_id: row.id, p_ok: true, p_error: "", p_provider: provider.name, p_provider_message_id: result.id ?? "" });
       sent += 1;
     } catch (e) {

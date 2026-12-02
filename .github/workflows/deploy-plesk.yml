@@ -1,0 +1,89 @@
+name: Production (Iglao Plesk)
+
+# Public production deployment on the Iglao Plesk web hosting of tamurtjobs.com (Node.js run by
+# Phusion Passenger), over SFTP only. Started BY HAND only (Actions → Run workflow, branch main,
+# type "production"), then held until the owner approves it (required reviewers of the GitHub
+# environment "production"). See deploy/plesk/README.md.
+#
+# GitHub → Settings → Environments → "production":
+#   variables NEXT_PUBLIC_SITE_URL (https://tamurtjobs.com), NEXT_PUBLIC_SUPABASE_URL,
+#             NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+#             NEXT_PUBLIC_SENTRY_DSN (optional), PLESK_SFTP_HOST, PLESK_SFTP_USER,
+#             PLESK_SFTP_PORT (optional, 22), PLESK_APP_DIR (optional, tamurt-jobs)
+#   secrets   PLESK_SFTP_PASSWORD, PLESK_KNOWN_HOSTS
+# The build needs no server secret: they stay in the Plesk panel (Node.js → custom variables).
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type "production" to deploy the public site
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    name: Branch and confirmation
+    runs-on: ubuntu-latest
+    steps:
+      - name: main only, explicit confirmation
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::Production is deployed from main only."; exit 1; }
+          [ "$CONFIRM" = "production" ] || { echo "::error::Type \"production\" to confirm."; exit 1; }
+
+  ci:
+    needs: guard
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Build and deploy to the Plesk hosting
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: production
+      url: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+    env:
+      APP_ENV: production
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+      NEXT_PUBLIC_SENTRY_DSN: ${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+      PLESK_SFTP_HOST: ${{ vars.PLESK_SFTP_HOST }}
+      PLESK_SFTP_USER: ${{ vars.PLESK_SFTP_USER }}
+      PLESK_SFTP_PORT: ${{ vars.PLESK_SFTP_PORT || '22' }}
+      PLESK_APP_DIR: ${{ vars.PLESK_APP_DIR || 'tamurt-jobs' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Public launch only with complete legal texts (content/legal/publisher.json, docs/JURIDIQUE.md).
+      - name: Legal texts complete
+        run: npm run legal:check
+      - name: Build the standalone server (no secret)
+        run: |
+          echo "APP_RELEASE=${GITHUB_SHA::12}" >> "$GITHUB_ENV"
+          APP_RELEASE="${GITHUB_SHA::12}" scripts/package-standalone.sh release.tar.gz
+      - name: SFTP client
+        run: sudo apt-get install -y -q lftp > /dev/null
+      - name: Upload, switch and check (automatic return to the previous release on failure)
+        env:
+          LFTP_PASSWORD: ${{ secrets.PLESK_SFTP_PASSWORD }}
+          PLESK_KNOWN_HOSTS: ${{ secrets.PLESK_KNOWN_HOSTS }}
+          HEALTH_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}/api/health
+        run: |
+          printf '%s\n' "$PLESK_KNOWN_HOSTS" > "$RUNNER_TEMP/plesk_known_hosts"
+          PLESK_KNOWN_HOSTS_FILE="$RUNNER_TEMP/plesk_known_hosts" deploy/plesk/bin/sftp-deploy.sh release.tar.gz "$APP_RELEASE"

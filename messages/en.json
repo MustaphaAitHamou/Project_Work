@@ -94,6 +94,7 @@
   "cookies": "Cookies",
   "cookieSettings": "Cookie settings",
   "legalNotice": "Legal notice",
+  "contact": "Contact us",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
   "notAnAgency": "Tamurt Jobs publishes job ads and transmits applications. It is not a temporary work agency, an employer or a payroll intermediary.",
   "applicationsInfo": "Anonymity, CVs and reports"
@@ -1088,12 +1089,15 @@
    "subject": "Job ad paused: {job}",
    "body": "The launch offer has ended: the job ad “{job}” is no longer visible and no longer accepts applications. The job ad and its applications are kept in your space.",
    "body2": "To put it back online, take out the subscription from the job ad page: it is reactivated as soon as the payment is confirmed. Nothing is charged without your subscription.",
-   "cta": "Reactivate the job ad"
+   "body2PaymentsClosed": "Online payment is not open yet: putting the job ad back online will be offered on its page as soon as it opens. Nothing is charged without your subscription.",
+   "cta": "Reactivate the job ad",
+   "ctaPaymentsClosed": "View the job ad"
   },
   "free_period_ending": {
    "subject": "Launch offer: free until {lastDay}",
    "body": "The Tamurt Jobs launch offer ends on {lastDay} at midnight, Paris time (in {days, plural, one {# day} other {# days}}).",
    "body2": "To keep a job ad online afterwards, take out its subscription from your space: nothing is charged before {startDay}. Without a subscription, your free job ads will be paused on {startDay}: they will no longer be visible, but neither they nor their applications will be deleted, and you can reactivate them at any time.",
+   "body2PaymentsClosed": "Online subscription is not open yet: it will be offered in your space as soon as it opens, and nothing is charged without your agreement. Without a subscription, your free job ads will be paused on {startDay}: they will no longer be visible, but neither they nor their applications will be deleted.",
    "cta": "Manage my job ads"
   },
   "account_suspended": {
@@ -1680,8 +1684,12 @@
    "publishedFreeText": "Your job ad is online and can receive applications. It is free until {lastDay} (launch offer).",
    "freeActiveTitle": "Online for free until {lastDay}",
    "freeActiveText": "To keep it online after that date, take out the subscription: nothing is charged before {startDay}. Without a subscription, it will be paused on {startDay} (neither it nor its applications will be deleted).",
+   "freeActiveTextPaymentsClosed": "Online subscription is not open yet: it will be offered on this page as soon as it opens, and nothing is charged without your agreement. Without a subscription, the job ad will be paused on {startDay} (neither it nor its applications will be deleted).",
    "freeEndedTitle": "Job ad paused: the launch offer has ended",
    "freeEndedText": "It is no longer visible and no longer accepts applications. The job ad and its applications are kept. Take out the subscription to put it back online as soon as the payment is confirmed.",
+   "freeEndedTextPaymentsClosed": "It is no longer visible and no longer accepts applications. The job ad and its applications are kept. Online payment is not open yet: putting it back online will be offered on this page as soon as it opens.",
+   "paymentsClosedTitle": "Online payment not open yet",
+   "pendingPaymentPaymentsClosed": "The job ad is saved but cannot be published yet: online payment is not open yet. Publishing will be offered on this page as soon as it opens. Nothing is charged.",
    "keepOnline": "Keep online after the offer",
    "reactivate": "Reactivate the job ad",
    "firstChargeOn": "Subscription taken out: first charge on {date}",
@@ -1890,6 +1898,7 @@
   "canceled": "Payment cancelled: the job ad has not been published. You can try again.",
   "notConfiguredTitle": "Payment unavailable",
   "notConfiguredText": "Online payment is not configured on this platform yet. Your job ad remains saved.",
+  "backToJob": "Back to the job ad",
   "returnTitle": "Payment confirmation",
   "activeTitle": "Payment confirmed: job ad published",
   "activeText": "Your job ad is online and can receive applications.",

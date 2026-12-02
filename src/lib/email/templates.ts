@@ -53,6 +53,8 @@ interface Ctx {
   p: Payload;
   url: (path: string) => string;
   locale: Locale;
+  /** Online payment is open (false on the production site before Stripe live): no invitation to subscribe. */
+  paymentsOpen: boolean;
 }
 
 const s = (v: unknown) => (v === null || v === undefined ? "" : String(v));
@@ -126,21 +128,24 @@ const DEFINITIONS: Record<EmailTemplate, (c: Ctx) => Omit<EmailContent, "locale"
     cta: { label: t("job_expired.cta"), url: url("/employer/jobs") },
   }),
   // Offre de lancement : rappel J-30 / J-7 (date de fin de la gratuité dans la charge utile).
-  free_period_ending: ({ t, p, url, locale }) => {
+  free_period_ending: ({ t, p, url, locale, paymentsOpen }) => {
     const until = s(p.free_until) || "2027-01-01T00:00:00+01:00";
     const lastDay = offerLastDay(until, locale);
     const startDay = offerFirstPaidDay(until, locale);
     return {
       subject: t("free_period_ending.subject", { lastDay }),
-      paragraphs: [t("free_period_ending.body", { lastDay, days: Math.max(1, Number(p.days_left ?? 1)) }), t("free_period_ending.body2", { startDay })],
+      paragraphs: [
+        t("free_period_ending.body", { lastDay, days: Math.max(1, Number(p.days_left ?? 1)) }),
+        paymentsOpen ? t("free_period_ending.body2", { startDay }) : t("free_period_ending.body2PaymentsClosed", { startDay }),
+      ],
       cta: { label: t("free_period_ending.cta"), url: url("/employer/jobs") },
     };
   },
   // Offre de lancement terminée : l'annonce est en pause (ni supprimée, ni prélevée).
-  free_period_ended: ({ t, p, url }) => ({
+  free_period_ended: ({ t, p, url, paymentsOpen }) => ({
     subject: t("free_period_ended.subject", { job: s(p.job_title) }),
-    paragraphs: [t("free_period_ended.body", { job: s(p.job_title) }), t("free_period_ended.body2")],
-    cta: { label: t("free_period_ended.cta"), url: url(`/employer/jobs/${s(p.job_id)}`) },
+    paragraphs: [t("free_period_ended.body", { job: s(p.job_title) }), paymentsOpen ? t("free_period_ended.body2") : t("free_period_ended.body2PaymentsClosed")],
+    cta: { label: paymentsOpen ? t("free_period_ended.cta") : t("free_period_ended.ctaPaymentsClosed"), url: url(`/employer/jobs/${s(p.job_id)}`) },
   }),
   account_suspended: ({ t, p }) => ({
     subject: t("account_suspended.subject"),
@@ -206,14 +211,14 @@ export function buildEmail(
   template: EmailTemplate,
   localeInput: string,
   payload: Payload,
-  opts: { siteUrl: string; firstName?: string | null; override?: TemplateOverride | null },
+  opts: { siteUrl: string; firstName?: string | null; override?: TemplateOverride | null; paymentsOpen?: boolean },
 ): RenderedEmail {
   const locale: Locale = (localeInput in MESSAGES ? localeInput : "fr") as Locale;
   const messages = MESSAGES[locale] as typeof fr;
   const t = createTranslator({ locale, messages, namespace: "emails" });
   const te = createTranslator({ locale, messages, namespace: "enums" });
   const url = (path: string) => new URL(`/${locale}${path.startsWith("/") ? path : `/${path}`}`, opts.siteUrl).toString();
-  const def = DEFINITIONS[template]({ t, te, p: payload, url, locale });
+  const def = DEFINITIONS[template]({ t, te, p: payload, url, locale, paymentsOpen: opts.paymentsOpen ?? true });
   const greeting = opts.firstName ? t("greeting", { name: opts.firstName }) : t("greetingNoName");
 
   let subject = def.subject;
@@ -240,7 +245,12 @@ export function buildEmail(
  * Short form of a notification for the in-app list: the e-mail's subject as title and its
  * button as link (a path of this site, in the visitor's language). Null for unknown types.
  */
-export function describeNotification(template: string, localeInput: string, payload: Payload): { title: string; href: string | null; action: string | null } | null {
+export function describeNotification(
+  template: string,
+  localeInput: string,
+  payload: Payload,
+  paymentsOpen = true,
+): { title: string; href: string | null; action: string | null } | null {
   if (!isEmailTemplate(template)) return null;
   const locale: Locale = (localeInput in MESSAGES ? localeInput : "fr") as Locale;
   const messages = MESSAGES[locale] as typeof fr;
@@ -248,7 +258,7 @@ export function describeNotification(template: string, localeInput: string, payl
   const te = createTranslator({ locale, messages, namespace: "enums" });
   const url = (path: string) => `/${locale}${path.startsWith("/") ? path : `/${path}`}`;
   try {
-    const def = DEFINITIONS[template]({ t, te, p: payload, url, locale });
+    const def = DEFINITIONS[template]({ t, te, p: payload, url, locale, paymentsOpen });
     return { title: def.subject, href: def.cta?.url ?? null, action: def.cta?.label ?? null };
   } catch {
     return null;

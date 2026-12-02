@@ -19,7 +19,7 @@ const stripe = {
   taxRates: { list: vi.fn(), create: vi.fn() },
   billingPortal: { sessions: { create: vi.fn() } },
 };
-vi.mock("@/lib/billing/stripe", () => ({ getStripe: () => stripe, stripeMode: () => "test" }));
+vi.mock("@/lib/billing/stripe", () => ({ getStripe: () => stripe, stripeMode: () => "test", paymentsOpen: () => true }));
 
 const rpc = vi.fn();
 const maybeSingle = vi.fn();

@@ -2,6 +2,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Bell } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { describeNotification } from "@/lib/email/templates";
+import { paymentsOpen } from "@/lib/billing/stripe";
 import { markNotificationsReadAction } from "@/lib/notifications/actions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,8 +14,9 @@ import { Button } from "@/components/ui/button";
 export async function NotificationsPanel() {
   const [supabase, locale, t, format] = await Promise.all([createClient(), getLocale(), getTranslations("notifications"), getFormatter()]);
   const { data } = await supabase.from("notifications").select("id, type, data, read_at, created_at").order("created_at", { ascending: false }).limit(8);
+  const journeyOpen = paymentsOpen();
   const items = (data ?? [])
-    .map((n) => ({ ...n, view: describeNotification(n.type, locale, (n.data ?? {}) as Record<string, unknown>) }))
+    .map((n) => ({ ...n, view: describeNotification(n.type, locale, (n.data ?? {}) as Record<string, unknown>, journeyOpen) }))
     .filter((n) => n.view)
     .slice(0, 6);
   const unread = items.filter((n) => !n.read_at).length;

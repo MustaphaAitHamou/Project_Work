@@ -1,4 +1,50 @@
-# GO / NO GO — Tamurt Jobs, bêta gratuite (audit du 01/12/2026)
+# GO / NO GO — Tamurt Jobs
+
+## Décision du 2 décembre 2026 (mission de mise en production sur Iglao)
+
+**NO GO pour l'ouverture publique de `tamurtjobs.com`.** Ce n'est ni le code ni les tests qui
+bloquent : la préproduction est à jour et verte. Ce qui manque relève d'informations légales
+obligatoires et d'accès que je n'ai pas. `main` n'a pas été fusionné, rien n'a été déployé sur
+Iglao, aucun paiement n'est activé.
+
+| Composant | Classement | État réel |
+| --- | --- | --- |
+| Application et tests | opérationnel | unitaires, intégration, E2E, Stripe en mode test : voir STATUS.md |
+| Préproduction (Vercel) | opérationnel | déployée à chaque commit de `claude/jobs-lancement` |
+| Hébergement Iglao | blocage externe | **offre Plesk mutualisée** identifiée (`plesk01-eu-lim1.iglao.net`) ; Node.js annoncé par Iglao ; aucun accès au panneau ; procédure et workflow Plesk prêts et testés contre un vrai serveur SFTP ([deploy/plesk/README.md](../deploy/plesk/README.md)) |
+| Domaine et HTTPS | configuration manquante | DNS chez Iglao, le domaine pointe déjà sur l'hébergement ; **aucun certificat** (Let's Encrypt à activer dans Plesk) ; ni DKIM ni DMARC |
+| Supabase production | blocage externe | projet non créé ; mon jeton est limité à la préproduction (pas de droit de lecture ni de création de projet) |
+| E-mails (Resend, SMTP Supabase) | blocage externe | aucune clé Resend ; domaine d'envoi non vérifié. Contact officiel en place : `kabylesolidepro@gmail.com` (mentions, confidentialité, CGU, pied de page, adresse de réponse des e-mails) |
+| Turnstile production | configuration manquante | widget `tamurtjobs.com` à créer (clé de site, secret dans Plesk et dans Supabase Auth) |
+| Stripe live | blocage externe | EIN en attente, compte FR non activé. **Bêta sans paiement prête** : en production sans clé live, aucun bouton de souscription, textes et e-mails exacts |
+| AdSense | implémenté | 5 blocs intégrés (`ads.enabled=false`) ; examen Google possible une fois le site public |
+| Juridique | **bloquant** | `npm run legal:check` : 6 informations manquantes (voir ci-dessous) |
+| Sauvegardes | décision nécessaire | pas de `pg_dump` sur Plesk : Supabase Pro (25 $/mois) ou scripts du dépôt exécutés ailleurs |
+| GitHub `production` | configuration manquante | environnement, variables et secrets : API bloquée pour moi |
+
+### Actions restantes, par priorité
+
+1. **Informations légales** (sans elles, aucune ouverture publique ; `npm run legal:check` bloque le workflow de production) :
+   - numéro de téléphone de Tamurt Services LLC ;
+   - nom du directeur de la publication, c'est-à-dire du représentant légal de la LLC ;
+   - numéro d'enregistrement et siège statutaire : enterprise.sos.nm.gov → Business Search → « Tamurt Services » → *Business ID* et *Registered Office / Principal Office* (une minute ; le CAPTCHA m'empêche de le faire) ;
+   - décision « LLC dirigée depuis la France ou non » avec le comptable : elle supprime ou impose le représentant UE (JURIDIQUE.md, B5) et fixe le profil fiscal.
+2. **Supabase production** :
+   - créer le projet (région Paris `eu-west-3` ; choisir Free ou Pro, voir les sauvegardes) ;
+   - puis me donner un jeton d'accès par le formulaire sécurisé. J'applique les 32 migrations et je configure l'authentification (adresse du site, redirections, modèles, SMTP, CAPTCHA). Je renseigne aussi la région dans les mentions.
+3. **Resend** :
+   - clé API par le formulaire sécurisé. J'ajoute le domaine `tamurtjobs.com` et je te donne les enregistrements DNS exacts ;
+   - tu les ajoutes dans Plesk → DNS.
+4. **Plesk** (20 min, [deploy/plesk/README.md](../deploy/plesk/README.md) § 4) : HTTPS, SFTP, Node.js 22, variables, tâches planifiées.
+5. **Cloudflare** : widget Turnstile pour `tamurtjobs.com`.
+6. **GitHub** → environnement `production` : variables et secrets listés dans le workflow **Production (Iglao Plesk)**.
+7. **Sauvegardes** : Supabase Pro (recommandé) ou scripts.
+
+Ensuite je fusionne dans `main`, je lance le workflow de production (tu l'approuves dans GitHub), puis je vérifie le site depuis Internet.
+
+---
+
+# Audit du 01/12/2026 (historique)
 
 **Verdict au 01/12 à midi : NO GO pour une ouverture publique le 2 décembre tant que les points C
 ne sont pas levés.** Le code, les tests, la préproduction et la préparation d'Iglao sont prêts. Ce

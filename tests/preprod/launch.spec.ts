@@ -29,7 +29,7 @@ test("legal pages: final texts dated 2 December 2026, publisher's Albuquerque ma
   await expect(main).not.toContainText(/SS-4/i);
 });
 
-test("BETA logo, footer bar centred, language menu with public names", async ({ preprod: page }) => {
+test("BETA logo, footer bar centred (48 px red mark), language menu with public names, official contact address", async ({ preprod: page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/fr");
   await expect(page.locator("header").getByRole("img", { name: "Tamurt Jobs BETA" }).first()).toBeVisible();
@@ -39,12 +39,13 @@ test("BETA logo, footer bar centred, language menu with public names", async ({ 
     const r = el.getBoundingClientRect();
     return { width: s.width, left: r.left, barWidth: r.width, viewport: document.documentElement.clientWidth };
   });
-  expect(mark.width).toBe("16px");
+  expect(mark.width).toBe("48px");
   expect(Math.abs(mark.left + mark.barWidth / 2 - mark.viewport / 2)).toBeLessThanOrEqual(1);
   await page.getByRole("button", { name: /Changer de langue/ }).click();
-  for (const name of ["Deutsch", "Italiano", "Português", "Nederlands (België)", "Tamazight — latin", "Tamazight — tifinagh"]) {
-    await expect(page.getByRole("menuitem", { name })).toBeVisible();
+  for (const name of ["Deutsch", "Italiano", "Português", "Nederlands (België)", "Tamazight", "ⵜⴰⵎⴰⵣⵉⵖⵜ"]) {
+    await expect(page.getByRole("menuitem", { name, exact: true })).toBeVisible();
   }
+  await expect(page.locator("footer").getByRole("link", { name: "Nous contacter" })).toHaveAttribute("href", "mailto:kabylesolidepro@gmail.com");
   await expect(page.locator("header")).not.toContainText(/\bKAB\b/);
 });
 

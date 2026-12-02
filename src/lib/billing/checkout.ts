@@ -2,11 +2,11 @@ import "server-only";
 import * as Sentry from "@sentry/nextjs";
 import type Stripe from "stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { env, isProductionDeployment, siteUrl } from "@/lib/env";
+import { env, siteUrl } from "@/lib/env";
 import { errorKey, type ErrorKey } from "@/lib/errors";
 import { getTranslations } from "next-intl/server";
 import { formatMoneyMinor } from "@/lib/format";
-import { getStripe, stripeMode } from "./stripe";
+import { getStripe, paymentsOpen } from "./stripe";
 import { conversionTrialEnd, offerFirstPaidDay } from "./offer";
 import { companyTax } from "./company-tax";
 import { taxAmountMinor, type TaxDecision } from "./tax";
@@ -39,9 +39,8 @@ export async function createJobCheckout(
   opts: { chargeConsented?: boolean; now?: Date } = {},
 ): Promise<{ ok: true; url: string } | { ok: false; error: ErrorKey }> {
   const stripe = getStripe();
-  if (!stripe) return { ok: false, error: "billing_unavailable" };
-  // Never take real payments with test keys in production (and vice versa).
-  if (isProductionDeployment() && stripeMode() !== "live") return { ok: false, error: "billing_unavailable" };
+  // Never take real payments with test keys in production (and vice versa): see paymentsOpen().
+  if (!stripe || !paymentsOpen()) return { ok: false, error: "billing_unavailable" };
 
   const admin = createAdminClient();
   const { data, error } = await admin.rpc("billing_prepare_checkout", { p_actor: actor.id, p_job_id: jobId });

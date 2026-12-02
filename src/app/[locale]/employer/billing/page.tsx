@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { requireEmployer } from "@/lib/auth/session";
 import { getMyCompany } from "@/lib/employer/queries";
 import { createClient } from "@/lib/supabase/server";
-import { getStripe } from "@/lib/billing/stripe";
+import { getStripe, paymentsOpen } from "@/lib/billing/stripe";
 import { formatDate, formatMoneyMinor } from "@/lib/format";
 import { PageHeader } from "@/components/layout/dashboard-shell";
 import { Badge } from "@/components/ui/badge";
@@ -47,7 +47,7 @@ export default async function BillingPage({ params }: { params: Promise<{ locale
   ]);
   return (
     <div className="space-y-6">
-      <PageHeader title={t("title")} description={t("description")} actions={<PortalButton disabled={!customer || !getStripe()} />} />
+      <PageHeader title={t("title")} description={t("description")} actions={<PortalButton disabled={!customer || !getStripe() || !paymentsOpen()} />} />
       <Card>
         <CardHeader>
           <CardTitle>{t("subscriptions")}</CardTitle>

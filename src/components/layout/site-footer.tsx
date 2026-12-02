@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getAdsConfig } from "@/lib/ads/config";
 import { CookieSettingsLink } from "@/components/ads/cookie-settings-link";
+import { PUBLISHER } from "@/lib/legal/publisher";
 import { Logo } from "./logo";
 
 export async function SiteFooter() {
@@ -59,6 +60,14 @@ export async function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              {/* Official contact address (content/legal/publisher.json): a plain mailto link, no form to abuse. */}
+              {col.title === t("about") && PUBLISHER.contactEmail && (
+                <li>
+                  <a href={`mailto:${PUBLISHER.contactEmail}`} className="text-brand-on/70 transition-colors hover:text-brand-on hover:underline hover:underline-offset-4">
+                    {t("contact")}
+                  </a>
+                </li>
+              )}
               {col.title === t("about") && ads.enabled && ads.mode !== "placeholder" && (
                 <li>
                   <CookieSettingsLink label={t("cookieSettings")} className="text-brand-on/70 transition-colors hover:text-brand-on" />

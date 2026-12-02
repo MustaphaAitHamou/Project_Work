@@ -2,6 +2,28 @@
 
 Ce document distingue strictement ce qui est **implémenté et vérifié par des tests**, ce qui est **implémenté mais non validé contre le service réel** (faute d'accès ou de clés depuis l'environnement de développement), et ce qui **reste à faire ou à décider**.
 
+## Mise en production : état au 02/12/2026, fin d'après-midi
+
+**Verdict : NO GO pour `tamurtjobs.com`** (détail et actions par priorité : [GO_NO_GO.md](GO_NO_GO.md)). `main` n'est pas fusionné ; rien n'est déployé sur Iglao ; aucun paiement n'est activé.
+
+| Point | État | Vérifié par |
+|---|---|---|
+| Barre du pied de page | repère rouge de **48 px**, au centre exact de l'écran ; bleu, vert et jaune inchangés | E2E `recruiter-decisions` (360, 768 et 1440 px, couleurs des pixels) ; préproduction `launch` |
+| Langues | menu : « Tamazight » (`kab`) et « ⵜⴰⵎⴰⵣⵉⵖⵜ » (`kab-tfng`) ; routes et traductions inchangées | E2E `tamazight`, `launch-final` |
+| Contact officiel | `kabylesolidepro@gmail.com` : mentions légales, confidentialité, CGU (contestation), lien « Nous contacter » du pied de page (`mailto:`, 10 langues), adresse de réponse de tous les e-mails (`EMAIL_REPLY_TO`, sinon `contactEmail`) | unitaires `legal-content` ; E2E `launch-final` |
+| AdSense | 5 blocs intégrés (`ads.slots`, migration appliquée en local et en préproduction) ; `ads.enabled=false` | lecture de la base de préproduction ; l'identifiant `tamurt-job` (9 chiffres) est à vérifier dans AdSense |
+| Bêta sans paiement | sur le site de production sans clé live, aucun bouton de souscription ni formulaire de paiement ; textes de l'annonce, e-mails de rappel et notifications sans invitation à souscrire ; partout ailleurs, le parcours reste visible pour être testé | unitaires `payments-open`, `email-render` ; E2E `production-beta` (serveur en mode production sans clé Stripe) |
+| Santé | `/api/health` renvoie aussi le commit de la version (`release`), que le déploiement attend avant de valider | unitaire `health-route` |
+| Hébergement | offre **Plesk mutualisée** identifiée (`plesk01-eu-lim1.iglao.net`) ; procédure Plesk, workflow **Production (Iglao Plesk)**, scripts SFTP avec bascule et retour arrière | scripts testés contre un vrai serveur SFTP : première version, mise à jour, échec et retour automatique, retour manuel, clé de serveur inconnue refusée |
+| Juridique | `legal:check` : 6 informations manquantes (8 auparavant) | `npm run legal:check` |
+
+| Suite (02/12, fin d'après-midi) | Résultat |
+|---|---|
+| Unitaires | 294/294 (34 fichiers) |
+| Intégration | 73/73 (11 fichiers) |
+| Bout en bout | 73 réussis, 0 échec, 14 ignorés (Stripe réel et Turnstile, exécutés à part) ; `production-beta` 1/1 en mode production |
+| Qualité | `tsc` strict, ESLint (0 erreur), `next build`, lint SQL, types générés à jour |
+
 ## Finalisation juridique et de lancement (02/12/2026)
 
 | Point | État | Vérifié par |

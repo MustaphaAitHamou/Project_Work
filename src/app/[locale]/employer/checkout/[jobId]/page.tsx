@@ -5,7 +5,9 @@ import { requireEmployer } from "@/lib/auth/session";
 import { getMyCompany } from "@/lib/employer/queries";
 import { createClient } from "@/lib/supabase/server";
 import { getJobPrice } from "@/lib/jobs/queries";
-import { getStripe } from "@/lib/billing/stripe";
+import { getStripe, paymentsOpen } from "@/lib/billing/stripe";
+import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
 import { checkoutMode } from "@/lib/billing/checkout-mode";
 import { conversionTrialEnd, offerFirstPaidDay, offerLastDay } from "@/lib/billing/offer";
 import { companyTax } from "@/lib/billing/company-tax";
@@ -39,6 +41,9 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
   const mode = checkoutMode(job, now);
   if (!mode) redirect(`/${locale}/employer/jobs/${jobId}`);
   const [price, tax] = await Promise.all([getJobPrice(loc?.country_code), companyTax(mine.company.id)]);
+  // Production before Stripe live (public beta): no payment form at all, only the explanation and
+  // a way back. Outside production without a key: the summary, with payment marked unavailable.
+  const journeyOpen = paymentsOpen();
   const billingReady = Boolean(getStripe());
   const trialEnd = mode === "convert" && job.free_until ? conversionTrialEnd(job.free_until, now) : null;
   const firstCharge = trialEnd ? offerFirstPaidDay(trialEnd, locale) : null;
@@ -71,7 +76,13 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
           <AlertDescription>{t("canceled")}</AlertDescription>
         </Alert>
       )}
-      {!billingReady && (
+      {!journeyOpen && (
+        <Alert variant="info" data-testid="payments-not-open">
+          <AlertTitle>{t("notConfiguredTitle")}</AlertTitle>
+          <AlertDescription>{t("notConfiguredText")}</AlertDescription>
+        </Alert>
+      )}
+      {journeyOpen && !billingReady && (
         <Alert variant="destructive">
           <AlertTitle>{t("notConfiguredTitle")}</AlertTitle>
           <AlertDescription>{t("notConfiguredText")}</AlertDescription>
@@ -138,12 +149,18 @@ export default async function CheckoutPage({ params, searchParams }: { params: P
             <li>{t("cancellation")}</li>
             <li>{mode === "convert" ? t("convertActivation") : t("activation")}</li>
           </ul>
-          <CheckoutForm
-            jobId={job.id}
-            disabled={!billingReady || !price || taxUnavailable}
-            chargeConsent={firstCharge && price ? t("convertConsent", { price: money(total), firstCharge }) : null}
-            submitLabel={mode === "convert" ? t("convertButton") : mode === "reactivate" ? t("reactivateButton") : t("payButton")}
-          />
+          {journeyOpen ? (
+            <CheckoutForm
+              jobId={job.id}
+              disabled={!billingReady || !price || taxUnavailable}
+              chargeConsent={firstCharge && price ? t("convertConsent", { price: money(total), firstCharge }) : null}
+              submitLabel={mode === "convert" ? t("convertButton") : mode === "reactivate" ? t("reactivateButton") : t("payButton")}
+            />
+          ) : (
+            <Button asChild variant="outline">
+              <Link href={`/employer/jobs/${job.id}`}>{t("backToJob")}</Link>
+            </Button>
+          )}
         </CardContent>
       </Card>
     </div>

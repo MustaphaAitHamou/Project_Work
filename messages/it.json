@@ -94,6 +94,7 @@
   "cookies": "Cookie",
   "cookieSettings": "Impostazioni dei cookie",
   "legalNotice": "Note legali",
+  "contact": "Contatti",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
   "notAnAgency": "Tamurt Jobs pubblica annunci e trasmette candidature. Non è un'agenzia per il lavoro interinale, né un datore di lavoro, né un intermediario per il pagamento degli stipendi.",
   "applicationsInfo": "Anonimato, CV e segnalazioni"
@@ -1088,12 +1089,15 @@
    "subject": "Annuncio in pausa: {job}",
    "body": "L'offerta di lancio è terminata: l'annuncio «{job}» non è più visibile e non accetta più candidature. L'annuncio e le sue candidature restano conservati nella tua area.",
    "body2": "Per rimetterlo online, sottoscrivi l'abbonamento dalla pagina dell'annuncio: viene riattivato appena il pagamento è confermato. Senza il tuo abbonamento non viene addebitato nulla.",
-   "cta": "Riattiva l'annuncio"
+   "body2PaymentsClosed": "Il pagamento online non è ancora disponibile: la ripubblicazione ti sarà proposta sulla pagina dell'annuncio appena sarà attivo. Senza il tuo abbonamento non viene addebitato nulla.",
+   "cta": "Riattiva l'annuncio",
+   "ctaPaymentsClosed": "Vedi l'annuncio"
   },
   "free_period_ending": {
    "subject": "Offerta di lancio: gratis fino al {lastDay}",
    "body": "L'offerta di lancio di Tamurt Jobs termina il {lastDay} a mezzanotte, ora di Parigi (tra {days, plural, one {# giorno} other {# giorni}}).",
    "body2": "Per mantenere online un annuncio dopo questa data, sottoscrivi il suo abbonamento dalla tua area: nulla viene addebitato prima del {startDay}. Senza abbonamento, i tuoi annunci gratuiti saranno messi in pausa il {startDay}: non saranno più visibili, ma né loro né le loro candidature saranno eliminati, e potrai riattivarli in qualsiasi momento.",
+   "body2PaymentsClosed": "L'abbonamento online non è ancora disponibile: ti sarà proposto nella tua area appena sarà attivo, e nulla viene addebitato senza il tuo consenso. Senza abbonamento, i tuoi annunci gratuiti saranno messi in pausa il {startDay}: non saranno più visibili, ma né loro né le loro candidature saranno eliminati.",
    "cta": "Gestisci i miei annunci"
   },
   "account_suspended": {
@@ -1680,8 +1684,12 @@
    "publishedFreeText": "Il tuo annuncio è online e può ricevere candidature. È gratuito fino al {lastDay} (offerta di lancio).",
    "freeActiveTitle": "Online gratis fino al {lastDay}",
    "freeActiveText": "Per mantenerlo online dopo questa data, sottoscrivi l'abbonamento: nulla viene addebitato prima del {startDay}. Senza abbonamento, sarà messo in pausa il {startDay} (né l'annuncio né le sue candidature saranno eliminati).",
+   "freeActiveTextPaymentsClosed": "L'abbonamento online non è ancora disponibile: ti sarà proposto su questa pagina appena sarà attivo, e nulla viene addebitato senza il tuo consenso. Senza abbonamento, l'annuncio sarà messo in pausa il {startDay} (né l'annuncio né le sue candidature saranno eliminati).",
    "freeEndedTitle": "Annuncio in pausa: l'offerta di lancio è terminata",
    "freeEndedText": "Non è più visibile e non accetta più candidature. L'annuncio e le sue candidature sono conservati. Sottoscrivi l'abbonamento per rimetterlo online appena il pagamento sarà confermato.",
+   "freeEndedTextPaymentsClosed": "Non è più visibile e non accetta più candidature. L'annuncio e le sue candidature sono conservati. Il pagamento online non è ancora disponibile: la ripubblicazione ti sarà proposta su questa pagina appena sarà attivo.",
+   "paymentsClosedTitle": "Pagamento online non ancora disponibile",
+   "pendingPaymentPaymentsClosed": "L'annuncio è salvato, ma non può ancora essere pubblicato: il pagamento online non è ancora disponibile. La pubblicazione ti sarà proposta su questa pagina appena sarà attivo. Non ti viene addebitato nulla.",
    "keepOnline": "Mantieni online dopo l'offerta",
    "reactivate": "Riattiva l'annuncio",
    "firstChargeOn": "Abbonamento sottoscritto: primo addebito il {date}",
@@ -1890,6 +1898,7 @@
   "canceled": "Pagamento annullato: l'annuncio non è stato pubblicato. Puoi riprovare.",
   "notConfiguredTitle": "Pagamento non disponibile",
   "notConfiguredText": "Il pagamento online non è ancora configurato su questa piattaforma. Il tuo annuncio resta salvato.",
+  "backToJob": "Torna all'annuncio",
   "returnTitle": "Conferma del pagamento",
   "activeTitle": "Pagamento confermato: annuncio pubblicato",
   "activeText": "Il tuo annuncio è online e può ricevere candidature.",

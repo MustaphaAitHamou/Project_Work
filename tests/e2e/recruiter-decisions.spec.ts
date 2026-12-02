@@ -62,7 +62,7 @@ test("application lists refresh by themselves while the page is visible, without
   expect(await page.evaluate(() => (window as unknown as { __sameDocument?: boolean }).__sameDocument)).toBe(true);
 });
 
-test("footer line: blue, frank green and yellow thirds, with a 16 px red mark at the exact centre of the screen", async ({ page }) => {
+test("footer line: blue, frank green and yellow thirds, with a 48 px red mark at the exact centre of the screen", async ({ page }) => {
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/fr");
@@ -78,10 +78,10 @@ test("footer line: blue, frank green and yellow thirds, with a 16 px red mark at
       const cs = getComputedStyle(el, "::after");
       return { width: cs.width, left: cs.left, transform: cs.transform, colour: cs.backgroundColor };
     });
-    expect(mark.width).toBe("16px");
+    expect(mark.width).toBe("48px");
     expect(mark.colour).toBe("rgb(227, 38, 47)");
     const shift = Number(/matrix\(1, 0, 0, 1, (-?[\d.]+), 0\)/.exec(mark.transform)?.[1] ?? NaN);
-    expect(parseFloat(mark.left) + shift + 8).toBeCloseTo(width / 2, 0);
+    expect(parseFloat(mark.left) + shift + 24).toBeCloseTo(width / 2, 0);
     // Rendered pixels: blue on the left, frank green around the mark, red at the very centre, yellow on the right.
     const png = await page.screenshot({ clip: { x: 0, y: box!.y, width, height: box!.height } });
     const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
@@ -91,11 +91,11 @@ test("footer line: blue, frank green and yellow thirds, with a 16 px red mark at
       return `rgb(${data[i]}, ${data[i + 1]}, ${data[i + 2]})`;
     };
     expect(pixel(width * 0.1), "blue").toBe("rgb(53, 87, 232)");
-    expect(pixel(width / 2 - 14), "green before the mark").toBe("rgb(22, 163, 74)");
+    expect(pixel(width / 2 - 30), "green before the mark").toBe("rgb(22, 163, 74)");
     expect(pixel(width / 2), "red mark").toBe("rgb(227, 38, 47)");
-    expect(pixel(width / 2 - 6), "red mark, left half").toBe("rgb(227, 38, 47)");
-    expect(pixel(width / 2 + 6), "red mark, right half").toBe("rgb(227, 38, 47)");
-    expect(pixel(width / 2 + 14), "green after the mark").toBe("rgb(22, 163, 74)");
+    expect(pixel(width / 2 - 20), "red mark, left edge").toBe("rgb(227, 38, 47)");
+    expect(pixel(width / 2 + 20), "red mark, right edge").toBe("rgb(227, 38, 47)");
+    expect(pixel(width / 2 + 30), "green after the mark").toBe("rgb(22, 163, 74)");
     expect(pixel(width * 0.9), "yellow").toBe("rgb(246, 196, 69)");
   }
 });

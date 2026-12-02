@@ -32,6 +32,9 @@ test("legal notice: Tamurt Services LLC with its Albuquerque mailing address, Ig
   await expect(main).toContainText("Albuquerque, NM 87102");
   await expect(main).toContainText("Iglao, service exploité par ATM");
   await expect(main).toContainText("F85 Quartier Le Pont, 07580 Saint-Pons, France");
+  // Official contact address of Tamurt Jobs, also reachable from the footer of every page.
+  await expect(main).toContainText("kabylesolidepro@gmail.com");
+  await expect(page.locator("footer").getByRole("link", { name: "Nous contacter" })).toHaveAttribute("href", "mailto:kabylesolidepro@gmail.com");
   await expect(main).not.toContainText(/SS-4/i);
   expect(privatePlaceMentions(await main.innerText())).toBe(0);
   // Internal links of the legal pages lead to existing pages.
@@ -81,8 +84,8 @@ test("interface languages: German, Italian, Portuguese and Belgian Dutch, legal 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/fr");
   await page.getByRole("button", { name: /Changer de langue/ }).click();
-  for (const name of ["Français", "English", "Español", "Deutsch", "Italiano", "Português", "Nederlands (België)", "العربية", "Tamazight — latin", "Tamazight — tifinagh"]) {
-    await expect(page.getByRole("menuitem", { name })).toBeVisible();
+  for (const name of ["Français", "English", "Español", "Deutsch", "Italiano", "Português", "Nederlands (België)", "العربية", "Tamazight", "ⵜⴰⵎⴰⵣⵉⵖⵜ"]) {
+    await expect(page.getByRole("menuitem", { name, exact: true })).toBeVisible();
   }
 });
 
