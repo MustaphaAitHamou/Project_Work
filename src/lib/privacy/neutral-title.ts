@@ -3,9 +3,10 @@
  * « Développeur web » deviennent tous deux « Développement web ». Le domaine et le niveau sont
  * conservés ; rien n'est ajouté.
  *
- * Prudent : la transformation ne s'applique que si le reste de l'intitulé ne contient pas de mot
- * accordé (« Directrice commerciale » resterait sinon « Direction commerciale » mais « Directeur
- * commercial » donnerait « Direction commercial »). Dans le doute, l'intitulé est laissé tel quel.
+ * Prudent : un adjectif connu qui suivait le nom s'accorde avec le domaine (« Directeur
+ * commercial » et « Directrice commerciale » donnent tous deux « Direction commerciale ») ; si le
+ * reste de l'intitulé contient un autre mot qui pourrait être accordé, l'intitulé est laissé tel
+ * quel.
  * Ne s'applique qu'à l'affichage aux recruteurs pendant la phase anonyme : le profil du candidat,
  * ses diplômes et son CV ne sont pas modifiés.
  */
