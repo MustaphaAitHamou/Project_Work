@@ -19,7 +19,8 @@
 
 Langues :
 - les textes existent en français et en anglais ;
-- l'espagnol s'affiche en anglais et l'arabe en français, avec un avis de langue à l'écran.
+- l'espagnol s'affiche en anglais ; l'arabe et le tamazight (écriture latine et tifinagh)
+  s'affichent en français, avec un avis de langue à l'écran.
 
 L'identité de la société vient de tamurtshopping.com (lu le 02/12/2026) :
 - « Tamurt Services LLC est actuellement en cours de constitution dans l'État du Nouveau-Mexique » ;

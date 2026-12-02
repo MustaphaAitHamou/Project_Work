@@ -29,7 +29,7 @@ Les tests d'intégration et E2E s'exécutent contre une pile Supabase locale ré
 | Barre de couleurs du pied de page (bleu, vert plus foncé, jaune, marque rouge au centre) | fait, déployé | bout en bout, captures 360 px et 1440 px |
 | Tamazight en écriture latine (`/kab`) et en tifinagh (`/kab-tfng`) | fait ; relecture native à prévoir | unitaires (transcription, alignement des fichiers, dates), bout en bout et accessibilité — [TRADUCTION_TAMAZIGHT.md](TRADUCTION_TAMAZIGHT.md) |
 | Textes juridiques mis à jour, nouvelle page « Candidatures anonymes, CV et signalements » | rédigé, **non validé juridiquement** | [JURIDIQUE.md](JURIDIQUE.md) |
-| Secret de contournement Vercel : nouveau secret, webhook Stripe de test et tests de préproduction basculés, GitHub Actions lit le secret en vigueur dans Vercel | fait ; ancien secret révoqué en fin de session | événement Stripe de test reçu et traité ; tests de préproduction : 9 réussis, 4 ignorés (sans objet avec les vraies clés Turnstile) |
+| Secret de contournement Vercel : nouveau secret, webhook Stripe de test et tests de préproduction basculés, GitHub Actions lit le secret en vigueur dans Vercel | fait ; ancien secret révoqué le 02/12 (refusé par la préproduction depuis) ; secret GitHub de secours à supprimer ou remplacer par le propriétaire | événement Stripe de test reçu et traité ; tests de préproduction : 9 réussis, 4 ignorés (sans objet avec les vraies clés Turnstile) |
 | Clé Turnstile de Vercel différente de celle de Supabase | **à corriger par le propriétaire** | empreintes SHA-256 (sans valeur affichée) — [SECURITY.md](SECURITY.md) |
 
 ## Audit technique du 01/12/2026

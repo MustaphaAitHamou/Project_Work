@@ -79,18 +79,21 @@ journaux ou les rapports.
 | Dépendance | Rôle | État au 02/12 |
 | --- | --- | --- |
 | Webhook Stripe **test** `we_1Ufs9nQmA2ZdgvXIpX82HF6I` (paramètre `x-vercel-protection-bypass` de l'adresse) | livraison des événements Stripe de test à la préproduction | adresse mise à jour par l'API Stripe (mode test seulement) ; livraison vérifiée par un événement réel (`checkout.session.expired`, reçu et traité) |
-| GitHub Actions (`scripts/vercel-deploy-preprod.sh`) | contrôle de santé et de non-indexation après déploiement | lit désormais le secret en vigueur dans le projet Vercel avec `VERCEL_TOKEN`, masqué dans les journaux : plus rien à copier dans GitHub à chaque rotation. Le secret GitHub `VERCEL_AUTOMATION_BYPASS_SECRET` ne sert plus que de secours |
+| GitHub Actions (`scripts/vercel-deploy-preprod.sh`) | contrôle de santé et de non-indexation après déploiement | lit désormais le secret en vigueur dans le projet Vercel avec `VERCEL_TOKEN`, masqué dans les journaux : plus rien à copier dans GitHub à chaque rotation. Le secret GitHub `VERCEL_AUTOMATION_BYPASS_SECRET` (environnement « preprod ») ne sert plus que de secours ; il contient encore l'ancienne valeur, révoquée : **à supprimer ou à remplacer par le propriétaire** |
 | Fichier local `preprod-access.local.txt` (non versionné) | tests de préproduction, `scripts/preprod-run-cron.mjs` | mis à jour ; tests de préproduction : 9 réussis, 4 ignorés (vraies clés Turnstile, contrôle manuel) |
-| Variable système des déploiements (`isEnvVar`) | non utilisée par le code de l'application | — |
+| Variable système des déploiements (`isEnvVar`) | non utilisée par le code de l'application | portée par le nouveau secret depuis le 02/12 : Vercel exige qu'un secret la porte avant d'en révoquer un autre |
 
-L'ancien secret est **révoqué** une fois le dernier déploiement de la session vérifié (voir
-STATUS.md).
+L'ancien secret a été **révoqué le 02/12/2026**, après vérification du déploiement : la
+préproduction le refuse depuis (redirection vers la connexion Vercel), le nouveau est accepté et
+les tests de préproduction passent avec lui seul.
 
 Prochaine rotation :
 1. Générer le nouveau secret dans Vercel (Settings → Deployment Protection → Protection Bypass
    for Automation), ou par l'API.
 2. Mettre à jour l'adresse du webhook Stripe et le fichier local.
-3. Révoquer l'ancien secret. Rien à changer dans GitHub.
+3. Donner au nouveau secret le rôle de variable des déploiements (`update` avec `isEnvVar`), puis
+   révoquer l'ancien : Vercel refuse la révocation du secret qui porte ce rôle. Rien à changer
+   dans GitHub.
 
 ### Turnstile : clés à aligner
 
