@@ -96,7 +96,8 @@
   "cookieSettings": "Paramètres des cookies",
   "legalNotice": "Mentions légales",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
-  "notAnAgency": "Tamurt Jobs publie des annonces et transmet des candidatures. Ce n'est ni une agence d'intérim, ni un employeur, ni un intermédiaire de paiement des salaires."
+  "notAnAgency": "Tamurt Jobs publie des annonces et transmet des candidatures. Ce n'est ni une agence d'intérim, ni un employeur, ni un intermédiaire de paiement des salaires.",
+  "applicationsInfo": "Anonymat, CV et signalements"
  },
  "auth": {
   "email": "Adresse e-mail",
@@ -1006,7 +1007,8 @@
    "employer-terms": "Conditions commerciales recruteurs",
    "privacy": "Politique de confidentialité",
    "cookies": "Politique cookies",
-   "notice": "Mentions légales"
+   "notice": "Mentions légales",
+   "applications": "Candidatures anonymes, CV et signalements"
   },
   "draftBanner": "Projet de document à faire valider par un professionnel du droit avant mise en production. Il ne constitue pas une garantie de conformité.",
   "fallbackNotice": "Ce document n'est pas encore disponible dans votre langue. Langue d'affichage : {language}."
@@ -2467,7 +2469,8 @@
    "previewEmpty": "Rien à afficher : les recruteurs verront uniquement votre profil professionnel.",
    "blocked": "Validation impossible : des coordonnées ou des données personnelles restent visibles. Corrigez le texte puis validez à nouveau.",
    "confirmNeeded": "{count, plural, one {Texte enregistré, pas encore validé : un élément ressemble à un nom de personne. Corrigez-le ou confirmez qu'il ne s'agit pas d'un nom, puis validez à nouveau.} other {Texte enregistré, pas encore validé : # éléments ressemblent à des noms de personnes. Corrigez-les ou confirmez qu'il ne s'agit pas de noms, puis validez à nouveau.}}",
-   "checkFailed": "La vérification n'a pas pu être faite (votre fichier n'a pas pu être relu). Réessayez dans un instant : la version n'est pas validée tant que la vérification n'a pas abouti."
+   "checkFailed": "La vérification n'a pas pu être faite (votre fichier n'a pas pu être relu). Réessayez dans un instant : la version n'est pas validée tant que la vérification n'a pas abouti.",
+   "learnMore": "Comment fonctionnent l'anonymisation et ses contrôles"
   },
   "cvView": {
    "sections": {

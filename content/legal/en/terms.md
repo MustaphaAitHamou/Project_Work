@@ -1,6 +1,6 @@
 # Terms of use
 
-**Draft of 6 November 2026 — to be reviewed by legal counsel in every country where the service is opened. Text in square brackets must be completed or validated.**
+**Draft of 6 November 2026, updated on 2 December 2026 (anonymised CV, application tracking, reports) — to be reviewed by legal counsel in every country where the service is opened. This text has not been legally validated. Text in square brackets must be completed or validated.**
 
 ## 1. Purpose
 
@@ -45,15 +45,26 @@ Candidates may upload CVs in PDF or DOCX format (4 MB maximum). Files are analys
 
 No photo is requested. Candidates are invited not to include in their CV data unrelated to the job sought (for example: origin, opinions, health, family situation, national identification number).
 
+**Anonymised version of the CV.** For preselection, the Platform produces a text version of the CV, without photo, file name or metadata. It automatically masks the personal data it detects:
+- names, including those written in the CV when they differ from the account's;
+- contact details, links and address;
+- date of birth, age, gender, nationality and family status.
+
+Candidates read this version through, correct it and approve it. At approval, the server checks the text again:
+- a direct identifier still visible (e-mail address, phone number, link, "Name: …" line) prevents approval;
+- an item that looks like a person's name must be corrected, or explicitly confirmed by the candidate as not being a name.
+
+Only a version approved after these checks is shown to recruiters. This masking greatly reduces the risk of identification, but **it cannot be 100% guaranteed**: a rare job title or a small employer may be enough to point to someone. Candidates remain responsible for reading their version and for not putting back anything that could identify them. When the checks change, a version approved earlier may be submitted to the candidate again; it is then no longer shown to recruiters until it is approved again, and the candidate is told. See [Anonymous applications, CVs and reports](/en/legal/applications).
+
 ### 4.3 One-click application
 
-Before the first application, candidates are informed of the data transmitted and give their agreement. For each application, the Platform transmits **only to the company that published the offer**: the profile information at the time of the application and the chosen CV.
+Before the first application, candidates are informed of the data transmitted and give their agreement. For each application, the Platform transmits **only to the company that published the offer**, under an alias specific to that application: the professional profile at the time of the application and, if the candidate approved it, the anonymised version of their CV. Their identity, contact details and original CV are disclosed to the company only if the candidate accepts its request to lift anonymity; declining does not reject the application, and the candidate may withdraw their agreement afterwards.
 
 A company never has access to all the profiles or CVs on the Platform: only to the applications received for its own offers.
 
 ### 4.4 Application tracking
 
-Candidates see the status of each of their applications. The "viewed" status only appears once a member of the company has actually opened the application. Candidates may withdraw an application; the company then no longer has access to it.
+Candidates see the status of each of their applications. The "viewed" status only appears once a member of the company has actually opened the application. The "shortlisted", "not selected" and "hired" statuses are declared by the company. "Hired" means that the company states it has decided to hire the candidate for this position; Tamurt Jobs is not a party to the employment contract and does not verify this statement. Candidates may withdraw an application; the company then no longer has access to it.
 
 ### 4.5 No messaging
 
@@ -78,7 +89,7 @@ Offers are subject to automated checks that **flag** potentially discriminatory 
 
 ### 5.3 Reports
 
-Any visitor may report an offer they consider unlawful or contrary to the Terms, with or without an account. Reports are reviewed by the moderation team, which records its decision. The reporter is told of the decision by e-mail, at their account address or at the address they gave in the form. [TO VALIDATE: obligations under Regulation (EU) 2022/2065 (Digital Services Act) and local laws, in particular informing the company concerned, time limits and means of redress.]
+Any visitor may report an offer they consider unlawful or contrary to the Terms, with or without an account, using the "Report" link on every offer. The report gives the reason and, if the reporter wishes, an e-mail address. Reports are reviewed by a member of the moderation team, never decided automatically, and the decision is recorded with its reasons. The reporter is told of the decision by e-mail, at their account address or at the address they gave in the form. When an offer is refused or suspended, the company is told, with the reasons for the decision, and may contest it by replying to the notification. Manifestly abusive reports may be dismissed. [TO VALIDATE: obligations under Regulation (EU) 2022/2065 (Digital Services Act) and local laws, in particular informing the company concerned, time limits and means of redress.]
 
 ## 6. Ranking of offers
 

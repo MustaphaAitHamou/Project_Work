@@ -32,6 +32,7 @@ export async function SiteFooter() {
         { href: "/legal/terms", label: t("terms") },
         { href: "/legal/employer-terms", label: t("employerTerms") },
         { href: "/legal/privacy", label: t("privacy") },
+        { href: "/legal/applications", label: t("applicationsInfo") },
         { href: "/legal/cookies", label: t("cookies") },
         { href: "/legal/notice", label: t("legalNotice") },
       ],

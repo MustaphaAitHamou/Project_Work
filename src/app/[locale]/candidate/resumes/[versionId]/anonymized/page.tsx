@@ -69,6 +69,11 @@ export default async function AnonymizedCvPage({ params }: { params: Promise<{ l
         <ShieldAlert aria-hidden />
         <AlertDescription>
           <p>{t("cv.warning")}</p>
+          <p className="mt-1">
+            <Link href="/legal/applications" className="font-medium underline">
+              {t("cv.learnMore")}
+            </Link>
+          </p>
           {status !== "pending" && <p className="mt-1 font-medium">{t("cv.summary", { count: masked })}</p>}
         </AlertDescription>
       </Alert>

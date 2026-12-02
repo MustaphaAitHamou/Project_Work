@@ -1,12 +1,12 @@
 # Cookie policy
 
-**Draft of 6 November 2026, updated on 25 November 2026 (advertising) — to be validated (ePrivacy Directive and national transpositions, PECR in the United Kingdom, Swiss FADP, Canadian laws). Text in square brackets must be completed or validated.**
+**Draft of 6 November 2026, updated on 25 November 2026 (advertising) and on 2 December 2026 (current state of advertising) — to be validated (ePrivacy Directive and national transpositions, PECR in the United Kingdom, Swiss FADP, Canadian laws). This text has not been legally validated. Text in square brackets must be completed or validated.**
 
 ## Principle
 
 Tamurt Jobs uses **no audience-measurement or social-network cookies**. Cookies and storage that are **strictly necessary** for the service, or for a feature you explicitly request, do not require prior consent. [TO VALIDATE: "strictly necessary" qualification of each tracker.]
 
-**Advertising.** Public pages (home, job search, job pages, company pages) may show ads served by **Google AdSense**. Google and its partners only set or read advertising cookies and identifiers **with your consent**, collected by Google's consent management platform, certified and integrated with the IAB Transparency and Consent Framework (TCF). Without your consent, only non-personalised or limited ads may be shown. No ads appear in the candidate, recruiter and administration areas, nor on sign-in, payment and legal pages. Your account data, your CV and your applications are never shared with advertising networks. [TO VALIDATE: wording, list of partners shown by the consent platform, retention of choices.]
+**Advertising.** *State on 2 December 2026: no advertising is shown; no advertising cookie is set. The paragraphs below will only apply once advertising is enabled, which remains subject to the owner's agreement and to Google's approval of the site.* Public pages (home, job search, job pages, company pages) may show ads served by **Google AdSense**. Google and its partners only set or read advertising cookies and identifiers **with your consent**, collected by Google's consent management platform, certified and integrated with the IAB Transparency and Consent Framework (TCF). Without your consent, only non-personalised or limited ads may be shown. No ads appear in the candidate, recruiter and administration areas, nor on sign-in, payment and legal pages. Your account data, your CV and your applications are never shared with advertising networks. [TO VALIDATE: wording, list of partners shown by the consent platform, retention of choices.]
 
 If audience-measurement tools or other trackers were added, this policy would be updated and a consent mechanism would be put in place before they are activated.
 

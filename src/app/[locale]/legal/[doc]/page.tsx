@@ -9,7 +9,7 @@ import { AlertTriangle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { getLanguageNamer } from "@/lib/i18n/names-server";
 
-const DOCS = ["terms", "employer-terms", "privacy", "cookies", "notice"] as const;
+const DOCS = ["terms", "employer-terms", "privacy", "cookies", "notice", "applications"] as const;
 type Doc = (typeof DOCS)[number];
 
 /** Draft texts exist in French and English; Spanish falls back to English, Arabic to French. */

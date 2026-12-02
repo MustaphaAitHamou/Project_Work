@@ -1,10 +1,10 @@
 # Politique de confidentialité
 
-**Projet du 6 novembre 2026 — à faire valider par un conseil spécialisé en protection des données pour chaque pays ouvert (RGPD, UK GDPR, LPD suisse, LPRPDE et Loi 25 au Québec, loi algérienne 18-07, lois des États américains). Les passages entre crochets sont à compléter ou à valider.**
+**Projet du 6 novembre 2026, mis à jour le 2 décembre 2026 (responsable de traitement, contrôles de la version anonymisée du CV) — à faire valider par un conseil spécialisé en protection des données pour chaque pays ouvert (RGPD, UK GDPR, LPD suisse, LPRPDE et Loi 25 au Québec, loi algérienne 18-07, lois des États américains). Ce texte n'a pas été validé juridiquement. Les passages entre crochets sont à compléter ou à valider.**
 
 ## 1. Qui traite vos données ?
 
-Le responsable de traitement est **Tamurt Services LLC**, [À COMPLÉTER : forme, État d'immatriculation, numéro, adresse]. Contact pour toute question relative à vos données : [À COMPLÉTER : adresse e-mail dédiée].
+Le responsable de traitement est **Tamurt Services LLC**, société à responsabilité limitée de droit américain (*Limited Liability Company*) de l'État du Nouveau-Mexique, aux États-Unis [À CONFIRMER : numéro et date d'enregistrement auprès du Secrétariat d'État du Nouveau-Mexique] ; numéro fiscal fédéral (EIN) en cours d'attribution par l'administration fiscale américaine (IRS) ; [À COMPLÉTER : adresse postale]. Contact pour toute question relative à vos données : [À COMPLÉTER : adresse e-mail dédiée].
 
 [À VALIDER : désignation d'un représentant dans l'Union européenne (article 27 du RGPD), au Royaume-Uni et en Suisse, et d'un délégué à la protection des données ; coordonnées à indiquer ici.]
 
@@ -17,7 +17,7 @@ Pour les candidatures qu'elles reçoivent, les **entreprises recruteuses** sont 
 | Compte | e-mail, prénom, nom, langue, préférences de notification, dates de création et de connexion ; mot de passe stocké sous forme hachée par le service d'authentification | tous les utilisateurs |
 | Profil candidat | titre, résumé, compétences, langues, années d'expérience, expériences, formations, ville et pays, mobilité, préférences de contrat et de télétravail, téléphone (facultatif) | candidats |
 | CV | fichiers PDF ou DOCX, nom du fichier, taille, empreinte SHA-256, historique des versions | candidats |
-| Candidatures | alias de la candidature, copie du profil professionnel transmis (textes libres masqués), version anonymisée du CV validée par le candidat ; conservées à part : identité (prénom, nom, e-mail, téléphone, ville) et version du CV d'origine ; historique des statuts et des demandes de levée de l'anonymat, version de l'information acceptée avant transmission | candidats, recruteurs |
+| Candidatures | alias de la candidature, copie du profil professionnel transmis (textes libres masqués), version anonymisée du CV validée par le candidat et informations sur ses contrôles (version des contrôles appliqués, date, nombre d'éléments signalés comme noms possibles que le candidat a confirmés — jamais leur contenu) ; conservées à part : identité (prénom, nom, e-mail, téléphone, ville) et version du CV d'origine ; historique des statuts et des demandes de levée de l'anonymat, version de l'information acceptée avant transmission | candidats, recruteurs |
 | Recherche | offres sauvegardées, alertes (critères de recherche) | candidats |
 | Entreprise et recruteur | fonction, téléphone professionnel, qualité de représentant légal ; raison sociale, identifiants officiels, adresse du siège, site web, secteur, logo | recruteurs |
 | Vérification | résultats des registres consultés, justificatifs déposés, décision et motif | recruteurs |
@@ -32,6 +32,7 @@ Aucune photo n'est demandée. Nous vous invitons à ne pas indiquer de données 
 | Finalité | Base légale [À VALIDER] |
 |---|---|
 | Créer et gérer votre compte, fournir le service | exécution du contrat (CGU) |
+| Produire la version anonymisée de votre CV et la contrôler avant toute présentation aux recruteurs (détection automatique des noms, coordonnées et autres données personnelles) | exécution du contrat ; intérêt légitime (réduire les biais à la présélection, protéger votre identité) |
 | Transmettre votre candidature à l'entreprise de l'offre choisie | exécution du contrat et mesures précontractuelles prises à votre demande ; information préalable acceptée avant la première transmission |
 | Vous envoyer des alertes emploi | votre demande (création de l'alerte), révocable à tout moment |
 | Vérifier les entreprises, modérer les annonces, traiter les signalements | intérêt légitime (protection des candidats, prévention de la fraude et de la discrimination) et obligations légales applicables aux plateformes |
@@ -61,6 +62,7 @@ Tamurt Services LLC est établie aux États-Unis et plusieurs prestataires y son
 |---|---|
 | Compte et profil | jusqu'à la suppression du compte [À VALIDER : suppression des comptes inactifs, non implémentée à ce jour] |
 | CV | jusqu'à leur suppression par le candidat ou la suppression du compte ; les versions remplacées ou supprimées sont effacées automatiquement dès qu'aucune candidature en cours ne les utilise |
+| Version anonymisée du CV et informations sur ses contrôles | même durée que la version du CV correspondante ; effacées avec elle |
 | Candidatures | anonymisées 24 mois après la clôture de l'offre, et au plus tard 36 mois après leur envoi (l'identité conservée à part est alors effacée) ; retirées ou supprimées : l'entreprise n'y a plus accès immédiatement ; demandes de levée de l'anonymat sans réponse : expirées après 14 jours |
 | Justificatifs de vérification | supprimés 90 jours après leur dépôt |
 | Rapports de vérification | supprimés 365 jours après leur création |
@@ -90,7 +92,7 @@ Les données sont transmises de façon chiffrée (HTTPS). Les CV et justificatif
 
 ## 9. Décisions automatisées
 
-Aucune décision produisant des effets juridiques ou vous affectant de manière significative n'est prise de façon automatisée : la Plateforme ne calcule aucun score sur les candidats et ne rejette aucune candidature. Les contrôles automatiques des annonces ne font que signaler des formulations à un modérateur humain. Le classement des offres est expliqué sur la page [Comment fonctionne le classement](/fr/how-ranking-works).
+Aucune décision produisant des effets juridiques ou vous affectant de manière significative n'est prise de façon automatisée : la Plateforme ne calcule aucun score sur les candidats et ne rejette aucune candidature. Les contrôles automatiques des annonces ne font que signaler des formulations à un modérateur humain. Le masquage automatique de la version anonymisée de votre CV n'est pas une décision vous concernant : il masque du texte que vous relisez, corrigez et validez ; un élément signalé peut être corrigé par vous ou confirmé comme n'étant pas un nom. L'intitulé de poste de votre profil peut être présenté aux recruteurs sous une forme neutre pendant la phase anonyme (par exemple « Développement web »), sans modifier votre profil. Le classement des offres est expliqué sur la page [Comment fonctionne le classement](/fr/how-ranking-works).
 
 ## 10. Cookies
 

@@ -7,7 +7,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 /** Regenerated at most hourly; only public pages and open adverts are listed. */
 export const revalidate = 3600;
 
-const STATIC_PATHS = ["", "/jobs", "/companies", "/cv", "/recruiters", "/about", "/how-ranking-works", "/legal/terms", "/legal/employer-terms", "/legal/privacy", "/legal/cookies", "/legal/notice"];
+const STATIC_PATHS = ["", "/jobs", "/companies", "/cv", "/recruiters", "/about", "/how-ranking-works", "/legal/terms", "/legal/employer-terms", "/legal/privacy", "/legal/cookies", "/legal/notice", "/legal/applications"];
 const PAGE = 1000;
 const MAX_JOBS = 10_000; // 4 languages × 10 000 adverts stays under the 50 000 URLs limit of one sitemap
 

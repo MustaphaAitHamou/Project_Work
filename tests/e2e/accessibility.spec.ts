@@ -52,7 +52,7 @@ test.beforeEach(async () => {
   await resetRateLimits();
 });
 
-const PUBLIC_PAGES = ["", "/jobs", "/jobs?q=maintenance", "/companies", "/recruiters", "/cv", "/about", "/how-ranking-works", "/login", "/signup", "/signup/employer", "/legal/privacy"];
+const PUBLIC_PAGES = ["", "/jobs", "/jobs?q=maintenance", "/companies", "/recruiters", "/cv", "/about", "/how-ranking-works", "/login", "/signup", "/signup/employer", "/legal/privacy", "/legal/applications"];
 
 for (const locale of ["fr", "ar"] as const) {
   test(`public pages have no detectable WCAG A/AA violation (${locale})`, async ({ page }) => {

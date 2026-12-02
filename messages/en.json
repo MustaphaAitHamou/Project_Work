@@ -96,7 +96,8 @@
   "cookieSettings": "Cookie settings",
   "legalNotice": "Legal notice",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
-  "notAnAgency": "Tamurt Jobs publishes job ads and transmits applications. It is not a temporary work agency, an employer or a payroll intermediary."
+  "notAnAgency": "Tamurt Jobs publishes job ads and transmits applications. It is not a temporary work agency, an employer or a payroll intermediary.",
+  "applicationsInfo": "Anonymity, CVs and reports"
  },
  "auth": {
   "email": "E-mail address",
@@ -1006,7 +1007,8 @@
    "employer-terms": "Employer terms",
    "privacy": "Privacy policy",
    "cookies": "Cookie policy",
-   "notice": "Legal notice"
+   "notice": "Legal notice",
+   "applications": "Anonymous applications, CVs and reports"
   },
   "draftBanner": "Draft document to be validated by a legal professional before going live. It does not constitute a guarantee of compliance.",
   "fallbackNotice": "This document is not yet available in your language. Displayed in: {language}."
@@ -2467,7 +2469,8 @@
    "previewEmpty": "Nothing to show: recruiters will only see your professional profile.",
    "blocked": "Cannot approve: contact details or personal data are still visible. Correct the text, then approve it again.",
    "confirmNeeded": "{count, plural, one {Text saved, not approved yet: one item looks like a person's name. Correct it or confirm it is not a name, then approve again.} other {Text saved, not approved yet: # items look like people's names. Correct them or confirm they are not names, then approve again.}}",
-   "checkFailed": "The check could not be completed (your file could not be read again). Please try again in a moment: the version is not approved until the check succeeds."
+   "checkFailed": "The check could not be completed (your file could not be read again). Please try again in a moment: the version is not approved until the check succeeds.",
+   "learnMore": "How anonymisation and its checks work"
   },
   "cvView": {
    "sections": {

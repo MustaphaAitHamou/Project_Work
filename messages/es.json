@@ -96,7 +96,8 @@
   "cookieSettings": "Configuración de cookies",
   "legalNotice": "Aviso legal",
   "copyright": "© {year} Tamurt Services LLC — Tamurt Jobs",
-  "notAnAgency": "Tamurt Jobs publica anuncios y transmite candidaturas. No es una empresa de trabajo temporal, ni un empleador, ni un intermediario de pago de salarios."
+  "notAnAgency": "Tamurt Jobs publica anuncios y transmite candidaturas. No es una empresa de trabajo temporal, ni un empleador, ni un intermediario de pago de salarios.",
+  "applicationsInfo": "Anonimato, CV y denuncias"
  },
  "auth": {
   "email": "Correo electrónico",
@@ -1006,7 +1007,8 @@
    "employer-terms": "Condiciones comerciales para reclutadores",
    "privacy": "Política de privacidad",
    "cookies": "Política de cookies",
-   "notice": "Aviso legal"
+   "notice": "Aviso legal",
+   "applications": "Candidaturas anónimas, CV y denuncias"
   },
   "draftBanner": "Borrador de documento que debe validar un profesional del derecho antes de su puesta en producción. No constituye una garantía de cumplimiento.",
   "fallbackNotice": "Este documento aún no está disponible en su idioma. Idioma mostrado: {language}."
@@ -2467,7 +2469,8 @@
    "previewEmpty": "Nada que mostrar: las empresas solo verán tu perfil profesional.",
    "blocked": "No se puede validar: siguen visibles datos de contacto o datos personales. Corrige el texto y valídalo de nuevo.",
    "confirmNeeded": "{count, plural, one {Texto guardado, aún sin validar: un elemento parece un nombre de persona. Corrígelo o confirma que no es un nombre y vuelve a validar.} other {Texto guardado, aún sin validar: # elementos parecen nombres de personas. Corrígelos o confirma que no son nombres y vuelve a validar.}}",
-   "checkFailed": "No se pudo completar la comprobación (no se pudo volver a leer tu archivo). Inténtalo de nuevo en un momento: la versión no queda validada hasta que la comprobación termine."
+   "checkFailed": "No se pudo completar la comprobación (no se pudo volver a leer tu archivo). Inténtalo de nuevo en un momento: la versión no queda validada hasta que la comprobación termine.",
+   "learnMore": "Cómo funcionan la anonimización y sus comprobaciones"
   },
   "cvView": {
    "sections": {

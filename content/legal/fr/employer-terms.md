@@ -1,6 +1,6 @@
 # Conditions commerciales recruteurs
 
-**Projet du 6 novembre 2026, complété le 28 novembre 2026 (offre de lancement, article 3) — à faire valider par un conseil juridique (droit commercial, consommation, fiscalité et protection des données) dans chaque pays où la publication payante est ouverte. Les passages entre crochets sont à compléter ou à valider.**
+**Projet du 6 novembre 2026, complété le 28 novembre 2026 (offre de lancement, article 3) et le 2 décembre 2026 (présélection anonyme, décision d'embauche, articles 6 et 8). Ce texte n'a pas été validé juridiquement ; il est à faire valider par un conseil juridique (droit commercial, consommation, fiscalité et protection des données) dans chaque pays où la publication payante est ouverte. Les passages entre crochets sont à compléter ou à valider.**
 
 Les présentes conditions commerciales (« Conditions ») s'appliquent aux entreprises qui publient des offres d'emploi sur Tamurt Jobs. Elles complètent les [conditions générales d'utilisation](/fr/legal/terms). Le service est fourni par Tamurt Services LLC (voir les [mentions légales](/fr/legal/notice)).
 
@@ -61,6 +61,8 @@ L'entreprise est seule responsable du contenu de ses annonces, qui doivent :
 - permettre la candidature **sur Tamurt Jobs**, sans redirection vers un autre site, une messagerie ou un numéro de téléphone pour postuler ;
 - respecter les règles de langue et les mentions obligatoires du pays concerné. [À VALIDER par pays.]
 
+L'intitulé et le texte de l'annonce sont publiés tels que l'entreprise les a saisis : Tamurt Jobs ne les réécrit pas. Il appartient à l'entreprise de choisir des formulations conformes aux règles de non-discrimination du pays du poste, par exemple un intitulé neutre ou mentionnant les deux genres (« Développeur ou développeuse »).
+
 Des contrôles automatiques **signalent** à un modérateur humain les formulations potentiellement discriminatoires ou les demandes de candidature hors plateforme ; ils ne refusent jamais une annonce. Toute modification d'une annonce publiée peut entraîner un nouvel examen. Le modérateur peut approuver, refuser ou suspendre une annonce ; la décision est motivée et notifiée par e-mail. Un refus ou une suspension arrête le renouvellement de l'abonnement à la fin de la période en cours.
 
 Tout visiteur peut signaler une annonce. Les signalements sont examinés par l'équipe de modération.
@@ -73,7 +75,7 @@ En cas d'échec d'un renouvellement, l'entreprise est prévenue par e-mail. L'an
 
 ### 8.1 Accès limité
 
-L'entreprise reçoit **uniquement** les candidatures adressées à ses propres annonces. La présélection est **anonyme** : profil professionnel au moment de la candidature et version anonymisée du CV validée par le candidat, sous un alias propre à chaque candidature. L'identité, les coordonnées et le CV d'origine ne sont communiqués que si le candidat accepte la demande de levée de l'anonymat de l'entreprise ; un refus ne vaut pas retrait de la candidature, et le candidat peut retirer son accord ultérieurement. Le masquage automatique ne garantit pas un anonymat absolu ; l'entreprise s'interdit toute tentative de réidentification d'un candidat avant son accord. Elle n'a pas accès à une base de CV ni aux profils des autres candidats. Les CV sont téléchargés au moyen de liens temporaires ; chaque téléchargement est journalisé et visible par le candidat dans l'export de ses données. L'état « consultée » est affiché au candidat uniquement lorsqu'un membre de l'entreprise a effectivement ouvert sa candidature.
+L'entreprise reçoit **uniquement** les candidatures adressées à ses propres annonces. La présélection est **anonyme** : profil professionnel au moment de la candidature et version anonymisée du CV validée par le candidat, sous un alias propre à chaque candidature. L'identité, les coordonnées et le CV d'origine ne sont communiqués que si le candidat accepte la demande de levée de l'anonymat de l'entreprise ; un refus ne vaut pas retrait de la candidature, et le candidat peut retirer son accord ultérieurement. La version anonymisée du CV n'est affichée qu'après sa validation par le candidat et les contrôles du serveur (voir les [CGU](/fr/legal/terms), article 4.2) ; à défaut, l'entreprise ne voit que le profil professionnel. Pendant cette phase, l'intitulé de poste du profil peut être présenté sous une forme neutre. Le masquage automatique ne garantit pas un anonymat absolu ; l'entreprise s'interdit toute tentative de réidentification d'un candidat avant son accord, et signale à Tamurt Jobs toute donnée identifiante qu'elle remarquerait. Elle n'a pas accès à une base de CV ni aux profils des autres candidats. Les CV sont téléchargés au moyen de liens temporaires ; chaque téléchargement est journalisé et visible par le candidat dans l'export de ses données. L'état « consultée » est affiché au candidat uniquement lorsqu'un membre de l'entreprise a effectivement ouvert sa candidature.
 
 Lorsqu'un candidat retire sa candidature ou supprime son compte, l'entreprise n'y a plus accès sur la Plateforme.
 
@@ -92,7 +94,7 @@ Sur la Plateforme, les candidatures sont anonymisées **24 mois** après la clô
 
 ### 8.3 Contact des candidats
 
-La Plateforme n'intègre **aucune messagerie**. Pour contacter un candidat, l'entreprise lui demande de lever l'anonymat, en un clic, sans message à rédiger ; elle utilise ensuite les coordonnées communiquées, pour ce recrutement uniquement. Elle met à jour l'état des candidatures (présélectionnée, non retenue, etc.), ce qui informe le candidat. Tant qu'une candidature est refusée, l'identité du candidat n'est plus affichée à l'entreprise sur la Plateforme.
+La Plateforme n'intègre **aucune messagerie**. Pour contacter un candidat, l'entreprise lui demande de lever l'anonymat, en un clic, sans message à rédiger ; elle utilise ensuite les coordonnées communiquées, pour ce recrutement uniquement. Elle met à jour l'état des candidatures (présélectionnée, refusée, embauche confirmée), ce qui informe le candidat. L'état « embauche confirmée » ne doit être utilisé que lorsque l'entreprise a réellement décidé de recruter le candidat : la Plateforme demande une confirmation avant de l'enregistrer, et le candidat en est informé par notification et par e-mail. Tant qu'une candidature est refusée, l'identité du candidat n'est plus affichée à l'entreprise sur la Plateforme.
 
 ## 9. Obligations de Tamurt Jobs
 

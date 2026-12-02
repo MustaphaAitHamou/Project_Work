@@ -1,6 +1,6 @@
 # Employer terms
 
-**Draft of 6 November 2026, completed on 28 November 2026 (launch offer, article 3) — to be reviewed by legal counsel (commercial, consumer, tax and data protection law) in every country where paid publishing is opened. Text in square brackets must be completed or validated.**
+**Draft of 6 November 2026, completed on 28 November 2026 (launch offer, article 3) and on 2 December 2026 (anonymous preselection, hiring decision, articles 6 and 8). This text has not been legally validated; it is to be reviewed by legal counsel (commercial, consumer, tax and data protection law) in every country where paid publishing is opened. Text in square brackets must be completed or validated.**
 
 These commercial terms (the "Terms") apply to companies that publish job offers on Tamurt Jobs. They supplement the [terms of use](/en/legal/terms). The service is provided by Tamurt Services LLC (see the [legal notice](/en/legal/notice)).
 
@@ -61,6 +61,8 @@ The company is solely responsible for the content of its offers, which must:
 - allow candidates to apply **on Tamurt Jobs**, without redirecting them to another website, a messaging app or a telephone number to apply;
 - comply with the language rules and mandatory information of the country concerned. [TO VALIDATE per country.]
 
+The title and text of the offer are published as the company entered them: Tamurt Jobs does not rewrite them. It is up to the company to choose wording that complies with the non-discrimination rules of the country of the position, for example a neutral title or one naming both genders.
+
 Automated checks **flag** potentially discriminatory wording or requests to apply outside the Platform to a human moderator; they never reject an offer. Any change to a published offer may trigger a new review. The moderator may approve, refuse or suspend an offer; the decision is reasoned and notified by e-mail. A refusal or suspension stops the renewal of the subscription at the end of the current period.
 
 Any visitor may report an offer. Reports are reviewed by the moderation team.
@@ -73,7 +75,7 @@ If a renewal fails, the company is informed by e-mail. The offer stays online du
 
 ### 8.1 Limited access
 
-The company **only** receives applications sent to its own offers: the profile information at the time of the application and the CV chosen by the candidate. It has no access to a CV database or to other candidates' profiles. CVs are downloaded through temporary links; each download is logged and visible to the candidate in their data export. The "viewed" status is shown to the candidate only when a member of the company has actually opened the application.
+The company **only** receives applications sent to its own offers. Preselection is **anonymous**: the professional profile at the time of the application and the anonymised version of the CV approved by the candidate, under an alias specific to each application. The anonymised CV is shown only after the candidate's approval and the server's checks (see the [Terms of use](/en/legal/terms), article 4.2); otherwise, the company only sees the professional profile. During this phase, the job title of the profile may be shown in a neutral form. Identity, contact details and the original CV are disclosed only if the candidate accepts the company's request to lift anonymity; declining does not withdraw the application, and the candidate may withdraw their agreement later. Automatic masking does not guarantee absolute anonymity; the company refrains from any attempt to re-identify a candidate before their agreement, and reports to Tamurt Jobs any identifying data it may notice. It has no access to a CV database or to other candidates' profiles. CVs are downloaded through temporary links; each download is logged and visible to the candidate in their data export. The "viewed" status is shown to the candidate only when a member of the company has actually opened the application.
 
 When a candidate withdraws their application or deletes their account, the company no longer has access to it on the Platform.
 
@@ -92,7 +94,7 @@ On the Platform, applications are anonymised **24 months** after the offer is cl
 
 ### 8.3 Contacting candidates
 
-The Platform includes **no messaging**. The company contacts candidates using the contact details in the application and updates the status of applications (shortlisted, not selected, etc.), which informs the candidate.
+The Platform includes **no messaging**. To contact a candidate, the company asks them to lift their anonymity, in one click, without writing a message; it then uses the contact details disclosed, for this recruitment only. It updates the status of applications (shortlisted, not selected, hired), which informs the candidate. The "hired" status must only be used once the company has actually decided to hire the candidate: the Platform asks for a confirmation before saving it, and the candidate is told by notification and e-mail. While an application is not selected, the candidate's identity is no longer shown to the company on the Platform.
 
 ## 9. Obligations of Tamurt Jobs
 

@@ -1,6 +1,6 @@
 # Conditions générales d'utilisation
 
-**Projet du 6 novembre 2026 — à faire valider par un conseil juridique dans chaque pays où le service est ouvert. Les passages entre crochets sont à compléter ou à valider.**
+**Projet du 6 novembre 2026, mis à jour le 2 décembre 2026 (version anonymisée du CV, suivi des candidatures, signalements) — à faire valider par un conseil juridique dans chaque pays où le service est ouvert. Ce texte n'a pas été validé juridiquement. Les passages entre crochets sont à compléter ou à valider.**
 
 ## 1. Objet
 
@@ -45,15 +45,26 @@ Le candidat peut déposer des CV aux formats PDF ou DOCX (4 Mo maximum). Les fic
 
 La photo n'est pas demandée. Le candidat est invité à ne pas inclure dans son CV de données sans lien avec l'emploi recherché (par exemple : origine, opinions, santé, situation familiale, numéro d'identification national).
 
+**Version anonymisée du CV.** Pour la présélection, la Plateforme produit à partir du CV une version texte, sans photo, ni nom de fichier, ni métadonnées. Elle y masque automatiquement les données personnelles qu'elle détecte :
+- les noms, y compris ceux écrits dans le CV lorsqu'ils diffèrent de ceux du compte ;
+- les coordonnées, liens et adresse ;
+- la date de naissance, l'âge, le genre, la nationalité et la situation familiale.
+
+Le candidat relit cette version, la corrige et la valide. Au moment de la validation, le serveur contrôle à nouveau le texte :
+- un identifiant direct encore visible (adresse e-mail, téléphone, lien, ligne « Nom : … ») empêche la validation ;
+- un élément qui ressemble à un nom de personne doit être corrigé, ou confirmé explicitement par le candidat comme n'étant pas un nom.
+
+Seule une version validée après ces contrôles est montrée aux recruteurs. Ce masquage réduit fortement le risque d'identification, mais **il ne peut pas être garanti à 100 %** : un intitulé rare ou un petit employeur peuvent suffire à orienter vers une personne. Le candidat reste responsable de relire sa version et de ne pas y réintroduire d'éléments permettant de l'identifier. Lorsque les contrôles évoluent, une version validée auparavant peut être soumise de nouveau à la validation du candidat ; elle n'est alors plus montrée aux recruteurs jusqu'à sa revalidation, et le candidat en est informé. Voir la page [Candidatures anonymes, CV et signalements](/fr/legal/applications).
+
 ### 4.3 Candidature en un clic
 
-Avant la première candidature, le candidat est informé des données transmises et donne son accord. À chaque candidature, la Plateforme transmet **uniquement à l'entreprise qui a publié l'offre** : les informations du profil au moment de la candidature et le CV choisi.
+Avant la première candidature, le candidat est informé des données transmises et donne son accord. À chaque candidature, la Plateforme transmet **uniquement à l'entreprise qui a publié l'offre**, sous un alias propre à cette candidature : le profil professionnel au moment de la candidature et, s'il l'a validée, la version anonymisée de son CV. Son identité, ses coordonnées et son CV d'origine ne sont communiqués à l'entreprise que si le candidat accepte sa demande de levée de l'anonymat ; refuser ne rejette pas la candidature, et le candidat peut retirer son accord ensuite.
 
 Une entreprise n'a jamais accès à l'ensemble des profils ou des CV de la Plateforme : seulement aux candidatures reçues sur ses propres offres.
 
 ### 4.4 Suivi des candidatures
 
-Le candidat voit l'état de chacune de ses candidatures. L'état « consultée » n'apparaît que lorsqu'un membre de l'entreprise a effectivement ouvert la candidature. Le candidat peut retirer une candidature ; l'entreprise n'y a alors plus accès.
+Le candidat voit l'état de chacune de ses candidatures. L'état « consultée » n'apparaît que lorsqu'un membre de l'entreprise a effectivement ouvert la candidature. Les états « présélectionnée », « refusée » et « embauche confirmée » sont déclarés par l'entreprise. « Embauche confirmée » signifie que l'entreprise indique avoir décidé de recruter le candidat pour ce poste ; Tamurt Jobs n'est pas partie au contrat de travail et ne vérifie pas cette déclaration. Le candidat peut retirer une candidature ; l'entreprise n'y a alors plus accès.
 
 ### 4.5 Absence de messagerie
 
@@ -78,7 +89,7 @@ Les offres sont soumises à des contrôles automatiques qui **signalent** à un 
 
 ### 5.3 Signalements
 
-Tout visiteur peut signaler une offre qu'il estime illicite ou contraire aux CGU, avec ou sans compte. Les signalements sont examinés par l'équipe de modération, qui consigne sa décision. L'auteur du signalement est informé par e-mail de la décision prise, à l'adresse de son compte ou à celle qu'il a indiquée dans le formulaire. [À VALIDER : obligations au titre du règlement (UE) 2022/2065 sur les services numériques et des lois locales, notamment l'information de l'entreprise concernée, les délais et les voies de recours.]
+Tout visiteur peut signaler une offre qu'il estime illicite ou contraire aux CGU, avec ou sans compte, au moyen du lien « Signaler » présent sur chaque offre. Le signalement indique le motif et, s'il le souhaite, une adresse e-mail. Les signalements sont examinés par un membre de l'équipe de modération, jamais tranchés automatiquement, et la décision est consignée avec son motif. L'auteur du signalement est informé par e-mail de la décision prise, à l'adresse de son compte ou à celle qu'il a indiquée dans le formulaire. Lorsqu'une offre est refusée ou suspendue, l'entreprise en est informée avec le motif de la décision et peut la contester en répondant à la notification. Les signalements manifestement abusifs peuvent être écartés. [À VALIDER : obligations au titre du règlement (UE) 2022/2065 sur les services numériques et des lois locales, notamment l'information de l'entreprise concernée, les délais et les voies de recours.]
 
 ## 6. Classement des offres
 
